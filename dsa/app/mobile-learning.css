@@ -1,0 +1,36 @@
+/* Keep the same checklist and controls; stack each row on smaller screens. */
+.topic-check-target{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:900px){
+ .table-scroll{overflow:visible}
+ .table-scroll #catalog-table{display:block;width:100%;min-width:0;max-width:100%;border-collapse:collapse}
+ #catalog-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+ #catalog-body{display:block;width:100%}
+ #catalog-body .topic-row{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"check topic" "resources resources" "prerequisite prerequisite";gap:9px 10px;padding:14px 12px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+ #catalog-body .topic-row:last-child{border-bottom:0}
+ .table-scroll #catalog-table .topic-row>td{display:block;min-width:0;max-width:none;width:auto;padding:0!important;border:0;white-space:normal}
+ .table-scroll #catalog-table .topic-row>.check-cell{grid-area:check;width:44px;align-self:start}
+ .topic-check-target{width:44px;height:44px;border-radius:8px;touch-action:manipulation}
+ .topic-check-target:hover{background:var(--surface-hover)}
+ .topic-check-target:focus-within{outline:2px solid var(--green);outline-offset:1px}
+ #catalog-body .solve-checkbox{width:22px;height:22px;margin:0;cursor:pointer}
+ .table-scroll #catalog-table .topic-row>.topic-name-cell{grid-area:topic;align-self:center}
+ #catalog-body .problem-title{font-size:15px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+ #catalog-body .topic-context,#catalog-body .subtopic-count{font-size:11px;line-height:1.5;margin-top:5px}
+ #catalog-body .question-kind{font-size:11px}
+ .table-scroll #catalog-table .topic-row>.resources-cell{grid-area:resources}
+ #catalog-body .row-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:none;margin:0;align-items:stretch}
+ #catalog-body .row-actions>a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;width:100%;padding:10px 8px!important;border:1px solid var(--accent-border)!important;border-radius:8px;background:var(--accent-soft)!important;color:var(--accent-ink)!important;font-size:12px!important;font-weight:650;text-align:center;line-height:1.4;white-space:nowrap;overflow-wrap:normal;text-decoration:none;touch-action:manipulation}
+ #catalog-body .row-actions>a:nth-child(2){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+ #catalog-body .row-actions>a[href*="leetcode.com/problems/"]{grid-column:1/-1;background:var(--surface-soft)!important;color:var(--ink)!important;border-color:var(--line)!important}
+ #catalog-body .row-actions>a:hover{background:var(--surface-hover)!important;border-color:var(--green)!important}
+ #catalog-body .row-actions>a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+ .table-scroll #catalog-table .topic-row>.prerequisite-cell{grid-area:prerequisite;display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px}
+ #catalog-body .prerequisite-cell:has(.prerequisite-link)::before{content:attr(data-label);font-size:11px;color:var(--soft-ink)}
+ #catalog-body .prerequisite-link{max-width:100%;min-height:44px;padding:8px 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:normal;touch-action:manipulation}
+ #catalog-body .path-start{font-size:11px;padding:3px 0}
+ #catalog-body>tr:not(.topic-row),#catalog-body>tr:not(.topic-row)>td{display:block;width:100%;min-width:0}
+ .platform-result-actions:has(a[href*="youtube.com/"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:12px}
+ .platform-result-actions:has(a[href*="youtube.com/"])>a{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:0;padding:10px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:650;text-align:center;white-space:nowrap;overflow-wrap:normal;line-height:1.4;touch-action:manipulation}
+ .platform-result-actions:has(a[href*="youtube.com/"])>a[data-google-ai]{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-ink)}
+ .platform-result-actions:has(a[href*="youtube.com/"])>a[href*="leetcode.com/problems/"]{grid-column:1/-1}
+}

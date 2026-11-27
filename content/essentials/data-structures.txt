@@ -1,0 +1,81 @@
+@Data Structures
+Array|An array stores indexed elements with constant-time access. Inserting or deleting inside a packed dynamic array shifts later elements, costing linear time.
+Singly Linked List|Each node stores a value and next link. Known-predecessor insertion/removal is constant time, while finding an arbitrary position requires traversal.
+Doubly Linked List|Nodes store previous and next links. A known node can be removed without searching for its predecessor, provided head and tail cases are handled.
+Circular Linked List|The last node links back into the list instead of null. Traversal needs a return-to-start or count-based stopping rule.
+Stack|A stack processes the most recently added item first. It models nested expressions, undo histories and depth-first traversal.
+Queue|A queue processes the earliest inserted item first. It supports breadth-first traversal and fair arrival-order processing.
+Binary Tree|A binary tree has at most two children per node. It is not necessarily ordered or balanced.
+Binary Search Tree|A BST maintains an ordering invariant around every node. Search costs O(height), which becomes O(n) in a skewed tree.
+AVL Tree|An AVL tree keeps child-subtree heights within one. Rotations repair balance after updates while preserving sorted inorder traversal.
+Red-Black Tree|A red-black tree constrains colors and black heights to maintain logarithmic height. Recoloring and rotations repair insertion or deletion violations.
+Heap|A heap maintains parent-child priority order, not full sorted order. The best priority is at the root, with logarithmic insertion and extraction.
+Graph|A graph models vertices and edges that may be directed or weighted. Choose adjacency representation and traversal according to density and required operations.
+Trie (Prefix Tree)|A trie shares key prefixes along edges. Lookup costs O(key length), while memory depends strongly on how child edges are stored.
+Segment Tree|A segment tree stores associative summaries over nested intervals. It supports logarithmic point updates and range queries with suitable merge operations.
+Fenwick Tree (BIT)|A Fenwick tree stores overlapping prefix aggregates using index low bits. It supports logarithmic point additions and prefix sums in compact storage.
+Disjoint Set Union|DSU maintains disjoint components through find and union. Path compression and union by size/rank give near-constant amortized operations.
+Contiguous Memory|Contiguous elements occupy consecutive storage positions, improving locality and indexed addressing. Reference arrays store references contiguously, not necessarily the referenced objects.
+O(1) Random Access|Array indexing computes an element location directly from base and index. This constant-time property does not imply constant-time insertion in the middle.
+Dynamic Array Growth|A dynamic array occasionally allocates larger storage and copies elements. Geometric growth makes repeated append amortized O(1), despite individual O(n) resizes.
+2D Row Major|Row-major storage places each row consecutively before the next. Java arrays of arrays are separate row objects, so do not assume one contiguous matrix allocation there.
+Singly Linked|A singly linked node can reach only its successor directly. Deleting a known node generally also needs its predecessor or a special restricted technique.
+Dummy Node Technique|A dummy head provides a stable predecessor for the first real node. It simplifies insertion and deletion without separate head-case branches.
+Fast Slow Pointers|Advance one pointer twice as fast as another to find a midpoint or detect a cycle. Compare node identity, not equal stored values.
+Reversal|Save the next node, redirect the current link to the previous node and advance. This reverses a singly linked list in O(n) time and O(1) extra space.
+prev next Pointers|Doubly linked updates must maintain both neighboring links. After removal, verify head.previous and tail.next remain consistent with the chosen representation.
+O(1) Deletion Given Node|A doubly linked node can be removed in O(1) using its neighbors. A singly linked list generally needs the predecessor, so the claim is representation-dependent.
+LRU Cache Implementation|Combine a hash map for lookup with a doubly linked recency list. Move accessed entries to one end and evict from the other for expected O(1) operations.
+Singly Circular|A singly circular list's tail points to the head. Keeping a tail reference makes front/back insertion convenient while preserving a circular traversal boundary.
+Doubly Circular|A doubly circular list connects both head.previous and tail.next. A sentinel node can eliminate many empty-list and endpoint special cases.
+Josephus Problem|Repeatedly remove every kth person in a circle. With zero-based indexing, J(n,k)=(J(n−1,k)+k) mod n and J(1,k)=0.
+LIFO ArrayDeque|Java ArrayDeque implements a practical nonconcurrent stack through push/pop/peek. It rejects null and requires explicit handling of an empty stack.
+Monotonic Stack|Maintain increasing or decreasing candidates and pop them when a new value resolves their answer. Each element is pushed and popped at most once.
+Next Greater Element|Scan with a decreasing stack of unresolved positions; a larger new value resolves popped positions. Storing indices preserves distance and duplicate information.
+Largest Rectangle|A histogram's maximal rectangle can be found when a monotonic stack reveals each bar's smaller boundaries. Width excludes those smaller boundary bars.
+FIFO|FIFO means first in, first out. It preserves arrival order, unlike a priority queue that selects by rank.
+Circular Queue Modulo|Wrap queue indices using modulo capacity. Use a size counter or spare slot to distinguish a full buffer from an empty one.
+Deque Double-Ended|A deque allows efficient operations at both ends. It supports sliding-window candidate maintenance without shifting all remaining items.
+Sliding Window Max|Keep indices in a deque with decreasing values, removing expired indices at the front. The front gives each window's maximum in overall O(n) time.
+Pre In Post Level Order|Preorder visits root first, inorder between children, postorder last and level order by depth. Choose the traversal matching dependency or output needs.
+Balanced vs Skewed|Balanced trees keep height logarithmic under a defined balance rule; skewed trees can have height n. Many tree-operation costs depend on height rather than node count alone.
+Balanced|A balanced search tree enforces a height-related invariant after updates. “Looks balanced” is insufficient without a precise rule such as AVL or red-black constraints.
+Skewed|A skewed tree resembles a chain with one child per node. Recursive traversal can require O(n) stack depth.
+Diameter LCA|Diameter is the longest path between nodes; LCA is the deepest shared ancestor of two nodes. They require different state even though both use tree structure.
+Serialize Deserialize|Serialization records enough structure and values to reconstruct a tree. Null markers or another unambiguous encoding prevent different trees sharing the same sequence.
+Left < Root < Right|A strict BST places all left-subtree keys below the root and right-subtree keys above it. Duplicates need an explicit alternative convention.
+Inorder Successor|A node's successor is the minimum of its right subtree when present. Otherwise it is the nearest ancestor for which the node lies in the left subtree.
+AVL Red-Black Intro|Both AVL and red-black trees maintain logarithmic search height. AVL uses tighter height balance, while red-black trees use color constraints and different update trade-offs.
+Kth Smallest|Inorder traversal of a BST yields sorted keys, so counting visits finds the kth smallest. Augmented subtree sizes support faster repeated rank queries.
+Self-Balancing BST|A self-balancing BST repairs structural invariants after updates. Rotations preserve inorder order while changing height distribution.
+Rotation LL RR LR RL|AVL imbalance cases describe the insertion path: LL/RR use one rotation and LR/RL two. Recompute affected heights after restructuring.
+Balance Factor|An AVL balance factor is left height minus right height under one common convention. Valid values are −1,0,1; use the same convention throughout.
+Height O(log n)|A logarithmic-height invariant bounds search path length as the tree grows. It must be maintained by updates, not assumed for an arbitrary BST.
+5 Properties|A red-black tree colors nodes red/black, uses black NIL leaves, has a black root, forbids red-red parent-child links and equalizes black counts on downward paths.
+Root Black No Red-Red|A black root and no adjacent red nodes are part of red-black balance. Equal black height on all root-to-NIL paths supplies the remaining crucial constraint.
+Java TreeMap Internal|Java TreeMap uses a red-black tree to provide sorted navigation. Applications should rely on its documented ordering and complexity, not internal node fields.
+Insert Fixup|Red-black insertion repair examines parent and uncle colors, then recolors or rotates. Restore the black-root rule after local repairs propagate upward.
+MinHeap MaxHeap|A min-heap's parent is no greater than its children; a max-heap reverses that order. Siblings need not be ordered relative to one another.
+Heapify O(n) Build|Bottom-up heap construction repairs nodes from the last parent upward. Most nodes are near leaves, making total work O(n).
+PriorityQueue|A priority queue exposes the next item by comparator priority. A heap is a common implementation, but iteration does not imply sorted order.
+Kth Largest Smallest|Maintain a min-heap of k candidates for kth largest, or a max-heap for kth smallest. The retained boundary appears at the root.
+Adjacency List Matrix|Adjacency lists use O(V+E) storage and suit sparse graphs; matrices use O(V²) and offer direct edge lookup. Choose from graph density and operations.
+BFS DFS Traversal|BFS explores levels with a queue; DFS explores branches with recursion or a stack. Both require visited-state handling on cyclic graphs.
+Directed Undirected Weighted|Directed edges have orientation, undirected edges connect both ways and weighted edges carry costs. Algorithm assumptions must match these properties.
+Cycle Detection|Undirected DFS ignores only the parent edge; directed DFS tracks active recursion state or uses indegrees. One visited boolean alone is insufficient for directed back-edge detection.
+Insert Search StartsWith|Trie insertion creates missing prefix nodes; search requires an end-of-word marker, while startsWith only requires the prefix path. A prefix is not automatically a stored word.
+Delete Operation|Trie deletion clears the word marker and removes nodes unused by other words. Do not delete a shared prefix still needed by another key.
+Memory Optimization|Sparse maps, compressed edges or compact arrays reduce trie overhead under different alphabets. Measure memory against lookup speed and update requirements.
+Bitwise Trie|A bitwise trie branches on bits from most to least significant. For maximum XOR, prefer the opposite bit when a valid branch exists.
+Range Sum Query|A segment tree combines sums over covered intervals. Use a consistent inclusive or half-open range convention to avoid off-by-one errors.
+Point Update|A point update changes one leaf and recomputes its ancestors. A segment tree needs O(log n) work because only one root path changes.
+Lazy Propagation|Lazy propagation stores a pending range operation on a node. Push or compose tags correctly before accessing children, especially when assignment and addition coexist.
+4n Size Array|A recursive segment tree often reserves 4n slots as a convenient upper bound. Other layouts can use different sizes; 4n is not the number of logical input elements.
+Prefix Sum with Update|A Fenwick tree supports adding to one position and querying prefix sums. Range sum [l,r] is prefix(r)−prefix(l−1) in one-based indexing.
+LSB i&-i|i & −i isolates the least significant set bit under the integer representation used. Fenwick traversal adds or subtracts this value to move between covered ranges.
+1-indexed Array|A conventional Fenwick tree uses indices 1..n. Index zero would not advance under i+=i&−i, so convert external zero-based positions deliberately.
+O(log n) Operations|Fenwick updates and queries traverse a logarithmic number of index blocks. This bound does not apply to arbitrary unsupported operations without additional structure.
+Union Find|find identifies a component representative and union merges two components. DSU tracks connectivity but does not retain the actual path between vertices.
+Path Compression|Path compression rewires visited nodes toward the representative during find. It preserves component membership while accelerating later queries.
+Union by Rank|Union by rank or size attaches the smaller/shallower representative below the larger. Combine it with path compression for near-constant amortized cost.
+Kruskal MST|Sort undirected edges by weight and add an edge only when DSU says it connects different components. A disconnected graph yields a minimum spanning forest.

@@ -1,0 +1,223 @@
+@DSA Patterns Mastery
+Opposite Direction Pointer|Start pointers at opposite ends of sorted data and move the side justified by the comparison. For pair sum, a low sum moves the left pointer right.
+Same Direction Pointer|Move both pointers forward while maintaining distinct roles, such as read/write positions. Compaction works because the write pointer never overtakes unread input.
+Sliding Window|Maintain a summary for a contiguous interval as its boundaries move. Efficient removal and a valid boundary rule are necessary for linear-time processing.
+Fixed Window|For a fixed length k, add the entering value and remove the leaving value. Validate k against input length before initializing the first window.
+Variable Window|Expand to include candidates and shrink while restoring a required condition. This works only when the condition supports monotonic boundary decisions.
+Fast & Slow Pointer|Different pointer speeds reveal list cycles or midpoints. After a cycle meeting, resetting one pointer can locate the entrance under Floyd's algorithm.
+Partition Pattern|Partition data into regions satisfying distinct predicates. Maintain explicit boundaries for processed, unprocessed and classified values.
+Merge Pattern|Combine sorted inputs by repeatedly selecting the smaller current value. Preserve equal-key order when a stable merge is required.
+K-Sum Pattern|Sort, fix one value and reduce k-sum recursively until a two-pointer base case. Skip duplicates consistently to avoid repeated result tuples.
+Pair Sum Pattern|Use a complement hash lookup for unsorted input or two pointers for sorted input. Check for the complement before insertion when one element cannot be reused.
+Triplet Pattern|Sort and fix one position, then solve a pair problem on the remaining suffix. Duplicate handling and index separation are part of correctness.
+In-place Rearrangement|Rearrange values while tracking which positions already satisfy the target invariant. Preserve unread data before overwriting or swapping it.
+Cycle Detection Pattern|Use fast/slow pointers for a functional next relation, or graph-specific visited states for general edges. Different structures require different cycle proofs.
+Linked List Pointer Pattern|Save references before changing links and handle head/tail boundaries explicitly. A dummy node often removes special cases in insertion and deletion.
+Window Optimization|Replace repeated window scans with an incrementally maintained sum, frequency map or monotonic deque. Choose a summary that supports both addition and removal.
+Greedy Pointer Pattern|Move a pointer only when the discarded candidate cannot improve the result. A dominance argument, not visual intuition, justifies the greedy elimination.
+Circular Pointer Pattern|Wrap positions modulo length while tracking a bounded number of steps. Distinguish returning to the start from encountering an equal stored value.
+Running Sum|Maintain the total of values processed so far. Use a sufficiently wide numeric type and define the empty-prefix sum as zero.
+Difference Array|For inclusive range addition [l,r], add at l and subtract at r+1 when valid. A prefix pass reconstructs the final values.
+Range Query Pattern|Choose preprocessing from update and query needs: prefix sums for static sums, Fenwick trees for suitable updates or segment trees for broader associative summaries.
+Prefix Frequency|Store occurrence counts in each prefix or a compact per-category prefix table. Subtract two prefixes to count a category inside a static range.
+Prefix Min/Max|Prefix extrema answer queries starting at the first element. Unlike sums, extrema generally cannot be subtracted to answer arbitrary ranges.
+2D Prefix Sum|A rectangle sum uses four prefix corners by inclusion-exclusion. Add back the doubly subtracted overlap and use a padded zero row/column.
+Prefix + Hashmap|For subarray sum k, count earlier prefixes equal to currentPrefix−k. Seed prefix zero once to count subarrays beginning at index zero.
+Cumulative Pattern|Cumulative summaries reuse the result for the previous prefix. The operation must retain exactly the information needed by later queries.
+Sweep Prefix Pattern|Convert interval starts/ends into signed events and scan cumulative activity. Tie ordering depends on whether interval endpoints are inclusive or half-open.
+Contribution Technique|Count how often each element contributes to all requested structures. In all subarray sums, position i contributes value×(i+1)×(n−i).
+Frequency Count Pattern|Count values once, then answer multiplicity questions from the table. Use an array only when the key domain is small and bounded.
+Lookup Optimization|Replace repeated scans with a suitable index such as a hash set or map. Include preprocessing time and memory in the complexity claim.
+Duplicate Detection|A set identifies whether a value has appeared before. If indices or counts matter, store those instead of only membership.
+Grouping Pattern|Map a canonical signature to a collection of matching items. For anagrams, a sorted string or frequency vector must encode the whole character domain.
+Mapping Pattern|A map connects keys to derived state such as positions or counts. Define whether repeated keys overwrite, accumulate or indicate invalid input.
+Counting Pattern|Count occurrences or valid combinations without materializing every result. Derive how each transition changes the count and guard against numeric overflow.
+Bucket Frequency Pattern|Group values by their frequency when counts lie in 0..n. This can avoid sorting all values for top-frequency queries.
+Sliding Window + Hashmap|A frequency map tracks window membership as elements enter and leave. Remove zero-count entries when map size represents the number of distinct values.
+Frequency Reduction Pattern|Decrement required counts as matching items are consumed. Track whether a decrement crosses zero rather than rescanning all counts after every step.
+Classic Binary Search|Search a sorted interval by comparing its midpoint with the target. Keep endpoint conventions consistent and make every update shrink the interval.
+Lower Bound Pattern|Find the first position where value≥target, allowing the answer to equal n. The predicate changes from false to true across the sorted range.
+Upper Bound Pattern|Find the first position where value>target. The difference between upper and lower bounds counts target occurrences.
+Monotonic Predicate|A monotonic predicate changes truth value at most once over the search domain. Binary search is valid only after proving this property.
+Search Space Reduction|Each decision must eliminate candidates proven unable to contain an answer. Preserve the invariant before shrinking bounds, especially on equality cases.
+Peak Finding|A midpoint-to-neighbor slope can guide search toward a local peak. Boundary treatment and plateau rules must match the problem's definition.
+Rotated Array Pattern|Determine which half remains sorted and whether the target lies within it. Duplicates may prevent choosing a half without discarding only one boundary value.
+Matrix Search Pattern|Use row/column ordering or a globally flattened order only when guaranteed. A matrix sorted independently by rows is not automatically one sorted flattened array.
+Optimization Search|Binary-search a feasible answer value when feasibility is monotonic. Derive valid lower/upper bounds and return the correct first-feasible or last-feasible boundary.
+Ternary Search Intro|Ternary search locates an optimum of a unimodal function by comparing two interior points. Check remaining discrete candidates after the interval becomes small.
+Answer Validation Pattern|Build a feasibility checker that answers whether a proposed limit can work. The checker must solve the decision problem correctly before binary search can help.
+Matrix Traversal Pattern|Track row/column bounds and visit each required cell exactly once. Separate traversal order from the operation performed on each cell.
+Spiral Traversal|Shrink top, right, bottom and left boundaries after traversing each side. Recheck bounds before opposite-side passes in a single-row or single-column remainder.
+Diagonal Traversal|Cells on one diagonal share a sum or difference of coordinates. Group or enumerate by that invariant while preserving the requested direction.
+Boundary Traversal|Visit the outer perimeter without duplicating corners. Handle one-row and one-column matrices separately or through careful bounds.
+Grid DFS|Treat valid neighboring cells as graph edges and mark visited cells before recursing. Use an explicit stack when a large connected region could overflow recursion.
+Grid BFS|Queue neighboring cells by distance layers for unweighted movement. Mark on enqueue and keep blocked or out-of-bounds cells out of the queue.
+Flood Fill|Start from a seed and replace every connected cell matching the original value. If replacement equals original, return early or use separate visited state.
+Island Pattern|Count or measure connected components of allowed grid cells. Define four- versus eight-direction adjacency before traversal.
+Multi-source BFS Grid|Enqueue every source at distance zero before traversal. The first arrival at a cell gives its nearest-source distance in an unweighted grid.
+Matrix Simulation|Apply the stated update rules with explicit time steps. Use a separate next-state buffer when all cells must update simultaneously.
+Direction Vector Pattern|Store neighbor offsets such as (−1,0),(1,0),(0,−1),(0,1). Pair each coordinate update consistently and check boundaries before access.
+Path Traversal Pattern|Represent both position and any path-dependent state needed for future moves. Position alone is insufficient when keys, direction or remaining resources affect legality.
+Recursive Tree Pattern|A recursive call should return a precisely defined summary of its subtree. Combine child summaries once and handle null/base cases explicitly.
+Backtracking Pattern|Choose, explore and undo a decision while preserving state for sibling branches. Prune only when no completion can satisfy the constraints.
+Generate Subsequence Pattern|At each position, include or exclude the element while preserving input order. There are 2ⁿ position-based subsequences before duplicate-value deduplication.
+Permutation Pattern|Choose an unused element for each position and restore its availability after recursion. Repeated values require a consistent duplicate-skipping rule.
+Combination Pattern|Advance the starting index after selecting an element so order does not create duplicate combinations. Prune when too few candidates remain.
+State Space Search|A state records everything needed to determine valid next moves. Deduplicate equivalent states only when their future possibilities and objective value are compatible.
+Recursive DFS|Recursive DFS follows one branch and returns after descendants finish. Maintain visited state and distinguish active versus completed vertices when detecting directed cycles.
+Include/Exclude Pattern|Split decisions into selecting the current item or skipping it. This covers subsets naturally but can require memoization when subproblems repeat.
+Choice Recursion Pattern|Enumerate the legal choices from the current state and recurse on each. Copy or undo mutable state so one choice does not contaminate another.
+Constraint Backtracking|Check constraints immediately after a partial choice to prune invalid branches. Use compact sets or masks for repeated row, column or resource checks.
+Recursive Enumeration|Enumeration must eventually emit every valid result exactly once. Output size can be exponential even when each branch is efficiently implemented.
+Tree DFS Pattern|Choose preorder, inorder or postorder based on when parent processing needs child information. Postorder suits subtree summaries.
+Tree BFS Pattern|A queue visits nodes by depth. Snapshot the level size when computing per-level aggregates or views.
+Root-to-Leaf Pattern|Carry path state from the root and accept only at a leaf when the condition holds. Restore the path after returning from each child.
+Tree Path Pattern|A path may join two child branches through a node or extend upward through one. Return the extendable result while updating a separate global best.
+Balanced Tree Pattern|Return subtree height and detect imbalance during one postorder traversal. Recomputing heights separately at every node can become quadratic.
+BST Search Pattern|Compare the target with the current key and follow the only possible subtree. This relies on the entire BST ordering invariant, not merely ordered immediate children.
+Lowest Common Ancestor|In a general tree, combine whether each child contains a target; their meeting point is the LCA. Validate target presence if the contract does not guarantee it.
+Tree View Pattern|Views select nodes by depth, horizontal position or traversal order. Define tie-breaking explicitly for nodes sharing a coordinate.
+Tree Construction Pattern|Reconstruct trees from traversals only when the supplied information uniquely identifies structure. Duplicate values can make position maps and uniqueness assumptions invalid.
+Tree Traversal Pattern|Preorder, inorder, postorder and level order expose different structural information. Iterative variants store the pending work explicitly.
+Subtree Aggregation|Postorder computes sums, counts or other associative summaries from children. Include the current node exactly once and define the empty-subtree identity.
+Diameter Pattern|At each node, the longest path through it combines the two largest downward heights. Keep edge-count versus node-count conventions consistent.
+Binary Tree Simulation|Simulate operations with explicit node links and state transitions. Preserve references before rewiring so unprocessed subtrees are not lost.
+DFS Traversal Pattern|DFS uses a stack of pending branches and visits each reachable vertex once. Start new traversals for unvisited vertices when the graph may be disconnected.
+BFS Traversal Pattern|BFS queues discovered vertices in layers. Parent links reconstruct an unweighted shortest path after traversal.
+Connected Components|Run traversal from each unvisited vertex in an undirected graph. Directed graphs require choosing weak or strong connectivity instead.
+Cycle Detection|Use parent-edge handling for undirected DFS and active-stack colors for directed DFS. Parallel edges and self-loops require explicit treatment.
+Bipartite Checking|Assign alternating colors across every edge using BFS or DFS. An edge joining equal colors disproves bipartiteness; check disconnected components too.
+Topological Pattern|Process zero-indegree vertices or reverse DFS finish order in a DAG. A directed cycle makes a complete dependency order impossible.
+Multi-source BFS|Initialize all starting vertices at distance zero. One traversal computes the nearest-source layer for every reachable vertex.
+Shortest Path Pattern|Choose BFS for unit weights, 0–1 BFS for binary weights, Dijkstra for nonnegative weights or Bellman-Ford when negative edges matter.
+Union Find Pattern|DSU maintains connectivity as undirected edges are added. It does not directly support arbitrary deletions without additional offline or rollback techniques.
+Graph Coloring|Assign colors under edge constraints and track conflicts. Two-coloring is linear-time, while general minimum coloring is substantially harder.
+Component Expansion Pattern|Expand a discovered component through every legal neighbor until no new member remains. Mark discovery early to avoid duplicate frontier entries.
+Traversal State Pattern|Store every state dimension that changes future moves, such as vertex plus remaining eliminations. A visited set keyed only by vertex may discard necessary alternatives.
+Interval Scheduling|For the maximum number of nonoverlapping intervals, choose the earliest finishing compatible interval. The exchange argument depends on an unweighted count objective.
+Merge Interval Pattern|Sort by start and extend the current merged interval while overlap continues. Define whether touching endpoints count as overlap.
+Activity Selection|Greedily select the next activity with earliest finish among compatible choices. Weighted activities require a different method such as dynamic programming.
+Resource Allocation|Track active intervals with a min-heap of end times or sweep events. Reuse a resource only after its prior interval ends under the endpoint convention.
+Greedy Sorting Pattern|Sorting creates an order in which local choices may become safe. Prove the ordering's exchange property rather than assuming any sorted order is optimal.
+Jump Game Pattern|Track the farthest reachable position while scanning reachable indices. If the next index exceeds that frontier, later values cannot rescue the path.
+Fractional Selection Pattern|When items are divisible, value-per-unit ordering solves fractional knapsack. The same greedy rule is not generally correct for indivisible 0/1 items.
+Local Optimal Choice|A local choice is globally safe only with a proof such as exchange or dominance. Counterexamples are valuable for rejecting an attractive but invalid heuristic.
+Deadline Scheduling|Deadline problems vary by duration, profit and objective. Sorting deadlines plus a heap can help when replacing a selected job preserves feasibility.
+Greedy Simulation|Simulate the chosen greedy rule while maintaining its invariant. Verify that discarded choices cannot improve any future completion.
+Priority Greedy Pattern|A heap selects the best currently available option as eligibility changes. Separate availability conditions from priority to avoid choosing an impossible task.
+1D DP Pattern|Use one state coordinate when the remaining problem is fully determined by that coordinate. Define base values and transition dependencies before coding.
+2D DP Pattern|Two dimensions represent two independent pieces of necessary state, such as prefix length and capacity. Do not add dimensions merely because the input is a matrix.
+Knapsack Pattern|Knapsack combines item choice with a bounded resource. Loop direction and initialization distinguish 0/1, unbounded, counting and exact-fill variants.
+LIS Pattern|Track the best increasing subsequence ending at each index or maintain minimal tails. Strict versus nondecreasing order changes the binary-search boundary.
+Grid DP|Grid DP combines predecessor cells when movement forms an acyclic dependency. Obstacles and unreachable states need distinct initialization.
+String DP|String DP often compares prefixes or intervals of strings. Define whether the objective is subsequence length, edit cost or number of matches.
+Subsequence DP|A subsequence preserves relative order while skipping elements. State transitions must avoid using an input position more times than permitted.
+Partition DP|Partition DP chooses a split point and combines optimal subranges. Enumerate all valid last or first segments and account for their cost exactly once.
+State DP|State-based DP records a finite mode such as holding/not holding stock. Transitions must respect which actions are legal in each mode.
+Interval DP|An interval state describes a contiguous range and depends on shorter ranges. Fill by increasing length so all split dependencies already exist.
+Memoization Pattern|Cache completed results by the full recursive state. Do not use a valid result such as zero as an indistinguishable “not computed” marker.
+Tabulation Pattern|Fill states bottom-up in a topological order of dependencies. An explicit table makes base cases and unreachable states visible.
+Space Optimization|Retain only DP layers still needed by future transitions. Prove update order before overwriting a dependency in the same array.
+Decision DP Pattern|Boolean DP records whether a state is reachable or feasible. Use OR over valid predecessor choices rather than accidentally summing counts.
+Rolling Hash Pattern|Update a substring hash by removing the outgoing contribution and adding the incoming one. Hash equality can collide and may need exact verification.
+Rabin Karp Pattern|Rabin-Karp compares rolling hashes to identify candidate pattern matches. Verify candidates for deterministic correctness when collisions are possible.
+KMP Pattern|KMP uses the pattern's prefix-function or failure links to avoid rechecking known matches. After mismatch, fall back to the longest valid proper prefix/suffix.
+Z Algorithm Pattern|The Z array stores how much of the prefix matches at each position. A maintained matching interval yields linear-time computation.
+Trie Pattern|A trie represents shared prefixes explicitly. End-of-word markers distinguish a complete key from a path that is only a prefix.
+Palindrome Expansion|Expand around each character and each gap to find palindromes. Two center types are needed for odd and even lengths.
+String Matching Pattern|Choose matching methods from exactness, alphabet and query volume. A single short pattern may need only linear scanning; repeated queries may justify preprocessing.
+Prefix Trie Pattern|Follow one trie edge per symbol to test prefixes or enumerate completions. Bound output size when a short prefix matches many words.
+Suffix Pattern Intro|Suffix structures index endings to support substring queries and repeated-pattern analysis. Suffix arrays and suffix trees have different construction and memory trade-offs.
+String Parsing Pattern|Parse according to a grammar and maintain position plus parser state. Handle malformed input explicitly rather than relying on a series of unchecked splits.
+Compression Pattern|Run-length compression replaces repeated runs with a symbol and count. Define an unambiguous encoding because literal digits can otherwise be confused with counts.
+Frequency Hashing|Represent a multiset by counts when order is irrelevant. The signature must cover the full allowed alphabet and avoid ambiguous concatenation.
+Double Hashing Intro|Two independent hash moduli reduce accidental collision probability. They do not make hashing a mathematical proof of equality.
+XOR Pattern|XOR cancels equal pairs because x^x=0 and x^0=x. The single-unique-number trick requires the stated multiplicity assumptions.
+Bitmask Pattern|Use bits to encode membership or boolean state for a small universe. Check shift width and signedness in the implementation language.
+State Compression|Compress independent boolean choices into a mask when their count is small. The representation saves per-state overhead but does not remove exponential state count.
+Subset Enumeration|Enumerate masks from 0 to 2ⁿ−1 to represent all subsets. For submasks of mask, repeatedly use (sub−1)&mask and handle zero deliberately.
+Prefix XOR Pattern|Prefix XORs answer static range XOR by cancellation. Range [l,r] equals prefix[r+1]^prefix[l] in a padded zero-based convention.
+Bit DP Intro|Bit-oriented DP processes binary positions while tracking carries, bounds or another necessary state. Define whether leading zeros affect the property.
+Mathematical Observation Pattern|Look for invariants, parity or conservation laws that reduce search. Prove the observation across all allowed inputs before replacing the general algorithm.
+Modular Arithmetic Pattern|Reduce sums and products modulo m to control size while preserving residues. Division requires a modular inverse and its existence conditions.
+Binary Manipulation Pattern|Masks test, set, clear and toggle bits. Use unsigned or sufficiently wide operations when sign extension or overflow would change the intended result.
+Contribution Math Pattern|Count each object's total influence instead of enumerating every structure. Derive left and right choice counts independently before multiplying them.
+Combinatorics Pattern|Choose permutations, combinations or inclusion-exclusion according to whether order and repetition matter. Count each outcome exactly once.
+Number Theory Pattern|Use divisibility, gcd, primes and modular structure to simplify integer problems. State positivity and zero handling before applying identities.
+Prime Factor Pattern|Prime exponents determine divisors, gcd and lcm. Trial division can stop at the square root of the remaining factor.
+Monotonic Stack|Keep candidates in monotonic order and remove dominated entries when a new value arrives. Indices retain distance and expiry information.
+Monotonic Queue|A monotonic deque stores useful candidates for a moving window. Remove expired front indices and dominated back indices separately.
+Heap Pattern|A heap maintains the best item among a changing candidate set. Use bounded heaps for top-k and lazy deletion when arbitrary removal is unavailable.
+Priority Queue Pattern|Select the next event or candidate by priority rather than arrival order. Include a deterministic tie-breaker when equal priorities affect output.
+Ordered Set Pattern|An ordered set supports predecessor, successor and range navigation. It costs logarithmic operations instead of expected constant-time hash membership.
+DSU Pattern|Disjoint-set union merges components and answers connectivity. Rank/size balancing and path compression keep repeated operations efficient.
+Fenwick Query Pattern|Fenwick trees support prefix aggregates with point updates under suitable operations. Use one-based indexing consistently and derive ranges from prefixes.
+Segment Query Pattern|Segment trees combine associative interval summaries. Define the identity element and merge operation before implementing queries.
+Stack Simulation Pattern|A stack models nested or last-in-first-out events such as bracket matching. Reject an unmatched closing event before popping an empty stack.
+Queue Simulation Pattern|A queue models arrival-order processing. Separate newly arriving work from the current step when the problem uses simultaneous rounds.
+Lazy Update Pattern|Defer a range update by storing a composable tag on its covering node. Push tags before descending into children whose values must be current.
+Offline Query Pattern|Offline processing reorders known queries to reuse work. Preserve original indices so answers can be restored to the requested order.
+Frequency Structure Pattern|Choose a count array, map or indexed tree according to key range and query needs. Distinct-count queries require tracking transitions between zero and nonzero counts.
+Grid Simulation|Maintain explicit cell states and movement rules. Use separate current/next buffers when updates must happen simultaneously.
+Event Simulation|Process events in chronological priority order and schedule newly caused events. Define tie ordering for events occurring at the same timestamp.
+Circular Simulation|Wrap positions modulo the number of active slots or nodes. Deletions change the active structure, so a fixed-array index may need additional bookkeeping.
+State Machine Pattern|Represent behavior as states with valid transitions and actions. Reject events that are illegal in the current state instead of accumulating inconsistent flags.
+Queue Simulation|FIFO simulation processes pending work in arrival order. A priority queue is required when completion time or urgency determines the next event instead.
+Robot Simulation|Track position and orientation separately and apply commands in order. Check obstacles before committing movement and bound repeated unit steps when distances are huge.
+Implementation Pattern|Translate the specification into explicit states, rules and invariants before coding. Edge-case tables are especially useful when no advanced algorithm is needed.
+Collision Simulation|Collision problems need a clear ordering of interaction events. Stack-based elimination works only when motion and ordering make past survivors sufficient state.
+Time-based Simulation|Advance to the next meaningful event instead of every time unit when gaps are large. Preserve events that share a timestamp under the specified ordering.
+Process Scheduling Simulation|Track ready tasks, running tasks and arrival/completion times. Selection policy and preemption rules determine whether a queue or priority queue is appropriate.
+Multi-state Simulation|Each entity may have several independent state dimensions. Encode valid combinations and update them atomically when one event changes multiple dimensions.
+Game Simulation Pattern|Follow turn order and game-state transitions exactly. Detect repeated states or terminal conditions when play may otherwise continue indefinitely.
+Dijkstra Pattern|Use a min-priority queue for nonnegative weighted shortest paths. Relax edges from current distances and discard outdated queue entries.
+Floyd Warshall Pattern|Maintain all-pairs distances and allow one more intermediate vertex per outer iteration. Guard infinity arithmetic and detect negative diagonal values.
+Bellman Ford Pattern|Repeated edge relaxation handles negative weights and detects reachable negative cycles. Stop early when a complete round makes no improvement.
+MST Pattern|A minimum spanning tree connects all vertices of an undirected connected graph at minimum total weight. It differs from a shortest-path tree.
+Kruskal Pattern|Sort edges and accept those connecting different DSU components. Stop after V−1 accepted edges when the graph is connected.
+Prim Pattern|Grow a connected tree using the cheapest edge leaving the current tree. Restart for unvisited components when a spanning forest is required.
+DAG DP Pattern|Process a DAG in topological order and propagate states along edges. Cycles invalidate this simple dependency order unless condensed or otherwise handled.
+0-1 BFS Pattern|Use a deque for weights restricted to 0 and 1. Zero-cost improvements go to the front and unit-cost improvements to the back.
+Shortest Path Relaxation|An edge offers a candidate distance through its source. Update only from reachable states and retain predecessors if path reconstruction is needed.
+Weighted BFS Pattern|Ordinary BFS is correct for equal edge weights. For unequal weights, use 0–1 BFS, bucket methods or Dijkstra according to the allowed weight range.
+Graph Compression Pattern|Replace groups of equivalent or tightly connected vertices with component nodes. Preserve edge direction, weights and information required by the objective.
+Reverse Graph Pattern|Reverse every directed edge to turn “can reach target” into “reachable from target.” This simplifies reverse-distance and dependency analyses.
+Bitmask DP|Use a subset mask plus necessary boundary state such as last vertex. Count transitions and memory explicitly before accepting an exponential design.
+Digit DP|Count bounded integers by processing digits with tightness and property state. Handle leading zeros and the number zero according to the problem definition.
+Tree DP|Compute each node's states from child states in postorder. Include whether the parent connection or node selection affects valid combinations.
+Rerooting DP|First compute subtree results, then propagate complementary information from parent to child. Exclude a child's own contribution when forming its outside-subtree state.
+SOS DP|Sum-over-subsets DP aggregates values over all submasks using one pass per bit. The standard transform costs O(n2ⁿ) instead of enumerating every submask separately.
+Divide & Conquer DP|Divide-and-conquer optimization reduces transitions when optimal split indices are monotonic. Prove that property for the cost function before applying the optimization.
+Convex Hull Trick|The convex hull trick answers minima or maxima over linear functions arising in DP. Slope/query order and overflow determine the suitable hull implementation.
+DP Optimization Pattern|Optimize only after deriving a correct recurrence and identifying its expensive transition. Monotonicity, convexity or prefix aggregates need proof, not pattern-name matching.
+Probability DP|Probability DP propagates probability mass or expected values through states. Keep conditional transitions normalized and distinguish expectation recurrences from probability recurrences.
+State Compression DP|Compressed-state DP stores small-set information in masks or compact encodings. Equivalent encodings must preserve every future constraint.
+Profile DP|Profile DP tracks the boundary between processed and unprocessed cells in a narrow grid. Complexity is exponential in boundary width rather than total cell count.
+DP on Graphs|Acyclic graphs support direct topological DP. Cyclic graphs may require relaxation, SCC condensation or a different state definition.
+Optimization Transition Pattern|Use prefix extrema, monotonic queues or algebraic rearrangement to accelerate a recurrence. Verify that the optimized candidate set matches the original valid transitions.
+SCC Pattern|Strongly connected components group vertices mutually reachable in a directed graph. Contracting SCCs produces a DAG for further dependency analysis.
+Tarjan Pattern|Tarjan SCC uses discovery indices, low links and an active stack. A root with lowlink equal to its discovery index closes one component.
+Kosaraju Pattern|Kosaraju computes finish order, then traverses the reversed graph in reverse finish order. Both passes must include disconnected vertices.
+Bridge Finding|An undirected DFS edge is a bridge when the child's low-link value exceeds the parent's discovery time. Track edge IDs to handle parallel edges correctly.
+Articulation Point Pattern|A nonroot vertex is an articulation point when a child cannot reach an ancestor above it. A DFS root needs more than one tree child.
+Max Flow Pattern|Flow algorithms augment along residual paths while respecting capacities and conservation. Reverse residual edges allow earlier routing choices to be undone.
+Min Cut Pattern|A cut partitions source and sink and sums capacities crossing forward. The max-flow/min-cut theorem equates the minimum cut capacity with maximum feasible flow.
+Bipartite Matching|Matching selects disjoint edges between two vertex sets. Augmenting paths increase matching size by alternating unmatched and matched edges.
+Euler Path Pattern|An Euler path uses every edge once. Degree conditions and connectivity depend on whether the graph is directed, and edge identity matters with parallel edges.
+Hamiltonian Path Pattern|A Hamiltonian path visits every vertex once. Unlike Euler paths, the general problem lacks a simple degree-based efficient solution and often needs exponential search.
+Network Flow Optimization|Model capacities and conservation before choosing a flow algorithm. Minimum-cost flow adds costs and requires handling residual reverse-edge costs correctly.
+Residual Graph Pattern|Residual edges represent remaining forward capacity and reversible existing flow. Update both directions whenever augmenting flow.
+Segment Tree Pattern|A segment tree recursively combines interval summaries for queries and updates. Associativity is required; commutativity is not always necessary if order is preserved.
+Lazy Propagation Pattern|Store deferred range operations and apply their effect to node summaries immediately. Compose tags in chronological order when operations do not commute.
+Sparse Table Pattern|A sparse table precomputes power-of-two intervals for static queries. Overlapping O(1) queries require an idempotent operation such as minimum, not ordinary sum.
+Binary Lifting Pattern|Precompute 2ᵏ-step ancestors or transitions. Decompose a jump length into bits to answer ancestor or functional-graph queries in logarithmic time.
+Heavy Light Decomposition|Heavy-light decomposition splits tree paths into logarithmically many chain segments. A range structure then answers path queries with careful endpoint handling.
+Mo's Algorithm|Mo's algorithm reorders offline range queries to reduce pointer movement. It needs efficient add/remove operations and does not directly suit arbitrary online updates.
+Sqrt Decomposition|Divide data into blocks of roughly √n and cache each block summary. Queries combine full blocks and scan boundary fragments.
+Persistent Structure Pattern|A persistent structure retains earlier versions, often by path copying changed nodes. Shared unchanged nodes must not be mutated afterward.
+FFT Pattern|FFT accelerates polynomial convolution by transforming, multiplying pointwise and inverting. Floating-point rounding and coefficient bounds require careful handling; NTT has different modulus constraints.
+Geometry Pattern|Geometric algorithms use orientation, distance and intersection predicates. Choose exact integer arithmetic where possible and handle collinear and coincident cases explicitly.
+Sweep Line Pattern|Sort geometric or interval events and maintain an active structure. Tie ordering and comparator consistency are crucial at shared coordinates.
+Randomized Pattern|Randomization can simplify algorithms or improve expected behavior. State whether correctness is probabilistic or only runtime is random, and test reproducibly with recorded seeds.
+Interactive Problem Pattern|Interactive solutions follow a judge protocol with query limits and required flushing. Handle termination responses and do not assume the entire input is available upfront.
+Offline Processing Pattern|Reorder known operations to exploit sorting, DSU or reusable state. Preserve original answer order and ensure the problem actually permits offline access.

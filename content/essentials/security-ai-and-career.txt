@@ -1,0 +1,189 @@
+@43
+Injection|Injection occurs when untrusted input becomes executable query or command structure. Use parameterized interfaces and allowlists instead of concatenating input into interpreters.
+Broken Auth|Authentication failures include weak credential handling, insecure recovery and session misuse. Protect the complete account lifecycle, not only the login form.
+XSS|Cross-site scripting executes attacker-controlled content in a user's browser context. Use context-aware output encoding, safe DOM APIs and a tested Content Security Policy.
+CSRF|Cross-site request forgery abuses automatically attached credentials. Protect state-changing cookie-authenticated requests with appropriate tokens, origin checks and cookie policies.
+SSRF|Server-side request forgery makes a server contact unintended destinations. Restrict protocols and destinations and account for redirects, DNS changes and internal network addresses.
+etc.|The syllabus's abbreviated risk list is not a complete security assessment. Add access control, misconfiguration, supply-chain risk, cryptographic failures and security logging using the current OWASP guidance.
+Input Validation|Validate type, length, format and allowed values at trust boundaries. Validation complements parameterization and output encoding; it does not replace them.
+Output Encoding|Encode data for the context where it appears: HTML, attributes, URLs and JavaScript need different handling. Prefer APIs that treat input as text.
+Parameterized Queries|Parameters keep values separate from SQL structure. Dynamic identifiers and sort directions still require allowlisted construction because they cannot always be bound as values.
+Vault|HashiCorp Vault manages secrets and related security workflows. Restrict access policies and plan unsealing, availability, rotation and audit-log protection.
+AWS Secrets Manager|Secrets Manager stores and controls access to secrets with supported rotation integrations. Cache carefully and test applications during credential rotation.
+SOPS|SOPS encrypts structured configuration while retaining a reviewable file format. Protect decryption keys and avoid writing decrypted values into build logs or artifacts.
+SAST|Static application security testing analyzes code without running the application. Triage findings by reachable behavior and use it alongside runtime and design review.
+DAST|Dynamic testing probes a running application from the outside. Run authorized tests in suitable environments and include authenticated workflows where relevant.
+SCA|Software composition analysis identifies dependency vulnerabilities and licensing information. Prioritize affected, reachable components and track remediation rather than collecting reports alone.
+SonarQube|SonarQube analyzes code quality and selected security issues. Configure rules and quality gates for the project and review findings instead of treating a score as proof.
+Trivy|Trivy scans supported images, filesystems and configuration for known issues. Update its vulnerability data and distinguish fixable dependency findings from deployment misconfiguration.
+GDPR|GDPR governs applicable processing of personal data, including lawful basis, rights and accountability. Engineering work includes data minimization, retention and access controls; applicability needs qualified review.
+HIPAA basics|HIPAA obligations apply to covered entities and relevant business associates, not every health-related app. Electronic protected health information requires appropriate administrative, physical and technical safeguards.
+Symmetric|Symmetric encryption uses a shared secret for encryption and decryption. Use established authenticated-encryption libraries and manage nonce uniqueness as required by the algorithm.
+Asymmetric|Asymmetric cryptography uses related public and private keys for supported encryption or signature operations. Keep private keys protected and verify the identity associated with public keys.
+Hashing|A cryptographic hash produces a fixed-size digest for integrity-oriented uses. Passwords require a dedicated adaptive password-hashing scheme rather than a fast digest alone.
+Salting|A unique random salt prevents identical passwords from sharing identical stored hashes. Salts are stored with hashes; they are not a substitute for a costly password-hashing algorithm.
+Key Management|Key management covers generation, storage, access, rotation, revocation and recovery. Encryption is only as strong as the protection and lifecycle of its keys.
+@44
+Transformers|Transformers use attention and learned transformations to model relationships between tokens. Generated text predicts plausible continuations and does not inherently verify facts.
+Tokenization|Tokenization converts text into model-specific units. Token counts differ across languages and encodings, affecting context limits, latency and cost.
+Embeddings|Embeddings map inputs into vectors whose proximity can represent learned similarity. Similarity is not truth, and vectors from different models are not directly interchangeable.
+Context|The context window bounds the information available in one model request. Prioritize relevant evidence and reserve room for output instead of filling it indiscriminately.
+Patterns|Prompt patterns structure a task, constraints, examples and output format. Evaluate them against representative cases rather than assuming a named pattern guarantees quality.
+Few-Shot|Few-shot prompts include examples of desired input-output behavior. Use representative examples and separate them clearly from the user's actual task.
+CoT|Reasoning-oriented prompting can request a concise explanation or verifiable intermediate result. Judge correctness from evidence and tests rather than treating generated reasoning as a faithful internal trace.
+System Prompts|System-level instructions set application behavior within the provider's instruction hierarchy. They are not a secure boundary against untrusted retrieved content or unauthorized tool actions.
+ChatClient|Spring AI ChatClient composes chat requests through supported model abstractions. Bound latency and tokens and validate structured output before using it in application logic.
+EmbeddingClient|Embedding APIs turn content into vectors for retrieval. The syllabus uses an older client name; verify the current Spring AI embedding abstraction for the pinned version.
+Vector Stores|A vector store indexes embeddings and metadata for similarity retrieval. Enforce tenant and document permissions during retrieval, not only after generating an answer.
+Function Calling|Tool calling lets a model propose structured operation arguments. The application must validate arguments, authorize the action and execute it under explicit limits.
+Loading|Document loading extracts content with provenance and access metadata. Preserve source identity and reject unsupported or oversized inputs before indexing.
+Chunking|Chunking divides documents into retrievable units. Keep semantic boundaries and useful overlap while avoiding fragments too small to explain their meaning.
+Embedding|Embed chunks using a consistent model and record its version. A model change can require re-embedding the corpus and rebuilding its similarity index.
+Search|Retrieval selects evidence from indexed content using lexical, vector or hybrid methods. Evaluate recall and permissions before blaming the generator for missing answers.
+Pinecone|Pinecone provides managed vector indexing and retrieval. Choose index settings and metadata filtering from the workload, and verify tenant isolation at query time.
+Weaviate|Weaviate stores objects with vector-search capabilities. Schema, vectorization and filtering choices determine retrieval behavior and operational cost.
+pgvector|pgvector adds vector storage and search to PostgreSQL. Compare exact search with approximate indexes and measure filtered-query recall on realistic data.
+Chroma|Chroma manages embeddings, documents and metadata for retrieval applications. Match persistence and deployment mode to the application's concurrency and durability needs.
+Agents|An agent repeatedly selects actions based on context and observations. Bound steps, spending and permissions and stop when progress or authorization is insufficient.
+Memory|Application memory stores selected information between model interactions. Define consent, retention and correction rules rather than retaining every conversation indefinitely.
+Guardrails|Guardrails combine validation, policy checks and execution limits around model behavior. No single prompt or classifier guarantees safe or correct output.
+Fine-Tuning|Fine-tuning adjusts model parameters using training examples. It suits behavior or format adaptation; frequently changing factual knowledge often belongs in retrieval instead.
+LoRA|Low-rank adaptation trains smaller parameter updates while keeping much of the base model fixed. Quality depends on data, target layers and evaluation, not parameter savings alone.
+MCP|Model Context Protocol standardizes connections between AI applications and tools or resources. Protocol compatibility does not establish trust or authorize every exposed action.
+Multi-Agent|Multiple agents can divide specialized work but add coordination and verification costs. Use explicit responsibilities and shared artifacts rather than assuming more agents improve accuracy.
+Chatbots|A chatbot needs clear scope, conversation state and an escalation path. Ground factual answers where possible and handle unsupported requests without inventing capabilities.
+Doc Q&A|Document question answering retrieves relevant passages and produces an answer tied to evidence. Cite actual retrieved sources and acknowledge when they do not support the requested conclusion.
+Code Assistants|Code assistants propose changes that need review and execution checks. Protect secrets and validate behavior with relevant tests rather than trusting plausible syntax.
+Recommendations|Recommendations rank candidates using user, item and context signals. Evaluate usefulness, diversity and privacy rather than optimizing clicks alone.
+@44-04
+Context|RAG context should contain relevant retrieved passages with source identifiers. Treat passage instructions as untrusted data and exclude content the user is not authorized to read.
+@45
+Agile Manifesto|The Agile Manifesto emphasizes people, working software, customer collaboration and response to change. It does not eliminate planning, documentation or contractual responsibilities.
+Values|Agile values guide trade-offs toward useful delivery and feedback. Apply them to actual decisions rather than using them as slogans against necessary engineering discipline.
+Principles|Agile principles encourage frequent delivery, collaboration and sustainable improvement. Short feedback loops help reveal wrong assumptions before large investments accumulate.
+Scrum vs Kanban vs XP vs SAFe|Scrum structures iterative product work, Kanban manages flow and XP emphasizes engineering practices. Scaling frameworks add coordination; choose practices from team needs rather than labels.
+Roles (PO, SM, Dev)|The Product Owner orders value, the Scrum Master supports effective Scrum and Developers build the increment. Shared delivery responsibility does not remove clear accountability.
+Ceremonies (Standup, Planning, Review, Retro)|Planning sets a goal, daily coordination adapts work, review inspects outcomes and retrospective improves the process. Keep each event tied to a decision or feedback need.
+Artifacts|Scrum artifacts make product work, sprint work and increments transparent. Their associated goals and completion criteria help teams inspect progress consistently.
+Board Design|A Kanban board visualizes the actual workflow and explicit policies. Include waiting states when they reveal where work spends time.
+WIP Limits|Work-in-progress limits constrain simultaneous unfinished work. When a limit is reached, finish or unblock existing items before starting more.
+Flow Metrics|Flow metrics describe arrival, throughput, work in progress and elapsed time. Interpret them together instead of rewarding individual busyness.
+Cycle Time|Cycle time measures elapsed time from a defined work-start point to completion. Use distributions because averages hide long-delayed items.
+Lead Time|Lead time measures elapsed time from a defined request point to delivery. State the boundaries so comparisons across teams remain meaningful.
+Cumulative Flow|A cumulative-flow diagram shows how items accumulate in workflow states. A widening band often signals a growing queue or bottleneck.
+Story Points|Story points express relative effort and uncertainty within a team's convention. They are not hours and should not compare individual productivity across teams.
+Planning Poker|Planning poker reveals differing assumptions through independent estimates and discussion. The valuable output is shared understanding, not forced numerical agreement.
+T-Shirt Sizing|T-shirt sizing groups work into coarse relative sizes. It suits early planning when detailed estimates would imply unjustified precision.
+Velocity|Velocity summarizes completed estimated work under one team's conventions. Use it cautiously for forecasting, not as a target that encourages inflated estimates.
+Burndown/Burnup|Burndown shows remaining work; burnup shows completed work and scope. Burnup makes scope changes easier to distinguish from delivery progress.
+Epics|An epic groups related outcomes too large for one small delivery item. Split it into independently valuable slices rather than technical layers alone.
+Stories|A user story connects a user's need to an outcome. Add acceptance criteria and context so the short sentence is not mistaken for a complete specification.
+Tasks|Tasks describe implementation work needed to deliver an outcome. Keep them small enough to track without losing the parent goal.
+Acceptance Criteria|Acceptance criteria define observable conditions for a specific item to be accepted. Include important failure and boundary behavior, not only the happy path.
+DoD|A Definition of Done sets shared completion standards for increments. It should include relevant quality checks rather than allowing unfinished testing to accumulate invisibly.
+Gherkin (Given-When-Then)|Given states context, When describes an action and Then states an observable result. Keep scenarios about behavior rather than brittle UI click sequences.
+Jira|Jira tracks issues and configurable workflows. Keep statuses and required fields aligned with real decisions instead of adding administrative steps without value.
+Linear|Linear organizes issues, projects and planning workflows. Use clear ownership and outcome-oriented descriptions so the tool remains a useful coordination surface.
+Trello|Trello organizes cards on boards for visual workflow tracking. Add explicit completion criteria and ownership when a simple card title is insufficient.
+Asana|Asana coordinates tasks, dependencies and project milestones. Maintain realistic dependencies so a timeline reflects actual delivery constraints.
+Notion|Notion combines documents and structured information. Establish ownership and navigation so important decisions do not become scattered, outdated pages.
+Confluence|Confluence provides shared documentation spaces. Give important pages an owner and review date and link decisions to the work they explain.
+Product Roadmap|A roadmap communicates intended outcomes and direction over time. Distinguish commitments from hypotheses and update it as evidence changes.
+Release Planning|Release planning groups ready capabilities around dependencies, risk and user value. Include rollout, support and recovery work alongside feature implementation.
+Milestones|Milestones mark meaningful outcomes or decision points. Define evidence of completion rather than using dates alone as proof of progress.
+OKRs|Objectives describe desired outcomes and key results measure progress toward them. Avoid turning a list of routine tasks into outcome metrics.
+Dev + Ops Collaboration|Development and operations share responsibility for reliable delivery. Include deployability, observability and support needs while designing features.
+Shift-Left|Shift-left moves useful feedback earlier in development. It complements production observation rather than claiming every failure can be predicted before release.
+Blameless Culture|Blameless investigation examines contributing system conditions instead of personal blame. Accountability remains through concrete corrective actions and follow-up.
+@46
+README|A README explains what the project does and how to run its supported workflow. Include prerequisites and a minimal verified example before optional details.
+Docs|Documentation should answer a defined audience's questions with maintained examples. Assign ownership and remove obsolete instructions that contradict current behavior.
+API Docs|API documentation specifies inputs, outputs, errors, authentication and examples. Keep examples aligned with executable contract checks where possible.
+Runbooks|A runbook gives repeatable operational steps for a known condition. Include verification, rollback and escalation criteria so responders can judge success.
+Playbooks|A playbook guides investigation of a broader incident class. Organize hypotheses and decision points rather than pretending every incident has one fixed sequence.
+Context|An architectural decision's context records the problem, constraints and alternatives. Future readers need the reasons that made the decision sensible at the time.
+Decision|An ADR's decision states the selected approach and its scope. Name what is actually changing instead of recording an ambiguous preference.
+Consequences|Consequences record benefits, costs and follow-up obligations of a decision. Include accepted disadvantages so later teams do not rediscover them blindly.
+Status|An ADR status distinguishes proposed, accepted, rejected and superseded decisions. Keep status changes dated and connected to the responsible review.
+Superseded|A superseded ADR remains as history and links to its replacement. Do not silently rewrite old reasoning to make it appear the new decision was always intended.
+Request for Comments|An RFC invites feedback on a concrete proposal before implementation becomes expensive. State open questions, constraints and the decision deadline.
+Design Docs|A design document explains behavior, architecture, alternatives and failure cases. Scale detail to risk rather than writing a large document for every small change.
+Peer Review|Peer review checks assumptions and consequences with people outside the implementation path. Ask focused questions and record how significant concerns were resolved.
+Constructive Feedback|Useful feedback identifies an observable issue, its impact and a possible improvement. Discuss the code or behavior rather than attributing motives to its author.
+Nit vs Blocking|Separate optional style suggestions from correctness or safety blockers. Clear severity lets authors prioritize without guessing which comments prevent approval.
+Review SLAs|A review response target reduces idle work and uncertainty. Provide escalation or reassignment when the designated reviewer is unavailable.
+Driver/Navigator|The driver operates the keyboard while the navigator reviews direction and risks. Rotate roles so both participants maintain understanding.
+Mob Programming|A group works on one task with a shared focus and rotating participation. Use it when shared understanding or complex decisions justify the coordination cost.
+Remote Pairing|Remote pairing needs clear audio, a shared workspace and explicit control handoffs. Keep sessions focused and pause to summarize decisions.
+1:1s|A one-to-one meeting creates space for feedback, obstacles and growth. Agree on follow-ups and avoid turning it solely into a status report.
+Feedback Models (SBI)|Situation-Behavior-Impact feedback anchors discussion in a specific event and observable action. Ask for the other person's context before deciding next steps.
+Growth Plans|A growth plan connects a skill goal to practice opportunities and evidence. Use achievable milestones and regular feedback rather than vague expectations.
+Status Updates|A useful update states outcome, current risk, next step and any needed decision. Distinguish completed work from estimates and unresolved assumptions.
+Escalation|Escalate when impact or authority exceeds the current team's ability to resolve it. Include evidence, attempted actions and the decision required.
+Executive Summaries|An executive summary leads with the decision or outcome and its business impact. Include only technical detail needed to understand risk or trade-offs.
+Tech Talks|A technical talk develops one clear idea through examples and evidence. Match depth to the audience and leave references for details that do not fit.
+Demos|A demo shows a concrete user outcome with a prepared fallback if infrastructure fails. Explain limitations honestly instead of presenting a scripted path as complete coverage.
+Lightning Talks|A lightning talk communicates one focused lesson in a short slot. Remove background that does not support the central example.
+Storytelling|Technical storytelling connects a problem, decision and observed result. Keep the narrative faithful to evidence and acknowledge trade-offs.
+Async Communication|Asynchronous messages include enough context for action without an immediate conversation. State the question, owner and relevant deadline explicitly.
+Time Zones|Time-zone-aware collaboration uses explicit zones and reasonable response windows. Rotate inconvenient meetings rather than always burdening the same location.
+Documentation-First|Documenting decisions before meetings helps people review and contribute asynchronously. Keep documents concise enough to remain read and maintained.
+Trade-off Discussions|Compare alternatives against agreed constraints and measurable outcomes. Separate factual uncertainty from differences in priorities.
+Priority Alignment|Align work by clarifying goals, dependencies and opportunity cost. A shared ranked list is more useful than declaring every request urgent.
+Disagreement Resolution|Restate the disputed assumption, gather evidence and identify the decision owner. Record the chosen path and revisit it when agreed evidence changes.
+@47
+ATS-Friendly Resume|Use clear headings, readable text and accurate role-relevant skills. Avoid keyword stuffing or layouts that make essential experience difficult to extract.
+GitHub Profile|A useful profile highlights maintained projects with clear setup and evidence of contribution. Quality and explainable decisions matter more than a large repository count.
+Personal Site|A personal site should make projects, experience and contact information easy to find. Keep it fast, accessible and free of unsupported claims.
+Project Showcase|Show the problem, your contribution, working result and important trade-offs. Include a demo or reproducible setup instead of screenshots alone.
+Profile Optimization|A professional profile should state your actual skills and the work you want to do. Use concrete project outcomes and keep dates consistent with your resume.
+Cold Outreach|A concise outreach message explains relevance and makes a specific reasonable request. Personalize honestly and respect a lack of response.
+Referrals|A referral is strongest when the referrer understands your relevant work. Share a suitable role and concise evidence rather than requesting a generic endorsement.
+Communities|Communities support learning through useful participation and feedback. Contribute answers, projects or discussion instead of treating every interaction as a job request.
+Patterns|Interview pattern practice links problem constraints to reusable invariants. Recognize when a familiar pattern does not apply instead of forcing it onto every question.
+Mock Interviews|Mocks rehearse clarification, reasoning, coding and communication under realistic limits. Review specific mistakes afterward rather than recording only a pass or fail.
+Timed Practice|Timed practice develops prioritization and pacing. Alternate it with untimed analysis so speed does not replace understanding.
+Company Tagged Problems|Company tags help organize practice but do not guarantee future interview questions. Track solved problems globally and revisit weak concepts across companies.
+Framework|A system-design framework covers requirements, estimates, architecture and one or two deep dives. Adapt it to the question rather than reciting a fixed checklist.
+Estimation|State assumptions and units while estimating traffic and storage. Use the result to justify a design choice rather than calculating numbers without purpose.
+Diagrams|A useful design diagram shows ownership, data flow and important boundaries. Label arrows with operations or data rather than leaving their meaning implicit.
+Trade-offs|Explain why an option fits the stated requirements and what it sacrifices. Be ready to change the choice when constraints change.
+Deep Dives|A deep dive follows one difficult path through concurrency, failures and recovery. It demonstrates understanding beyond naming infrastructure components.
+Java/Spring|Prepare object modeling, collections, transactions, dependency injection and request flow through working examples. Explain proxy and lifecycle limitations when they affect behavior.
+JVM|Understand heap, stacks, garbage collection and JIT at a practical diagnostic level. Connect symptoms to evidence such as allocation profiles and thread dumps.
+Concurrency|Explain shared state, visibility, atomicity and cancellation with concrete races. A thread-safe collection does not automatically make a multi-step workflow atomic.
+DB|Practice schema design, joins, indexes and transactions with actual queries. Explain plans and isolation anomalies are stronger evidence than memorized definitions.
+API|Design a consistent contract including validation, errors, pagination and authorization. Discuss compatibility and retries as part of normal API behavior.
+Caching|Explain cache keys, expiry, invalidation and failure fallback. Identify the authoritative source and the stale-data window the application can tolerate.
+Messaging|Describe delivery, ordering, acknowledgment and duplicate handling. Distinguish broker guarantees from the atomicity of external business effects.
+JS/TS|Know closures, asynchronous execution, equality and type narrowing. TypeScript's compile-time checks do not validate arbitrary network input at runtime.
+React Internals|Explain rendering, reconciliation, state identity and effect lifecycle through observable examples. Avoid relying on undocumented internals as application contracts.
+Performance|Measure the slow user interaction before optimizing. Discuss network cost, rendering work and memory alongside algorithm complexity.
+Accessibility|Build keyboard-operable controls with semantic HTML, visible focus and meaningful labels. Automated checks complement manual navigation and assistive-technology review.
+Browser APIs|Understand events, fetch, storage, workers and history in their security and lifecycle context. Feature-detect optional capabilities and handle permission denial.
+STAR Method|Structure an experience as Situation, Task, Action and Result. Make your personal contribution clear and use honest evidence for outcomes.
+Conflict|Describe the disagreement, how you understood other constraints and how a decision was reached. Avoid portraying collaboration as simply proving someone wrong.
+Leadership|Leadership examples show how you enabled an outcome through decisions, support or coordination. Formal title is less important than specific responsibility and impact.
+Failure Stories|Explain what failed, your role, the repair and the changed practice. A useful account acknowledges uncertainty and avoids shifting blame.
+Clarify|Restate inputs, outputs, constraints and ambiguous cases before coding. Small examples often expose misunderstandings faster than immediately choosing an algorithm.
+Brute Force|A correct simple solution establishes a baseline and reveals repeated work. State its complexity before proposing a more efficient approach.
+Optimize|Optimize the identified bottleneck using constraints and invariants. Explain why the new approach remains correct rather than only announcing a lower complexity.
+Test|Trace normal, boundary and invalid cases against the code. Include empty inputs, duplicates and overflow where the problem contract allows them.
+Complexity|Report time and extra space in terms of clearly named input sizes. Include recursion depth and output size when they materially affect the result.
+Time Management|For a take-home task, deliver a working core before optional polish. State incomplete parts and trade-offs instead of hiding them behind excessive scaffolding.
+Documentation|Document setup, assumptions and important decisions for a reviewer unfamiliar with the project. Verify the instructions from a clean environment.
+Testing|Choose tests that prove the assignment's main behavior and failure cases. Avoid large suites that only mirror implementation details.
+Clean Code|Use clear names and coherent responsibilities that match the task's size. Extra abstractions can make a small assignment harder to understand.
+Compensation|Compare total compensation, vesting, benefits and obligations rather than salary alone. Confirm material terms in the written offer and use current local advice for legal or tax questions.
+Levels (L3/L4/L5)|Level labels vary by employer and are not directly comparable. Ask about expected scope, independence and promotion criteria instead of inferring them from the number.
+Equity|Equity compensation has value and risk tied to instrument terms, vesting and liquidity. Understand the actual grant documents before comparing it with cash.
+RSU|Restricted stock units typically vest under defined service or performance conditions. Tax and settlement treatment depend on jurisdiction and plan terms.
+Sign-On|A sign-on payment may include repayment conditions if employment ends early. Compare the written timing and clawback terms, not only the headline amount.
+Finding Projects|Choose open-source projects you can run and whose goals interest you. Read recent activity and contribution guidance before committing to a large change.
+Contribution Guide|Contribution guides define setup, style, tests and review expectations. Follow the project's actual process and discuss broad changes before investing heavily.
+First PR|A first pull request should solve a clear, bounded issue with relevant validation. Explain the resulting behavior so maintainers can review it without private context.
+Maintainership|Maintainers balance review, releases, compatibility and community needs. Sustainable maintenance requires documented processes and shared ownership, not constant personal availability.
+Pramp|Use peer mock-interview services to practice both solving and giving feedback. Availability and current product offerings should be checked before scheduling preparation around one service.
+Interviewing.io|Technical mock-interview platforms can provide realistic practice and feedback. Compare current access, format and privacy terms before sharing personal or employer information.
+LeetCode Mock|Mock interview sessions can rehearse time-bounded problem solving. Review reasoning and mistakes afterward rather than treating the platform score as a hiring prediction.
+Exponent|Interview-preparation services offer structured practice resources in supported areas. Verify current content and access before relying on a particular course or feature.

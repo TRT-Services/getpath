@@ -1,0 +1,194 @@
+@Reasoning Ability
+Analogy|Identify the exact relationship in the first pair and apply the same direction to the second. “Bird:wing” describes a whole-part relation, not merely two associated words.
+Classification|Find the rule shared by all but one item. Check every option because several superficial similarities may suggest different answers.
+Coding Decoding|Infer a consistent transformation from the examples and test it against all given pairs. Do not assume a letter shift when position, reversal or substitution also changes.
+Blood Relations|Draw people as distinct nodes and label relationships explicitly. Gender and generation must follow the statements rather than assumptions from names.
+Direction Sense|Track movement on coordinates and update facing direction separately. Final displacement differs from total distance traveled.
+Ranking & Order|Translate rank from opposite ends using total=top rank+bottom rank−1 for one person. Shared ranks require a different interpretation.
+Syllogism|A conclusion follows only if it is true in every model satisfying the premises. “All A are B” does not imply that any A exists unless existence is stated.
+Seating Arrangement|Represent positions and facing directions before applying clues. Left and right depend on the person's orientation, especially around a circle.
+Puzzles|Convert each clue into a constraint and maintain possible assignments. Eliminate only what contradicts a clue, not what seems unusual in real life.
+Inequality|Chain inequalities only when their directions justify a comparison. From A>B and C>B, no fixed order between A and C follows.
+Statement & Assumptions|An assumption is an unstated condition needed for the argument. Test whether denying it undermines the stated reasoning.
+Statement & Conclusions|A conclusion must follow from the supplied statement without extra facts. Distinguish certainty from a merely plausible consequence.
+Statement & Arguments|A strong argument is relevant and materially supports or challenges the proposal. Emotional wording or an unrelated true fact does not make it strong.
+Course of Action|Choose actions that address the stated problem, are feasible and avoid unsupported extremes. Immediate containment and long-term prevention serve different purposes.
+Cause & Effect|A cause must plausibly precede and influence an effect. Correlation or sequence alone does not establish a causal relationship.
+Input Output|Infer the machine's stepwise arrangement rule from consecutive states. Apply exactly one stated transformation per step rather than jumping to the final sorted form.
+Decision Making|Apply the given eligibility and exception rules consistently. Do not substitute personal preferences for the problem's decision policy.
+Data Sufficiency|Determine whether the statements uniquely answer the question, without necessarily calculating the answer. Test each alone before combining them.
+Figure Series|Track changes in rotation, count, position, shading and size separately. A valid rule should explain every transition, not only the first two figures.
+Mirror & Water Images|A vertical mirror reverses horizontal position; a water reflection reverses vertical position. Reflect the entire figure, including symbol orientation.
+Cube & Dice|Use face adjacency and opposite-face constraints from valid views. A visible pair of adjacent faces cannot also be opposite.
+Counting Figures|Count systematically by size and orientation. Mark composite shapes as well as the smallest units to avoid omissions and double counting.
+Paper Folding & Cutting|Unfold in reverse order and reflect each cut across every fold line. Cuts on a fold may merge instead of producing separate holes.
+Embedded Figures|Match the target's connected edges and angles within the larger figure. Rotation may be allowed only if the question permits it.
+Figure Matrix|Look for a consistent row or column operation such as union, subtraction or rotation. Validate the rule on complete rows before filling the missing cell.
+Word Letter Number|Analogies may relate word meanings, alphabet positions or numerical operations. Keep the relationship type and direction consistent across both pairs.
+Meaning Based|Meaning-based analogies compare relations such as synonym, antonym, tool-user or category-member. Identify the relation before comparing answer vocabulary.
+Double Analogy|A double analogy must satisfy both given relationships at once. An option fitting only one side is insufficient.
+Completion|Complete the missing term using a rule supported by all supplied terms. Avoid choosing an answer merely because it resembles the nearest item.
+Odd One Out|State the property shared by the remaining items and verify it for each. Prefer the intended structural rule over arbitrary facts about one option.
+Group Classification|Group items by a common defining property, such as all being prime numbers. Check that the property is meaningful and consistently applied.
+Word Classification|Word groups may share meaning, grammatical role or letter structure. Determine which dimension the examples support before selecting the exception.
+Letter Shifting|Convert letters to alphabet positions and apply the same signed shift. Wrap past Z or before A only when the coding rule uses cyclic positions.
+Pattern Coding|Pattern codes may combine reversal, alternating shifts and position changes. Decompose the transformation into testable steps.
+Fictitious Language|Compare shared words across coded sentences to infer shared code tokens. A unique mapping requires enough contrasting examples.
+Conditional Coding|Conditional coding changes the transformation under stated cases. Apply the case condition first, then the relevant code rule.
+Family Tree Method|Draw generations on separate levels and use distinct nodes for each person. Check whether two descriptions necessarily refer to the same individual.
+Coded Relations|Translate each relationship symbol into plain language before chaining it. Preserve direction: “A is parent of B” differs from “A is child of B.”
+Puzzle Based|Combine family relations with other constraints in a table or graph. Keep uncertain gender or identity unresolved until a clue determines it.
+Symbol Based|Symbol-based relation questions define a small grammar of relationships. Expand the expression carefully and check which person's relation is being asked.
+Cardinal Directions|Use north as positive vertical and east as positive horizontal coordinates. South and west subtract from those axes.
+Shadow Problems|Shadow direction is opposite the light source under the simplified model. Morning/evening assumptions must be stated; real sun position varies by location and season.
+Distance Calculation|Straight-line distance follows the displacement vector. For perpendicular offsets 3 and 4, distance is 5 even if the traveled path totals 7.
+Turns|A right or left turn changes orientation by the stated angle. Update orientation before interpreting the next forward movement.
+Top Bottom Position|For a unique rank r from the top among n people, bottom rank=n−r+1. Inclusive counting explains the +1.
+Rank Interchange|After two people exchange positions, use the changed ranks to infer their original positions or total count. Separate position numbers from distance between them.
+Comparison Based|Represent pairwise comparisons as ordered constraints. If no chain connects two items, their relative rank may remain undetermined.
+Venn Diagram Method|Venn diagrams test set relationships in syllogisms. Draw all allowed placements or seek a counterexample rather than treating one convenient diagram as proof.
+100-50 Rule|Informal “100-50” syllogism shortcuts are not universal logic rules. Translate all/some/no statements into set constraints and check existence explicitly.
+Possibility Cases|A possibility conclusion is valid when at least one model satisfies both premises and the proposed relation. It differs from a conclusion true in every model.
+Either-Or|An either-or conclusion requires the alternatives jointly cover all valid cases and individually are not already established under the test convention. Check whether they are truly complementary.
+Circular Linear Square|Choose a position model matching the arrangement geometry. Fix one seat in a circle to remove rotational duplicates when absolute directions are irrelevant.
+Facing Center Outside|For inward-facing people, left/right follow one circular orientation; outward-facing reverses it. Draw a local facing arrow to avoid memorized-direction errors.
+Floor Based|Number floors consistently and translate “above” into a larger or smaller index accordingly. Distinguish immediately above from somewhere above.
+Row Based|Assign row positions and facing directions separately. Opposite-facing rows reverse the interpretation of left and right.
+Day Month Year|Calendar puzzles combine ordering with category assignments. Account for unequal month lengths only when actual dates, rather than labels, are involved.
+Box Stacking|Represent stack positions from bottom to top and encode adjacency separately from general above/below clues. Check whether the number of intervening boxes is inclusive.
+Floor Puzzle|Use a floor-by-attribute table and propagate one clue at a time. Keep alternative placements when a clue does not uniquely fix a floor.
+Coded Inequality|Replace symbols with their defined comparison operators before reasoning. A chain containing opposing inequality directions may not determine its endpoints.
+Direct Inequality|Transitivity permits A>B>C to imply A>C. Equality can join compatible chains, but A≥B does not prove A>B.
+Either-Or Case|For a fixed pair, mutually exclusive complementary comparisons can cover all possibilities. Verify both subject order and equality cases before choosing either-or.
+Complementary Pair|Complementary propositions cannot both be false or both be true within the chosen logic. “A>B” and “A≤B” are complementary for ordered real values.
+Implicit Explicit|Explicit information is stated directly; implicit information must be justified by the argument. Common knowledge should not be smuggled into a formal conclusion question.
+Validity Test|Negate a proposed necessary assumption and check whether the argument still works. If it does, the assumption may be optional rather than necessary.
+Negative Assumption|A negative assumption excludes a condition that would undermine the argument. Its wording can be negative while its logical role remains necessary support.
+Direct Conclusion|A direct conclusion follows through a short explicit inference from the statement. Rewording is acceptable only when it preserves quantifiers and scope.
+Indirect Conclusion|An indirect conclusion follows through several valid intermediate steps. Write those steps to expose any unsupported assumption.
+Validity|An inference is valid when no premise-satisfying case makes its conclusion false. One counterexample is enough to reject a claimed necessary conclusion.
+Strong vs Weak|Argument strength depends on relevance, factual support and significance to the decision. Length or confident wording does not establish strength.
+Strong|A strong argument addresses the central issue with a consequential reason. It should remain persuasive without relying on an unstated extreme assumption.
+Weak|A weak argument is irrelevant, unsupported or too minor to justify the decision. A fact can be true and still fail to support the proposed conclusion.
+Relevant Argument|A relevant argument changes the assessment of the actual proposal. Check that it concerns the same population, outcome and conditions.
+Policy Based|Policy arguments should connect the proposed rule to its intended effect and practical constraints. Avoid assuming every policy works perfectly or fails universally.
+Practical Course|A practical action can be implemented with the available authority and resources. It should address the stated cause or immediate harm.
+Immediate Action|Immediate action contains urgent harm or gathers essential facts. It should not replace a later investigation when the cause remains uncertain.
+Preventive Measure|A preventive measure reduces recurrence by addressing a contributing condition. Punishment alone is not automatically prevention.
+Direct Cause|A direct cause acts through a short specified mechanism on the effect. Evidence of timing alone is insufficient without a plausible link.
+Indirect Cause|An indirect cause affects the outcome through intermediate factors. Identify the chain and consider alternative explanations.
+Coincidence|Two events may occur together without causing one another. A third factor or random variation can explain the association.
+Machine Processing|An input-output machine transforms a sequence under a repeatable rule. Compare adjacent steps to identify which elements move or change.
+Shifting Arranging|Track original positions while items move into an arranged order. Already placed elements may remain fixed depending on the demonstrated rule.
+Pattern Recognition|A proposed pattern must explain all observed steps. Multiple fitting rules may leave the next output ambiguous unless the question supplies more constraints.
+Eligibility Criteria|Translate eligibility rules into required conditions and explicit exceptions. Meeting most criteria is insufficient when every required condition must hold.
+Conditional Decision|A conditional decision applies the specified branch only when its premise holds. Do not reverse “if” into “only if” without justification.
+2-Statement Analysis|Test statement 1 alone, statement 2 alone and then both together. Look for two valid answers to disprove sufficiency.
+3-Statement Analysis|Evaluate the requested combinations of three statements systematically. Redundant information does not necessarily make an otherwise ambiguous question unique.
+Rotation Pattern|Track angle and direction of rotation across figures. Distinguish rotation from reflection, which changes handedness.
+Element Change|Count additions, removals, color changes and position changes separately. A repeated cycle may combine more than one operation.
+Size Pattern|Size patterns may scale one component while leaving others fixed. Compare relative dimensions rather than apparent screenshot size alone.
+Vertical Horizontal Mirror|Reflection in a vertical line swaps left/right; reflection in a horizontal line swaps top/bottom. Points on the mirror line remain fixed.
+Water Reflection|A water-image puzzle reflects across a horizontal line. Reverse vertical position while preserving horizontal position.
+Clock Mirror|Reflect each clock hand across the stated mirror line. For ordinary vertical mirrors, check the familiar 12:00 subtraction using exact hand positions.
+Opposite Faces|Opposite cube faces never share an edge. Use several views or a valid net to identify opposites rather than assuming standard dice numbering.
+Adjacent Faces|Adjacent cube faces share an edge. Three faces visible at one corner are pairwise adjacent and cannot contain an opposite pair.
+Unfolded Cube|A cube net folds six squares into faces without overlap. Track each face's orientation through folds to determine adjacency and opposition.
+Open Dice|An open-dice diagram is a cube net, not a flat adjacency map. Faces touching in the net stay adjacent, but some separated faces also meet after folding.
+Triangle Count|Count triangles by choosing valid straight-sided triples at each size. A shape with a bent boundary is not one triangle.
+Square Rectangle Count|In an m×n cell grid, rectangles total C(m+1,2)C(n+1,2). Count squares separately by summing possible placements for each side length.
+Line Count|Distinguish drawn strokes from distinct line segments between marked points. Collinear points can create several segments on one straight line.
+Paper Folding Pattern|Each fold reflects one region over a fold axis. Preserve the stack order when later cuts depend on which layers overlap.
+Paper Cutting Hole|A cut through folded layers appears at reflected positions after unfolding. A cut touching a fold can join its reflected copy.
+Unfolding|Undo folds in reverse order and mirror current cut marks at each step. Reversing all folds at once often misses orientation changes.
+Hidden Shape|Find the target's exact connected outline within a larger figure. Extra surrounding lines do not invalidate a match unless the question says otherwise.
+Visual Perception|Compare lengths, angles, connectivity and orientation independently. Familiar-looking silhouettes can hide a missing edge or reversed component.
+Figure Completion|Complete a figure by preserving its established symmetry or construction rule. Verify all boundaries align, not just one local feature.
+Row Column Pattern|A matrix rule should operate consistently across complete rows or columns. Test whether figures combine by union, intersection, subtraction or rotation.
+Missing Figure|Infer the missing cell only after validating the same transformation elsewhere. A visually attractive option is not evidence of the rule.
+3×3 Matrix|In a 3×3 reasoning matrix, compare each row and column for repeated transformations. Track counts and shading separately when multiple rules coexist.
+@English Language
+Parts of Speech|A word's role depends on its use: “work” is a noun in “my work” and a verb in “I work.” Identify function within the sentence.
+Tenses|Tense and aspect locate an event and describe its completion or continuation. “I worked” and “I have worked” connect the event to time differently.
+Subject Verb Agreement|A finite verb agrees with its grammatical subject, not the nearest noun. “The list of topics is ready” uses singular “list.”
+Articles A An The|Use a/an for an indefinite singular count noun and the for an identifiable referent. Choose a/an by sound: “an hour” but “a university.”
+Prepositions|Prepositions express relations such as place, time and direction. Many combinations are conventional: “interested in” and “depend on” need contextual practice.
+Conjunctions|Conjunctions connect words, phrases or clauses. Coordinating links equal units; subordinating makes one clause dependent on another.
+Active Passive Voice|Active voice foregrounds the actor; passive foregrounds the affected entity. “The team fixed it” becomes “It was fixed by the team,” preserving tense.
+Direct Indirect Speech|Reported speech adapts pronouns, time references and sometimes tense to the reporting context. Backshift is not automatic when the statement remains current or universally true.
+Modals|Modal verbs express ability, permission, obligation or possibility. “Must” signals stronger obligation than “should,” while context determines whether “could” means past ability or possibility.
+Conditional Sentences|Conditionals connect a condition with an outcome. Choose tense forms according to real, hypothetical or counterfactual meaning rather than time words alone.
+Synonyms & Antonyms|Synonyms overlap in meaning but may differ in register or collocation. Select an antonym or synonym that fits the sentence's actual sense.
+Reading Comprehension|Separate the passage's claims from your own background knowledge. Support answers with text and distinguish stated facts from warranted inferences.
+Idioms & Phrases|An idiom's meaning is often not the sum of its words. “Break the ice” means ease initial social tension, not damage frozen water.
+One Word Substitution|One-word substitution replaces a precise definition with a matching term. Preserve meaning and grammatical form rather than choosing a vaguely related advanced word.
+Cloze Test|Use sentence grammar and passage meaning together to fill blanks. Recheck the whole passage after choosing locally plausible answers.
+Para Jumbles|Reconstruct paragraph order using topic introduction, references, connectors and logical progression. A pronoun usually follows a clear antecedent.
+Spelling Correction|Check word form and sentence meaning, especially homophones. Sound-based guesses fail for irregular spellings, so learn recurring patterns with exceptions.
+Sentence Improvement|Improve grammar while preserving intended meaning and parallel structure. Avoid replacing a correct simple phrase merely because another sounds more formal.
+Noun Pronoun Verb|Nouns name entities, pronouns refer to them and verbs express actions or states. In “Maya codes; she learns,” Maya is a noun, she a pronoun and codes/learns verbs.
+Adjective Adverb|Adjectives modify nouns; adverbs modify verbs, adjectives or other adverbs. “A careful reader reads carefully” shows the contrast.
+Preposition Conjunction|A preposition introduces a complement, while a conjunction links units or clauses. “After lunch” uses a noun complement; “after we ate” introduces a clause.
+Interjection|An interjection expresses a reaction independently, such as “Oh!” or “Wow!” Its punctuation depends on intensity and context.
+12 Tense Chart|The teaching chart combines present/past/future reference with simple, continuous, perfect and perfect-continuous forms. Future time in English uses several constructions, not one inflected future tense.
+Present Past Future|Time reference locates events before, at or after the speaking point. Verb form and context work together: “The train leaves tomorrow” refers to the future.
+Simple Continuous|Simple aspect presents a fact or event; continuous aspect presents ongoing activity around a reference time. Some stative verbs resist ordinary continuous use.
+Perfect Perfect Continuous|Perfect forms connect an earlier event to a reference time; perfect continuous emphasizes duration or ongoing activity. “Has read” and “has been reading” imply different completion focus.
+Singular Plural Rules|Identify the head subject before choosing the verb. Intervening plural phrases do not change “The quality of the answers is high.”
+Either Neither|Either/neither used alone often takes singular agreement in formal usage. In either...or/neither...nor constructions, agreement can depend on the coordinated subjects and style convention.
+Collective Nouns|Collective-noun agreement varies with dialect and whether the group is viewed as a unit or individuals. Keep pronouns consistent with the chosen interpretation.
+Special Cases|Indefinite pronouns, quantities and coordinated subjects require meaning-aware agreement. “Ten minutes is enough” treats the duration as one amount.
+Indefinite Definite|Indefinite articles introduce a nonspecific singular count noun; the definite article identifies a known or specified referent. “A book” can become “the book” after introduction.
+Omission of Articles|Plural and uncountable nouns can take no article for general meaning: “Books help” and “Water freezes.” Specific reference may require “the.”
+Fixed Expressions|Some article patterns are conventional, such as “at home” or “in a hurry.” Learn the complete phrase and its dialect/context rather than applying one universal omission rule.
+Time Place Direction|Common patterns include at a precise time, on a day and in a month; movement often uses to/into. Spatial meanings still depend on the noun and context.
+Phrasal Prepositions|Multiword prepositions act as one relation, such as “in front of” or “because of.” Follow them with an appropriate noun phrase or gerund construction.
+Fixed Prepositions|Certain words select conventional prepositions: “responsible for,” “similar to,” “insist on.” Memorize them through complete example sentences.
+Coordinating Subordinating|Coordinators such as and/but link equal units; subordinators such as because/although introduce dependent clauses. Punctuation follows clause structure, not sentence length alone.
+Correlative|Correlative pairs include both...and, either...or and not only...but also. Keep the structures on both sides grammatically parallel.
+Compound Sentences|A compound sentence joins independent clauses with suitable punctuation or coordination. A comma alone usually creates a comma splice.
+Transformation Rules|Voice transformation moves the object into subject position and uses an appropriate form of be plus past participle. Only suitable transitive constructions support an ordinary passive.
+Tense Changes|Passive voice preserves tense through the auxiliary: “writes” becomes “is written,” and “wrote” becomes “was written.” The main verb remains a past participle.
+Modal Changes|A modal passive uses modal+be+past participle: “They must review it” becomes “It must be reviewed.” Preserve the original modal meaning.
+Imperative|An imperative gives a command, request or instruction, usually with an understood “you.” Reported commands commonly use ask/tell plus an infinitive.
+Reporting Verbs|Reporting verbs differ in grammar and meaning: “say something,” “tell someone something,” “advise someone to act.” Choose the pattern matching the verb.
+Pronoun Change|Reported-speech pronouns follow the actual speaker, listener and referent. Do not mechanically replace every “I” with “he.”
+Time Place Change|Words such as here/today may become there/that day when the reporting context changes. Keep them unchanged when the original reference still applies.
+Questions|Reported questions use statement word order: “She asked where he was.” Yes/no questions use if or whether rather than retaining question inversion.
+Can Could May Might|Can/could express ability or permission in context; may/might often express possibility. Degree of certainty depends on context rather than a fixed percentage.
+Must Should Would|Must can express obligation or strong deduction; should advice or expectation; would hypothetical or habitual meaning. Identify intended function before substituting one modal.
+Ought to Need to|Ought to commonly expresses advice or duty; need to expresses necessity. Their grammatical patterns differ from bare modal constructions such as must go.
+Deduction|Modal deduction expresses inference: “must be” suggests strong confidence and “might be” uncertainty. “Must not” usually prohibits, while “can't be” commonly expresses negative deduction.
+Type 0 1 2 3|Teaching labels group general truths, real future possibilities, hypothetical present/future situations and counterfactual past situations. Match the form to meaning, not a rigid numerical recipe.
+Mixed Conditionals|Mixed conditionals connect different time references, such as a past cause with a present result. “If I had slept, I would feel better now” illustrates this.
+Unless If Only|Unless means roughly “if not” in suitable conditions; if only expresses a wish or regret. They are not interchangeable connectors.
+Wish|Wish often uses past forms for present unreality and past perfect for past regret. “I wish I knew” concerns present knowledge, not necessarily past time.
+Common Synonyms List|Build synonym groups with context and register: “begin” and “commence” overlap, but the latter is more formal. Test substitutions in complete sentences.
+Antonym Pairs|Antonyms may be gradable, complementary or relational, such as hot/cold, alive/dead and buy/sell. Negating one word does not always imply its antonym.
+Contextual Usage|A word can have several senses, so surrounding grammar and topic determine meaning. “Light” may mean illumination, low weight or pale color.
+500+ Words|The legacy label names a vocabulary study target, not 500 explanations on this page. Learn words in contextual families with definitions, examples and spaced review rather than claiming an unprovided list.
+Passage Strategies|Read for structure, main claim and evidence before selecting answers. Return to the relevant passage when options differ by a small qualifier.
+Question Types|Comprehension questions ask about main ideas, details, inference, tone or word meaning. The required evidence changes with the question type.
+Speed Reading|Reading speed should preserve comprehension. Preview structure and reduce unnecessary rereading, but slow down for dense reasoning or unfamiliar terminology.
+Skimming Scanning|Skimming finds overall structure and main ideas; scanning locates a specific fact. Neither replaces careful reading when evaluating an inference.
+Top 100 Idioms|This source label indicates an idiom collection goal. Start with precise usage such as “on the same page” meaning shared understanding; avoid assuming every idiom fits formal writing.
+Meaning Usage|An idiom needs both a definition and a natural context. “A blessing in disguise” describes an initially unwelcome event with a beneficial result.
+Phrasal Verbs|Phrasal verbs combine a verb and particle with a conventional meaning. Object placement differs: “turn it off” is natural, while “look it after” is not.
+Body Parts Idioms|Expressions such as “keep an eye on” use body words figuratively. Interpret the complete phrase rather than each word literally.
+Common Substitutions|Match a definition precisely: a person studying birds is an ornithologist; a person studying insects is an entomologist. Similar fields are not interchangeable.
+Category Wise|Grouping vocabulary by domains such as government or science helps contrast related terms. Include distinguishing features rather than memorizing isolated labels.
+Government Terms|Government terms describe specific institutions or power structures. Democracy, monarchy and bureaucracy refer to different dimensions and should not be treated as simple synonyms.
+Fill in Blanks|Use grammar to narrow possible forms and context to select meaning. Check agreement, tense and collocation after inserting the answer.
+Context Clues|Definitions, contrasts and examples around an unfamiliar word can reveal its meaning. A connector such as “however” often signals a contrast.
+Grammar Based|Grammar-based cloze items test structures such as articles, agreement and verb forms. Identify the grammatical role of the blank before comparing vocabulary.
+Vocabulary Based|Vocabulary-based cloze items require meaning and natural collocation. Two dictionary synonyms may not both fit the surrounding phrase.
+Sentence Arrangement|Find an introducing sentence, then follow references and logical links. A sentence beginning “This result” normally needs an earlier result to refer to.
+Connectors|Connectors signal addition, contrast, cause or sequence. “Therefore” requires a supporting reason, while “however” introduces a contrast.
+Opening Closing Sentence|An opening establishes the subject; a closing resolves or summarizes the development. Avoid forcing a broad sentence first when its pronouns depend on prior context.
+Commonly Misspelled|Learn difficult spellings with meaningful chunks, such as separate and accommodation. Verify uncertain forms in a reliable dictionary rather than relying only on pronunciation.
+Rules ie ei|The “i before e” mnemonic has many exceptions, including weird and science. Treat it as a limited memory aid, not a universal spelling rule.
+Silent Letters|Silent letters reflect spelling history and word families, such as the k in know. Learn the written form with pronunciation and related words.
+Homophones|Homophones sound alike but differ in meaning or spelling, such as their/there/they're. Sentence grammar and meaning determine the correct form.
+Error Spotting|Check sentence structure, agreement, tense, reference and parallelism systematically. Do not change accepted dialect or style merely because another form is familiar.
+Phrase Replacement|A replacement must correct the issue while preserving meaning and grammar. Compare the entire revised sentence, not only the substituted words.
+Grammar Correction|Correct grammar with the smallest clear change that preserves intent. Check that fixing one clause has not created inconsistent tense or reference elsewhere.

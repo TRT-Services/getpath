@@ -1,0 +1,139 @@
+@11
+JDK/JRE/JVM|The JDK provides development tools; a runtime supplies libraries and the JVM that executes bytecode. Compile with javac, then run with java.
+Variables|A variable holds a primitive value or an object reference. Java passes both by value; reassigning a parameter never reassigns the caller's variable.
+Types|Primitive types store numeric, character or boolean values; reference types refer to objects or null. Use long before arithmetic that can overflow int.
+Operators|Arithmetic, comparison, logical and assignment operators produce values. Integer division truncates toward zero; && and || short-circuit evaluation.
+Control Flow|Conditions choose branches and loops repeat work. Define the loop invariant and stopping condition before writing nested control flow.
+Arrays|An array has a fixed length and indexed elements of one component type. Access is constant time; an invalid index throws an exception.
+var|Local variable inference determines a static type from the initializer. It is not dynamic typing and cannot replace field or method parameter types.
+Objects|An object combines identity, state and behavior. Two references can share one mutable object, so updates through either reference affect the same state.
+Encapsulation|Keep representation private and expose operations that preserve invariants. A balance should change through validated deposit or withdrawal methods, not a public field.
+Inheritance|A subclass specializes a superclass and inherits accessible behavior. Use inheritance only when the subtype can honor the parent's behavioral contract.
+Polymorphism|An overridden instance method is selected using the runtime object's class. A List reference can therefore use ArrayList or LinkedList implementations.
+Abstraction|Expose the operations clients need while hiding implementation choices. An interface for payments lets callers request a charge without depending on gateway details.
+Interfaces|An interface defines a contract implemented by classes. Prefer small capability interfaces; default methods provide reusable behavior without instance fields.
+Inner Classes|A non-static inner class retains an enclosing instance; a static nested class does not. Prefer static nesting when outer-instance access is unnecessary.
+Static|Static members belong to the class rather than each instance. Shared mutable static state needs synchronization and complicates test isolation.
+Final|A final variable cannot be reassigned; a final reference may still point to a mutable object. Final methods prevent overriding and final classes prevent subclassing.
+Packages|Packages organize types and provide a namespace and package-level access boundary. A directory layout convention helps tools locate the corresponding source files.
+Access Modifiers|Private restricts access to the enclosing class context; package-private to the package; protected also permits qualifying subclass access; public exposes an API.
+Records|Records declare transparent data carriers with generated accessors, equality and hashing. Their fields are final, but referenced collections still require defensive copying.
+Sealed Classes|A sealed type explicitly lists permitted direct subtypes. This creates a controlled hierarchy useful for exhaustive domain modeling and pattern-based dispatch.
+Pattern Matching|Pattern matching combines a type test with extracting a typed variable or record components. Check the selected Java version before using newer pattern syntax.
+Hierarchy|Throwable separates Error from Exception; RuntimeException is an Exception subtype. Catch failures the program can handle rather than indiscriminately catching Throwable.
+Checked/Unchecked|Checked exceptions must be caught or declared; unchecked exceptions extend RuntimeException or Error. Choose an exception contract based on realistic caller recovery.
+Custom|A custom exception communicates a domain-specific failure, such as an invalid booking transition. Preserve the original cause and avoid including secrets in its message.
+try-with-resources|Resources implementing AutoCloseable close automatically in reverse declaration order. If work and closing both fail, the close failure becomes a suppressed exception.
+Multi-catch|A catch block can handle several unrelated exception types with one recovery path. Alternatives cannot have a subclass relationship with one another.
+Methods|A generic method declares type parameters before its return type. For example, a method returning T can preserve an input element's compile-time type.
+Bounded Types|A bound such as T extends Number restricts permitted type arguments and exposes the bound's operations. Bounds do not enable arithmetic operators on arbitrary T values.
+Wildcards|Use ? extends T to read T values and ? super T to accept T values. This producer/consumer rule avoids unsafe assumptions about unknown element types.
+Type Erasure|Most generic type information is checked at compilation and erased from runtime instances. You cannot directly instantiate new T() or test instanceof List<String>.
+List|A List preserves positional order and permits duplicates. ArrayList offers constant-time indexed access; inserting in its middle shifts later elements.
+Set|A Set rejects duplicate elements according to its equality rules. Objects used in a HashSet need consistent equals and hashCode implementations.
+Map|A Map associates unique keys with values. Mutating a key field used by equals or hashCode after insertion can make a hash-based entry unreachable.
+Queue|A Queue models ordered processing; ordering depends on the implementation. Prefer offer, poll and peek when an empty or full queue is an expected condition.
+Deque|A Deque supports insertion and removal at both ends. ArrayDeque is a practical stack or queue when null elements and concurrent access are unnecessary.
+Comparable/Comparator|Comparable defines a type's natural order; Comparator supplies an external order. Use Integer.compare rather than subtraction that might overflow.
+Concurrent Collections|Concurrent collections provide documented thread-safe operations and iteration semantics. An individually safe get followed by put is not automatically one atomic update.
+Lambda|A lambda supplies an implementation of a functional interface. Captured local variables must be final or effectively final; captured objects can still be mutable.
+Functional Interfaces|A functional interface has one abstract method, such as Predicate.test. The @FunctionalInterface annotation asks the compiler to enforce that contract.
+Method Refs|A method reference reuses an existing method where a compatible functional interface is expected. String::length represents applying length to each supplied string.
+Streams|A stream describes a lazy pipeline ending in a terminal operation. Avoid stateful side effects; parallel execution is not automatically faster or safe.
+Optional|Optional represents a potentially absent return value. Prefer map, flatMap or orElseGet over unchecked get; orElse evaluates its argument eagerly.
+Threads|Threads execute concurrently within a process and share heap objects. Shared mutable state requires a visibility and synchronization strategy, not just careful timing.
+Runnable|Runnable describes work with no returned value and no declared checked exception. Pass it to an executor instead of creating an unbounded number of threads.
+Callable|Callable returns a value and may throw a checked exception. An executor normally exposes its eventual result through a Future.
+Synchronization|A synchronized block acquires an object's monitor and establishes visibility on matching unlock/lock operations. Protect every access participating in the same invariant.
+Locks|Explicit locks support features such as timed or interruptible acquisition. Release a successfully acquired lock in finally to avoid permanently blocking other threads.
+ExecutorService|An executor separates task submission from thread management. Bound concurrency and queues where appropriate, and shut down the executor when its owner stops.
+CompletableFuture|CompletableFuture composes asynchronous stages and failures. Select executors deliberately; blocking I/O on a shared computation pool can starve unrelated work.
+Atomic|Atomic classes implement indivisible updates such as compare-and-set. AtomicInteger protects one value; it does not automatically preserve invariants across several fields.
+Virtual Threads|Virtual threads make many blocking tasks economical by multiplexing onto carrier threads. They do not speed CPU-bound computation or remove database connection limits.
+Structured Concurrency|Structured concurrency organizes child tasks within an owning scope with coordinated cancellation. Its API and preview status depend on the JDK; pin and verify the version.
+File I/O|File operations can partially fail or observe concurrent changes. Specify character encoding and close resources; do not assume a path exists because an earlier check succeeded.
+BufferedReader/Writer|Buffering reduces small underlying reads or writes. Use an explicit charset and close or flush a writer before expecting its buffered output to be visible.
+Serialization|Java object serialization encodes object graphs but couples data to class structure. Never deserialize untrusted bytes with unrestricted native Java deserialization.
+NIO Channels|Channels transfer bytes through buffers and can support non-blocking I/O. Track buffer position and limit correctly when switching between writing and reading.
+Path/Files|Path models filesystem locations and Files performs operations. Normalize and validate user-supplied paths against an allowed root before accessing uploaded or exported files.
+Memory Model|The Java Memory Model defines when writes become visible between threads. Happens-before relationships from locks, volatile and task coordination are stronger guarantees than elapsed time.
+GC (G1, ZGC)|Garbage collectors reclaim unreachable heap objects with different throughput, memory and pause trade-offs. Choose and tune a collector from measured workload behavior.
+JIT|The just-in-time compiler optimizes frequently executed code using runtime profiles. Warm-up and deoptimization make a single cold timing unreliable for performance comparisons.
+JVM Tuning|Measure allocation, GC pauses, CPU and memory limits before changing JVM flags. A larger heap can reduce collections but increases footprint and may affect pause behavior.
+JMX|Java Management Extensions expose management attributes and operations. Secure remote management access; monitoring interfaces can disclose internals or permit administrative actions.
+module-info|module-info.java declares a named module's dependencies and exported packages. JPMS boundaries complement packages; reflection may need an explicit opens declaration.
+Requires|A requires directive declares a module dependency. requires transitive also makes that dependency readable to modules that depend on the declaring module.
+Exports|An exports directive exposes a package's public types to other modules. It does not open private members to deep reflection; opens serves that separate purpose.
+Text Blocks|Text blocks express multiline strings with controlled indentation and escaping. They improve embedded SQL or JSON readability without making those strings automatically valid or safe.
+Switch Expressions|A switch expression produces a value and must cover its possible cases. Arrow cases avoid accidental fall-through; a block can yield its result.
+@11-02
+Classes|A class defines fields, constructors and methods for its instances. Initialize valid state in the constructor and keep class responsibilities narrow enough to test independently.
+@11-05
+Classes|A generic class declares a type parameter such as Box<T>. Its clients gain compile-time type checking without casts, while each instance still follows Java's erasure rules.
+@12
+Big O|Big O bounds how resource use grows with input size. O(n log n) describes growth, not exact milliseconds; also state assumptions and worst or average case.
+Time/Space|Time complexity counts work and space complexity counts memory as input grows. State whether space includes the input, output and recursion stack.
+Amortized|Amortized analysis bounds a sequence of operations without relying on probability. Dynamic-array append is amortized O(1) even though an occasional resize copies O(n) elements.
+Two Pointers|Maintain two positions and move them using an invariant, such as sorted pair sums. Each pointer moving only forward often yields linear total work.
+Sliding Window|Maintain a contiguous range and update its summary when boundaries move. Variable-size windows need a condition that permits valid, monotonic boundary decisions.
+Prefix Sum|Store cumulative totals so a range sum becomes prefix[right+1] minus prefix[left]. Preprocessing costs O(n), and each static range query costs O(1).
+Kadane|Track the best subarray ending at the current position and the best overall. Initialize from the first element so all-negative arrays are handled correctly.
+String Manipulation|Strings require explicit rules for characters, case and normalization. In Java, char indexes UTF-16 code units, so a visible symbol can occupy multiple units.
+Singly|A singly linked node stores a value and next reference. Insertion after a known node is O(1), but finding an index requires traversal.
+Doubly|A doubly linked node stores previous and next references. Removing a known node is O(1), provided both neighboring links and head/tail boundaries are updated.
+Circular|A circular list links its last node back into the list. Traversal must stop using a count or a return-to-start check rather than waiting for null.
+Fast/Slow|Move two pointers at different speeds to detect cycles or locate a midpoint. In cycle detection, compare node identity rather than stored values.
+Reversal|Reverse links while preserving the next unprocessed node. With previous, current and next references, a singly linked list reverses in O(n) time and O(1) extra space.
+Stack|A stack removes the most recently added item first. It models nested work such as parentheses or DFS; check emptiness before pop or peek.
+Queue|A queue removes the earliest inserted item first. BFS uses a queue so vertices are explored in increasing unweighted distance from the start.
+Deque|A double-ended queue supports operations at both ends. A monotonic deque can maintain sliding-window extrema by discarding candidates that can never win.
+Monotonic Stack|Keep stack values increasing or decreasing and pop values when their answer becomes known. Each element enters and leaves once, giving O(n) total stack operations.
+Priority Queue|A priority queue returns the smallest or largest priority rather than insertion order. Heap-backed insertion and removal cost O(log n); peek costs O(1).
+Hash Tables|A hash table maps keys to buckets using a hash function. Expected constant-time lookup depends on hash quality, load control and collision handling.
+Collision|A collision occurs when different keys map to the same bucket. Chaining or open addressing resolves it; comparing actual keys remains necessary.
+HashMap/HashSet|Use a map for key-to-value associations and a set for membership. Expected O(1) operations are not a guarantee for every implementation and adversarial input.
+Frequency|Count occurrences with a map or bounded alphabet array. Counting enables anagram checks and duplicate detection without repeatedly scanning the entire input.
+Binary|A binary tree gives each node at most two children. It is not necessarily sorted; traversal and searching depend on the additional structure available.
+BST|A binary search tree maintains an ordering invariant around every node. Search costs O(h), where height h can become n without balancing.
+Traversals|Preorder visits root first, inorder visits between subtrees and postorder visits root last. For a BST, inorder yields sorted keys under its duplicate convention.
+AVL|An AVL tree keeps subtree heights within one at every node. Rotations restore balance after updates and preserve O(log n) search height.
+Red-Black|A red-black tree uses color and path constraints to keep logarithmic height. Recoloring and rotations repair updates while preserving binary-search ordering.
+Segment|A segment tree stores aggregates for nested intervals. Associative operations such as sum or minimum support O(log n) point updates and range queries.
+Fenwick|A Fenwick tree stores overlapping prefix aggregates using index low bits. Prefix sums and point additions take O(log n); indexing conventions must remain consistent.
+Trie|A trie shares prefixes between keys and follows one edge per symbol. Search costs O(key length), with memory strongly affected by how child edges are stored.
+Min/Max|A min-heap places the minimum at its root; a max-heap places the maximum. The rest of the array is heap-ordered, not globally sorted.
+Heapify|Bottom-up heap construction repairs internal nodes from the last parent to the root. Its total cost is O(n), not O(n log n).
+Heap Sort|Build a heap, repeatedly move its root to the final position and restore the remaining heap. The algorithm is O(n log n), in-place and usually unstable.
+Top-K|Maintain a heap of at most k candidates to process n items in O(n log k). For largest-k selection, the heap root should be the smallest retained candidate.
+Representation|Adjacency lists suit sparse graphs; matrices provide constant-time edge lookup at O(V²) space. Include edge direction and weight explicitly in the model.
+BFS|Breadth-first search explores a graph level by level with a queue. Mark a vertex when enqueuing it to avoid duplicate work; unweighted shortest paths cost O(V+E).
+DFS|Depth-first search explores a branch before returning. A visited set handles cycles; an explicit stack avoids overflowing the language call stack on deep graphs.
+Topological|A topological order places each directed prerequisite before its dependent. It exists only for a DAG; a failed Kahn traversal also detects a cycle.
+Dijkstra|Dijkstra settles shortest distances using nonnegative edge weights and a priority queue. Ignore stale queue entries and never apply it unchanged to negative edges.
+Bellman-Ford|Relax every edge repeatedly to compute shortest paths with negative edges. A further reachable relaxation after V−1 rounds identifies a reachable negative cycle.
+Floyd-Warshall|Dynamic programming over allowed intermediate vertices finds all-pairs shortest paths in O(V³) time and O(V²) space. Guard infinity arithmetic and inspect negative cycles.
+MST|A minimum spanning tree connects an undirected connected graph with minimum total edge weight. Kruskal uses sorted edges and union-find; Prim grows one connected tree.
+Union-Find|Disjoint-set union tracks component membership with find and union. Path compression plus union by rank or size gives near-constant amortized operations.
+Patterns|Recursive algorithms need a base case, progress toward it and a definition of returned results. Draw one call and its smaller subproblem before expanding the entire tree.
+Subsets|For each input element, branch into include and exclude decisions. There are 2^n subsets; materializing all of them necessarily requires exponential output work.
+Permutations|Choose an unused element for each position and backtrack after exploring it. Repeated values need duplicate suppression; n distinct values produce n! permutations.
+Combinations|Choose elements while moving the starting index forward, so order does not create duplicates. Prune when too few remaining elements can fill the required positions.
+N-Queens|Place one queen per row while tracking occupied columns and both diagonals. Undo each placement after recursion so sibling branches start from clean state.
+Sudoku|Backtracking assigns a legal digit to an empty cell and undoes failed choices. Row, column and box masks accelerate validity checks; validate the initial board first.
+Memoization|Top-down dynamic programming caches results by a complete subproblem state. Missing a state variable in the cache key can silently reuse an incorrect result.
+Tabulation|Bottom-up dynamic programming fills states in dependency order. Define the meaning of each cell and initialize unreachable states distinctly from zero-valued answers.
+1D/2D|Choose DP dimensions from the information needed to determine a subproblem. Compress rows only when overwritten values are no longer dependencies.
+Knapsack|In 0/1 knapsack, each item is used at most once. A one-dimensional capacity loop runs downward; upward iteration instead allows repeated use of the current item.
+LCS|The longest common subsequence preserves order without requiring adjacency. A matching pair extends the diagonal state; otherwise take the better state that skips one character.
+LIS|The longest increasing subsequence can use O(n²) DP or O(n log n) minimal-tail tracking. A tails array gives the length but is not necessarily the actual subsequence.
+Matrix Chain|Choose a parenthesization minimizing scalar multiplication cost without changing matrix order. Interval DP tries each split and combines both subchain costs with the merge cost.
+DP on Trees|Compute a node's state from child states, usually in postorder. State whether the node is selected or connected to its parent when that affects valid combinations.
+Bit Manipulation|Masks test, set, clear or toggle selected bits. In Java, distinguish signed >> from zero-filling >>> and use a long literal when shifting beyond int width.
+Greedy|A greedy algorithm commits to a locally chosen step. Justify it with an exchange or dominance argument; passing examples alone does not establish global optimality.
+Divide & Conquer|Split a problem, solve smaller parts and combine their answers. Merge sort's balanced splits and linear merge produce the recurrence T(n)=2T(n/2)+O(n).
+Intervals|Represent ranges with an explicit inclusive or half-open endpoint convention. Sort by the endpoint appropriate to the objective before merging or scheduling.
+Segment Trees|Segment trees combine interval summaries and support logarithmic updates and queries. Lazy propagation postpones range updates, but pending tags must compose in the correct order.
+Sqrt Decomposition|Divide data into roughly square-root-sized blocks and cache each block's summary. Queries scan boundary fragments and combine complete blocks for a simpler O(√n) trade-off.
+Merge Intervals|Sort intervals by start and extend the current interval while the next overlaps. Decide whether touching endpoints count as overlap before implementing the comparison.
+Cyclic Sort|Place each value into its designated index when values belong to a bounded permutation-like range. Check duplicates before swapping to avoid an infinite loop.
+K-way Merge|Keep one current item from each sorted source in a min-heap. Replacing the selected item from its own source merges N values in O(N log k).

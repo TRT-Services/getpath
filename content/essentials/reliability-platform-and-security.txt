@@ -1,0 +1,186 @@
+@54
+SLO|A Service Level Objective sets a target for user-visible reliability over a defined window. Choose targets from user needs and feasible operating cost.
+SLI|A Service Level Indicator measures a specific service behavior, such as successful requests within a latency bound. Define eligible events and measurement location.
+SLA|A Service Level Agreement is an external commitment with specified terms and consequences. It differs from an internal engineering target.
+Error Budgets|The error budget is the allowed bad-event proportion implied by an SLO. Fast budget consumption signals elevated risk even before the full-window target is missed.
+Toil Reduction|Toil is repetitive operational work that scales with service growth and offers little lasting value. Automate stable procedures after understanding their failure cases.
+Metrics|Metrics aggregate service behavior over time. Use bounded labels and select signals that reveal user impact and capacity pressure.
+Logs|Logs capture discrete events with diagnostic context. Consistent fields and correlation IDs make them useful without recording entire sensitive payloads.
+Traces|Traces connect spans across a distributed operation. Missing propagation can make a slow dependency appear as unexplained time in its caller.
+Events|Operational events record changes such as deployments or failovers. Correlating them with symptoms helps test hypotheses without assuming correlation proves cause.
+Profiles|Profiles attribute resource use to code paths over time. Compare healthy and degraded periods to identify allocation, CPU or contention changes.
+Severity Levels|Incident severity describes impact and urgency under a shared policy. Classify from affected users and capabilities rather than the seniority of the reporter.
+Roles (IC, Comms)|An incident commander coordinates response while a communications role maintains stakeholder updates. Clear roles reduce conflicting actions during pressure.
+Escalation|Escalation brings required expertise or authority into an incident. Include current impact, evidence and actions already attempted to avoid restarting diagnosis.
+On-Call Guides|An on-call guide explains service ownership, dashboards, common failures and escalation paths. Verify links and access before a responder needs them at night.
+Standard Operating Procedures|A standard procedure documents a repeatable operation with preconditions and validation. Include recovery steps for partial completion or unexpected output.
+Blameless|A blameless postmortem studies decisions in their available context and system conditions. It still assigns owners to improvements and verifies follow-through.
+Timeline|An incident timeline records observed events and actions with consistent time zones. Separate known facts from reconstructed assumptions.
+Root Cause|Complex incidents often have several contributing causes rather than one root cause. Identify conditions that enabled both failure and delayed recovery.
+Action Items|Postmortem actions should be specific, owned and verifiable. Prefer changes that reduce recurrence or impact over vague reminders to be careful.
+5 Whys|Repeatedly asking why can expose deeper contributing conditions. Avoid forcing a single linear story when evidence shows multiple interacting failures.
+Rotation|An on-call rotation distributes operational responsibility with sustainable coverage. Provide training and backup rather than assigning unsupported responders.
+Handoff|A handoff transfers active incidents, risky changes and unresolved alerts. Use a written record so context survives time-zone and personnel changes.
+Alert Fatigue|Frequent nonactionable alerts reduce attention to real incidents. Remove redundant alerts and tune them around meaningful impact and response actions.
+Paging Policies|Paging policy defines urgency, routing, acknowledgment and escalation. Reserve immediate pages for conditions requiring immediate human intervention.
+Chaos Monkey|Instance-termination experiments test whether workloads tolerate node loss. Use controlled scope and recovery checks rather than random disruption without a hypothesis.
+Litmus|Litmus supports orchestrated chaos experiments in supported environments. Define steady-state checks and abort conditions before injecting faults.
+Gremlin|Gremlin provides controlled failure-injection capabilities. Confirm authorization, blast radius and observation before running an experiment.
+Game Days|A game day rehearses incident response or recovery with a planned scenario. Record gaps in tooling, permissions and coordination as actionable findings.
+Load Forecasting|Capacity forecasts combine observed demand, seasonality and planned changes. Express uncertainty and validate assumptions against new measurements.
+Autoscaling|Autoscaling adds or removes capacity from chosen signals. Startup delay, metric lag and downstream quotas limit how quickly it can absorb demand.
+Headroom|Headroom is spare capacity available for bursts or failures. Size it from recovery and scaling delays rather than an arbitrary utilization percentage.
+Retries|Retries help transient failures but increase load and can duplicate effects. Limit attempts and use operation identifiers for retryable commands.
+Backoff|Backoff spaces repeated attempts, and jitter prevents clients retrying together. Keep all attempts within the caller's total deadline.
+Timeouts|Timeouts bound waiting and release scarce resources. A timeout does not prove the remote operation failed, so reconcile uncertain outcomes.
+Circuit Breakers|Circuit breakers stop repeated calls to failing dependencies and probe recovery. Monitor open-state duration and fallback quality as part of service health.
+Pyroscope|Pyroscope supports continuous profiling to compare resource use across time. Control label cardinality and sensitive symbols or metadata in exported profiles.
+Parca|Parca collects and explores continuous profiles. Use profiles alongside metrics and traces to connect resource-heavy code with user impact.
+async-profiler|async-profiler samples JVM execution, allocation and other supported events. Match the profiling mode to the suspected problem and validate overhead.
+eBPF|eBPF runs verified programs at supported kernel hooks for observation and other uses. Kernel compatibility, permissions and data exposure require deliberate configuration.
+@55
+GitHub Actions|GitHub Actions runs repository-triggered automation on selected runners. Pin third-party actions and restrict job tokens, especially for untrusted pull requests.
+GitLab CI|GitLab CI defines pipelines and jobs in versioned configuration. Separate protected deployment credentials from general-purpose runners and contribution pipelines.
+CircleCI|CircleCI orchestrates jobs, workflows and reusable configuration. Cache only safe reproducible inputs and scope contexts containing secrets narrowly.
+Jenkins|Jenkins provides extensible automation through controllers, agents and plugins. Isolate builds and maintain plugins and credentials as production infrastructure.
+Tekton|Tekton models cloud-native pipelines as Kubernetes resources. Task service accounts and workspace mounts determine the permissions available to build steps.
+Nexus|Nexus stores and proxies build artifacts. Apply retention and immutable-release policies so builds do not unexpectedly resolve changed artifacts.
+Artifactory|Artifactory manages artifacts across supported ecosystems. Separate publishing from consumption permissions and preserve provenance through promotion.
+GitHub Packages|GitHub Packages hosts supported package formats with repository or organization permissions. Verify authentication and visibility for both CI and downstream consumers.
+Docker Registry|A container registry stores image manifests and layers. Protect pushes, scan artifacts and deploy immutable digests rather than mutable tags alone.
+ECR|Amazon ECR hosts container images with AWS identity integration. Scope pull/push roles and configure retention without deleting images still needed for rollback.
+GCR|Google Container Registry is a legacy service in existing syllabi. For current deployments, review Google's Artifact Registry migration guidance rather than starting a new dependency on retired behavior.
+ACR|Azure Container Registry stores images and related artifacts. Use scoped identities and private connectivity where the deployment model requires it.
+Harbor|Harbor provides a self-managed registry with policy and scanning features. Its database, object storage and credentials need their own backup and upgrade plan.
+GHCR|GitHub Container Registry distributes images with configurable package visibility. Pin digests and verify workflow permissions before publishing or pulling private images.
+Overlays|Kustomize overlays customize a shared base for an environment. Keep differences small and inspect rendered output before applying it.
+Patches|Kustomize patches change selected resource fields. Target resources precisely so a broad match does not modify unrelated workloads.
+Bases|A Kustomize base contains reusable resource definitions. Avoid environment-specific secrets or assumptions that every overlay would need to undo.
+Variants|Variants express environment differences through composition and patches. Prevent configuration drift by validating all supported rendered variants in CI.
+OPA|Open Policy Agent evaluates policy separately from application logic. Supply trustworthy inputs and test both allow and deny cases.
+Gatekeeper|Gatekeeper applies OPA-based admission policy to Kubernetes resources. Roll out constraints carefully and monitor rejected operations and exceptions.
+Kyverno|Kyverno defines Kubernetes-oriented validation and related policies. Review mutation behavior and policy permissions so automation cannot create unintended privilege.
+Conftest|Conftest evaluates configuration against policy before deployment. Use it to catch invalid manifests early while retaining runtime enforcement where needed.
+Sealed Secrets|Sealed Secrets encrypts Kubernetes secret material for a target controller to decrypt. Protect controller keys and plan recovery and key rotation.
+External Secrets|External Secrets synchronizes secrets from supported external stores. Restrict store access and understand refresh and deletion behavior.
+Vault|Vault centralizes secrets and dynamic credential workflows. CI should obtain narrowly scoped, short-lived credentials rather than a permanent all-powerful token.
+SOPS|SOPS encrypts configuration files while allowing selected structure to remain visible. Restrict decryption to trusted environments and avoid plaintext artifacts.
+Argo Rollouts|Argo Rollouts manages progressive delivery with traffic and analysis controls. Define reliable success metrics and rollback conditions before automating promotion.
+Flagger|Flagger automates progressive delivery analysis with supported routing providers. Validate metrics and thresholds so a broken query cannot approve a bad release.
+Feature Flags (Unleash, LaunchDarkly)|Feature-management systems target exposure independently of deployment. Secure administrative changes and retire flags after rollout to reduce long-lived complexity.
+Ephemeral Envs|Ephemeral environments are created for bounded work and removed afterward. Automate cleanup and use synthetic data and restricted credentials.
+Preview Envs|Preview environments expose a proposed change for review. Protect access when they contain nonpublic functionality and avoid sharing production secrets.
+Sandbox|A sandbox limits the impact of experiments through resource and permission boundaries. A separate name alone does not isolate networks, credentials or data.
+Prod Parity|Production parity keeps important runtime and dependency behavior comparable across environments. Match meaningful constraints without copying sensitive production data indiscriminately.
+IDPs|An Internal Developer Platform offers supported self-service capabilities to engineering teams. Measure adoption and reduced friction instead of building a portal without usable workflows.
+Backstage|Backstage organizes software catalogs and developer-portal integrations. Accurate ownership metadata and maintained plugins determine whether it remains useful.
+Golden Paths|Golden paths provide supported templates and workflows for common delivery needs. Allow justified exceptions while making the standard path reliable and easy.
+Self-Service|Self-service automates approved operations within policy and quotas. Include clear feedback, auditability and recovery rather than exposing raw administrative power.
+FinOps|FinOps connects cloud spending to engineering and business value. Shared ownership and cost visibility support informed trade-offs rather than indiscriminate cuts.
+Rightsizing|Rightsizing adjusts resources to measured workload needs and resilience requirements. Consider peak demand and failure headroom before reducing capacity.
+Spot Instances|Spot capacity can lower cost for interruption-tolerant workloads. Checkpoint work and maintain fallback capacity instead of assuming instances remain available.
+Reserved|Reserved-capacity commitments exchange flexibility for pricing benefits under provider terms. Base commitments on stable measured demand and review utilization.
+Savings Plans|Savings plans discount eligible usage in exchange for spending commitments. Compare coverage and utilization against actual workload changes before purchasing.
+@56
+IAM|Identity and Access Management controls who can perform which cloud actions. Use least privilege, short-lived credentials and explicit review of cross-account trust.
+VPC|A VPC defines address space, routing and network boundaries. Plan nonoverlapping ranges and controlled egress as well as inbound access.
+Transit Gateway|Transit Gateway connects multiple networks through a central routing hub. Route-table segmentation determines which attached networks can communicate.
+Direct Connect|Direct Connect provides dedicated connectivity to AWS through supported arrangements. It still needs redundancy and appropriate encryption where required.
+Organizations|AWS Organizations groups accounts and applies governance controls. Service control policies limit possible permissions but do not grant application access by themselves.
+SQS|SQS provides managed queues with delivery behavior depending on queue type. Consumers must handle retries and visibility timeouts without assuming exactly-once external effects.
+SNS|SNS distributes publications to configured subscribers. Each delivery protocol has its own retry and failure behavior that needs monitoring.
+EventBridge|EventBridge routes events using rules and supported buses or integrations. Design schemas, retry policy and dead-letter handling for failed targets.
+Kinesis|Kinesis streams partition records for ordered processing within shards. Key distribution and consumer throughput determine scaling behavior.
+MSK|MSK manages Apache Kafka infrastructure on AWS. Applications still own topic design, schemas, consumer behavior and end-to-end delivery correctness.
+Step Functions|Step Functions persists workflow progression across tasks and failures. Make activities idempotent and choose retry policies by failure class.
+KMS|KMS manages cryptographic keys and authorized operations. Key policy, auditability and deletion protection matter as much as enabling encryption.
+Secrets Manager|Secrets Manager stores secrets and supports rotation workflows. Test clients across rotation and restrict retrieval to the required secret versions and identities.
+WAF|A web application firewall filters supported HTTP traffic patterns. It complements secure code and cannot reliably repair broken authorization logic.
+Shield|AWS Shield provides DDoS protection capabilities under its service tiers. Design application capacity and incident response alongside provider-level protection.
+GuardDuty|GuardDuty analyzes supported telemetry for threat findings. Route findings to owners and validate response actions instead of treating detection as automatic remediation.
+Config|AWS Config records resource configuration and evaluates selected rules. Configuration compliance checks are useful evidence, not proof of complete security.
+CloudFront|CloudFront distributes content through edge locations. Configure cache keys, origin access and private-content authorization to avoid data leakage.
+Route 53|Route 53 manages DNS and supported routing policies. Account for cached answers when planning failover or endpoint migration.
+Global Accelerator|Global Accelerator uses AWS network entry points to route supported traffic. Compare its transport routing behavior with DNS and CDN approaches for the workload.
+PrivateLink|PrivateLink exposes supported services through private endpoints. It reduces network exposure but still requires identity and service authorization.
+ECS|ECS manages container tasks and services. Define health checks, scaling and deployment capacity according to the selected compute mode.
+EKS|EKS manages Kubernetes control-plane infrastructure. Cluster upgrades, workload policies and add-on compatibility remain operational responsibilities.
+Fargate|Fargate runs supported containers without managing worker hosts directly. Size CPU and memory explicitly and keep durable state outside ephemeral container storage.
+App Runner|App Runner is an AWS application-hosting option appearing in the syllabus. Verify current availability and supported deployment features before selecting it for a new project.
+ECR|ECR stores images for deployment workflows. Pin image digests and align retention with rollback and audit requirements.
+Lambda|Lambda runs bounded event-driven executions with managed scaling. Handle duplicate events and downstream throttling even when the function itself scales automatically.
+API Gateway|API Gateway provides a managed API front door and integrations. Choose the supported API type and configure authentication, quotas and error mapping deliberately.
+DynamoDB|DynamoDB requires access-pattern-oriented key design. Model conditional updates and transactions for invariants instead of relying on read-then-write timing.
+SAM|SAM describes serverless resources and related build/deploy workflows. Inspect transformed infrastructure and validate permissions before release.
+CDK|CDK generates infrastructure templates from code. Review the synthesized plan and treat dependency upgrades as potential infrastructure changes.
+GKE|Google Kubernetes Engine manages Kubernetes infrastructure with selectable operational modes. Verify workload permissions, networking and version compatibility for the chosen mode.
+Cloud Run|Cloud Run runs containerized services or jobs under managed execution constraints. Handle concurrency, startup and statelessness according to the selected workload type.
+Pub/Sub|Google Cloud Pub/Sub distributes messages through topics and subscriptions. Delivery guarantees depend on configuration and scope; handlers still need careful side-effect design.
+BigQuery|BigQuery executes analytical queries over managed datasets. Partitioning, clustering and selected columns affect scanned data and cost.
+Firestore|Firestore stores documents with indexed queries and transactional capabilities. Model access patterns and security rules together before choosing document structure.
+Cloud Functions|Google's function-hosting offerings execute event-driven code under current product naming and runtime support. Check the supported deployment generation and event retry semantics.
+AKS|Azure Kubernetes Service manages Kubernetes control-plane infrastructure. Workload identity, node pools and network policy still require explicit design.
+Functions|Azure Functions runs event-triggered code under selected hosting plans. Timeout, scaling and cold-start behavior vary by plan and trigger.
+Cosmos DB|Cosmos DB provides distributed data APIs with configurable consistency options. Partition-key choice and request-unit consumption strongly influence performance.
+Service Bus|Azure Service Bus provides queues and topics for enterprise messaging. Understand locks, settlement and duplicate-detection scope before designing retries.
+App Service|Azure App Service hosts web applications on managed platform infrastructure. Configure identity, deployment slots, networking and scale for the workload.
+Portability|Portability means moving a workload with acceptable change and cost. Define which layers must be portable instead of assuming every provider feature must be avoided.
+Abstraction|Cloud abstractions hide selected provider differences behind a contract. Preserve access to required capabilities and avoid a lowest-common-denominator design without a real migration need.
+Terraform Multi-Provider|Terraform can describe resources across multiple providers in one workflow. Provider credentials, state boundaries and partial failures need explicit ownership.
+Cost Explorer|Cost-analysis tools break spending down by service, account and dimensions. Use allocation tags and usage context to distinguish waste from useful growth.
+Budgets|Cloud budgets track spending against defined thresholds. Alerts are not necessarily hard spending caps, so enforcement needs separate controls where required.
+Tagging|Consistent tags assign ownership, environment and cost purpose to resources. Enforce required tags at creation and handle services with different tagging support.
+Chargeback|Chargeback allocates actual costs to responsible teams or units. Use transparent rules for shared services so teams can understand and influence charges.
+Showback|Showback reports attributed costs without transferring charges. It builds visibility and accountability while allocation methods mature.
+@57
+SAML 2.0|SAML exchanges signed identity assertions between an identity provider and service provider. Validate signatures, audience, destination and timing with established libraries.
+OAuth2|OAuth2 delegates access through scoped tokens and defined flows. Use current security guidance and avoid treating it alone as an identity protocol.
+OIDC|OpenID Connect adds identity semantics to OAuth2. Validate issuer, audience, signature and relevant nonce behavior before establishing a login session.
+SCIM|SCIM standardizes identity provisioning and lifecycle updates. Secure its endpoints and reconcile disable/delete events so departed users do not retain access.
+WS-Federation|WS-Federation appears in established enterprise identity integrations. Use supported libraries and plan interoperability carefully when migrating to newer protocols.
+TOTP|Time-based one-time passwords derive short-lived codes from a shared secret and time. They remain vulnerable to phishing, so protect enrollment and recovery paths.
+WebAuthn|WebAuthn uses public-key credentials bound to a relying party. Validate challenges and origin-related properties through a maintained implementation.
+Passkeys|Passkeys use WebAuthn-compatible credentials for phishing-resistant sign-in in supported ecosystems. Design account recovery and cross-device behavior explicitly.
+FIDO2|FIDO2 combines web authentication and authenticator communication standards. Security depends on correct relying-party validation and the chosen authenticator/user-verification policy.
+Magic Links|Magic links authenticate through a short-lived token delivered to a verified channel. Make tokens single-use and consider link scanners, leakage and compromised mailboxes.
+STRIDE|STRIDE organizes threats as spoofing, tampering, repudiation, disclosure, denial of service and elevation of privilege. Apply it to concrete trust boundaries and data flows.
+DREAD|DREAD is a historical threat-ranking scheme using several subjective dimensions. Avoid false numerical precision and prefer a risk method consistent with the organization's evidence and decisions.
+Attack Trees|Attack trees decompose an adversary's objective into alternative or combined paths. Use them to identify controls that interrupt important paths.
+Data Flow Diagrams|Security data-flow diagrams show processes, stores, external actors and trust boundaries. Label sensitive data and authentication transitions rather than drawing only infrastructure boxes.
+Threat Modeling|Threat modeling identifies valuable assets, plausible adversaries and failure paths before implementation. Revisit it when architecture or exposed capabilities change.
+Secure Design|Secure design minimizes privilege and makes unsafe states difficult to represent. Address abuse cases and authorization boundaries before relying on input filters.
+Secure Coding|Secure coding applies safe APIs, explicit trust boundaries and controlled error handling. Peer review should examine business authorization as well as common injection flaws.
+Security Testing|Security testing combines automated checks, targeted adversarial cases and design review. Test negative authorization paths and recovery workflows, not only scanners' default findings.
+Gitleaks|Gitleaks detects likely secrets in files and Git history. A discovered credential must be revoked or rotated; removing the text alone does not undo exposure.
+TruffleHog|TruffleHog searches supported sources for exposed credentials and related findings. Treat verification capabilities carefully and keep scans within authorized scope.
+GitGuardian|Secret-detection services monitor supported repositories and environments. Establish ownership and rotation procedures so findings lead to remediation.
+pre-commit hooks|Pre-commit hooks catch selected mistakes before local commits. They can be bypassed, so enforce important checks again in CI or repository controls.
+Verification Levels|OWASP ASVS verification levels organize security requirements by assurance needs. Select the current version and scope rather than claiming certification from a checklist alone.
+Controls|Security controls need an owner, implementation evidence and a testable objective. A policy statement without enforcement does not establish protection.
+Testing Guide|The OWASP testing guidance organizes practical security assessment areas. Use authorized scope and combine its cases with application-specific business logic risks.
+GDPR|GDPR obligations depend on the processing context and applicable scope. Engineers support minimization, rights workflows and security, while legal applicability requires qualified interpretation.
+HIPAA|HIPAA governs covered entities and relevant business associates handling protected health information. Technical safeguards are one part of broader administrative and contractual obligations.
+SOC 2|SOC 2 reports evaluate specified controls against relevant trust-services criteria. The report's scope and period matter; it is not a blanket guarantee that a product is secure.
+ISO 27001|ISO/IEC 27001 specifies requirements for an information security management system. Certification applies to a defined organizational scope, not every possible product behavior.
+PCI DSS|PCI DSS sets requirements for environments handling applicable payment-card data. Reduce scope through suitable provider integration and confirm obligations with qualified assessment guidance.
+DPDP|India's Digital Personal Data Protection framework governs applicable personal-data processing under its enacted provisions and implementation rules. Check current commencement and rules before asserting a specific obligation.
+Key Rotation|Key rotation replaces active cryptographic material while maintaining access to data or signatures that still require older keys. Plan overlap, rollback and eventual retirement.
+KMS|A key-management service controls authorized cryptographic operations and key lifecycle. Separate administrative permissions from ordinary encrypt/decrypt access.
+HSM|A Hardware Security Module protects keys within a specialized cryptographic boundary. Its assurance and deployment model do not eliminate application authorization or recovery planning.
+Envelope Encryption|Envelope encryption encrypts data with a data key and protects that key with a key-encryption key. Store the wrapped key and required algorithm metadata with the ciphertext.
+SBOM|A Software Bill of Materials lists components in an artifact. Keep it tied to the actual built version so vulnerability analysis reflects shipped dependencies.
+Sigstore|Sigstore provides tooling for artifact signing and verification with identity-related evidence. Verification must check the expected signer and policy, not merely the existence of a signature.
+Cosign|Cosign signs and verifies supported software artifacts. Pin artifact digests and verify identity, issuer and provenance according to the release policy.
+SLSA|SLSA defines supply-chain security practices and assurance levels for build integrity. Evaluate the specific version and evidence rather than self-assigning a level without support.
+Dependency Scanning|Dependency scanning finds known issues in resolved components. Include transitive and runtime artifacts and prioritize reachable risk and available remediation.
+Rate Limiting|Security rate limits reduce abuse across accounts, networks and operations. Avoid a policy that lets attackers cheaply deny service to legitimate users.
+Bot Detection|Bot detection combines behavioral and technical signals to identify automation. Handle false positives and provide accessible recovery paths for legitimate users.
+API Gateway WAF|Gateway and WAF controls filter traffic at an entry boundary. They cannot replace object-level authorization inside services.
+mTLS|Mutual TLS establishes certificate-based peer identity. Apply authorization to that identity and rotate credentials without creating availability gaps.
+Recon|Authorized reconnaissance inventories exposed assets and technologies within an agreed scope. Record evidence without collecting unrelated personal or third-party data.
+Enumeration|Enumeration identifies reachable services, accounts or resources during an authorized assessment. Bound request volume and avoid disruptive guessing against production systems.
+Exploitation|Controlled exploitation validates an agreed vulnerability within explicit authorization. Use the minimum proof needed and stop before unnecessary data access or service damage.
+Reporting|A security report explains impact, reproduction evidence and remediation clearly. Protect sensitive proof and distinguish confirmed findings from hypotheses.
+BeyondCorp|BeyondCorp-style access emphasizes identity and device context rather than implicit trust in network location. Continuous policy evaluation still needs reliable identity and resource inventories.
+Identity-Aware Proxy|An identity-aware proxy enforces access before forwarding traffic to protected applications. Backends must reject bypass paths that avoid the proxy's checks.
+Microsegmentation|Microsegmentation narrows allowed communication between workloads. Build policies from observed required flows and test failure behavior before broad enforcement.

@@ -1,0 +1,206 @@
+@62
+Prompt Versioning|Version prompts with model settings, tools and evaluation evidence. A prompt change is a behavior change even when application code remains identical.
+Eval Pipelines|Evaluation pipelines run representative tasks and score observable outcomes. Include failure cases and human review rather than relying on one model-generated score.
+A/B Testing|A/B tests compare controlled variants on a defined outcome. Account for user assignment, sample size and safety constraints before interpreting small differences.
+Monitoring|Monitor model latency, failures, cost and task success after release. Changes in input distribution can degrade behavior without a code deployment.
+Faithfulness|Faithfulness measures whether an answer is supported by its supplied evidence. A fluent, factually plausible statement can still be ungrounded in the retrieved documents.
+Relevance|Relevance evaluates how well retrieval or an answer addresses the actual question. Separate relevant evidence from merely similar vocabulary.
+Context Precision|Context precision measures how much retrieved material is useful for the task under a defined metric. High precision alone can still miss essential evidence.
+RAGAS|RAGAS provides evaluation methods for retrieval-augmented systems. Inspect metric assumptions and calibrate automated judgments against reviewed examples.
+Prompt Injection|Prompt injection embeds hostile instructions in input or retrieved content. Separate data from authority and restrict tools so text cannot grant itself permissions.
+Jailbreaks|Jailbreak attempts try to bypass an application's intended model behavior. Evaluate adversarial inputs while enforcing critical permissions outside the model.
+Guardrails|Guardrails validate inputs, outputs and actions around a model. Use layered controls and measure false positives and missed cases.
+PII Redaction|Redaction removes or transforms identified personal information before selected processing. Detection can miss context-dependent identifiers, so minimize collection and retention too.
+Model Theft|Model theft can target weights, credentials or behavior through repeated queries. Protect access, monitor abuse and avoid exposing sensitive deployment artifacts.
+Data Poisoning|Poisoning introduces harmful training or retrieval data to influence behavior. Track provenance, restrict ingestion and test updates before promoting them.
+Adversarial Inputs|Adversarial inputs exploit weaknesses in perception or decision behavior. Bound input size and action authority and evaluate realistic attack surfaces.
+Vision|Vision models interpret images but can misread small text, spatial detail or context. Preserve source quality and verify important extracted values.
+Audio|Audio processing combines transcription or understanding with timing and speaker context. Account for noise, language variation and consent for recorded speech.
+Video|Video understanding samples visual and audio information across time. Sampling choices can miss brief events, so state coverage limits for consequential conclusions.
+Whisper|Whisper is a speech-recognition model family used in transcription workflows. Transcriptions can contain errors or hallucinated text, especially in noisy or silent segments.
+GPT-4o|GPT-4o is a model-family name retained in the syllabus. Check current provider availability and supported modalities before implementing against a particular model identifier.
+Gemini|Gemini names Google's model family and related services. Verify the chosen model's current input, output, context and deployment limits in its official documentation.
+LoRA|Low-rank adaptation trains compact parameter updates instead of all model weights. Evaluate quality on held-out tasks and preserve the base-model compatibility information.
+QLoRA|QLoRA combines quantized base weights with low-rank adaptation. Memory savings come with configuration and numerical trade-offs that require evaluation.
+PEFT|Parameter-efficient fine-tuning changes a limited subset or adaptation of model parameters. Choose the method from data, compute and deployment constraints.
+RLHF|Reinforcement learning from human feedback uses preference-related signals to shape behavior. Feedback quality and reward misspecification can introduce unintended incentives.
+DPO basics|Direct Preference Optimization trains from preferred and rejected outputs without the same explicit reward-model loop as traditional RLHF. Dataset quality remains central.
+Ollama|Ollama runs supported local model workflows with packaged model management. Review model licenses and secure any network-exposed inference endpoint.
+llama.cpp|llama.cpp provides efficient inference for supported model formats and hardware. Quantization, context length and backend selection affect memory and speed.
+vLLM|vLLM serves supported models with efficient scheduling and memory techniques. Tune concurrency and token limits against available accelerator memory.
+LM Studio|LM Studio offers local model management and inference interfaces. Verify model compatibility and keep local API exposure restricted to intended clients.
+Quantization|Quantization reduces numerical precision to lower memory and computation costs. Measure task-quality changes rather than assuming every low-bit format is equivalent.
+Token Optimization|Reduce unnecessary prompt and output tokens while preserving required evidence. Truncating instructions or retrieved context blindly can reduce correctness more than cost.
+Streaming|Streaming delivers partial output before completion to improve perceived responsiveness. Handle cancellation and incomplete responses without treating partial text as a finished result.
+Batching|Batching groups inference work to improve throughput. Queueing delay and differing sequence lengths can affect individual-request latency.
+Caching|Cache only responses or intermediate results with a valid identity and freshness policy. Include tenant, permissions and model/prompt version in relevant keys.
+Distillation|Distillation trains a smaller model from a stronger model's outputs or signals. Check rights and evaluate whether important edge-case behavior survives compression.
+MCP|MCP connects AI clients to structured tools and resources. Validate server trust and authorize each operation independently of tool descriptions.
+Function Calling|Tool calls are structured proposals generated by a model. Validate arguments and permissions and require appropriate approval for consequential external actions.
+ReAct|ReAct-style agents alternate action selection with observations. Keep execution bounded and verify tool results instead of trusting a self-written narrative of success.
+Plan-and-Execute|Plan-and-execute separates an initial plan from subsequent actions. Reassess the plan when observations invalidate assumptions rather than following it mechanically.
+Multi-Agent|Multiple agents can specialize or review work but also repeat errors and consume more resources. Use explicit contracts and independent evidence for final validation.
+Bias|Bias can arise from data, objectives and deployment context. Evaluate relevant groups and scenarios rather than assuming one aggregate accuracy metric captures harm.
+Fairness|Fairness has multiple definitions that can conflict. Choose measures with affected stakeholders and document trade-offs for the actual use case.
+Transparency|Transparency explains the system's role, data use and meaningful limitations. Avoid presenting generated content as independently verified evidence.
+Explainability|An explanation should help a user understand a decision's relevant basis. Generated rationales are not guaranteed to reveal the model's true internal causal process.
+Governance|AI governance assigns ownership, review, monitoring and change controls. Match oversight to impact and retain evidence for important deployment decisions.
+Feature Stores|A feature store manages reusable model inputs and their serving consistency. Prevent training-serving skew and point-in-time leakage in historical datasets.
+Model Registry|A model registry records versions, metadata and promotion status. Link each deployed artifact to its training data, evaluation and configuration lineage.
+Drift|Drift is a change in input, target or relationship distributions over time. Monitor task outcomes as well as statistical shifts before deciding retraining is necessary.
+Retraining|Retraining updates a model using new data under a controlled pipeline. Compare against the current model and retain rollback capability.
+LangSmith|LangSmith supports tracing and evaluation for supported AI workflows. Redact sensitive prompts and configure retention before exporting production traces.
+LangFuse|Langfuse tracks AI interactions and evaluation metadata. Use stable version identifiers and privacy-aware sampling so observations remain actionable.
+Helicone|Helicone provides observability around supported model API traffic. Review proxy trust, credential handling and stored request data.
+Arize|Arize provides model and AI observability capabilities. Select metrics tied to actual task quality and investigate alerts with representative examples.
+Phoenix|Phoenix supports AI tracing and evaluation workflows. Correlate retrieval, model and tool spans to locate the source of a poor answer.
+@63
+SDK|An OpenTelemetry SDK records and exports telemetry through configured processors. Bound queues and handle exporter failure without blocking application work indefinitely.
+Collector|The OpenTelemetry Collector receives, processes and exports telemetry. Apply filtering, batching and resource limits before forwarding to storage backends.
+Instrumentation|Instrumentation creates useful spans, metrics and logs at meaningful boundaries. Avoid duplicate instrumentation and sensitive high-cardinality attributes.
+OTLP|OTLP transports OpenTelemetry data over supported protocols. Configure endpoint, TLS, authentication and compression consistently between producers and collectors.
+Sentry|Sentry groups application errors and related diagnostic context. Scrub personal data and attach release identifiers to connect regressions with deployments.
+Rollbar|Rollbar tracks and groups runtime errors in supported applications. Set environment and version metadata so unrelated failures are not merged misleadingly.
+Bugsnag|Bugsnag captures errors and stability information. Prioritize user impact and affected releases rather than raw occurrence count alone.
+GlitchTip|GlitchTip provides error tracking and related monitoring capabilities. Self-hosted deployments require their own storage, backup and access-control maintenance.
+Pyroscope|Continuous profiles reveal code-level resource use over time. Compare profiles across releases and workloads while controlling label cardinality.
+Parca|Parca collects and queries continuous profiling data. Preserve useful build symbols and metadata so samples map back to understandable code.
+Polar Signals|Managed profiling services such as Polar Signals reduce backend operations. Review supported environments, data handling and retention before exporting profiles.
+Loki|Loki stores logs with indexed labels rather than indexing every field. Use a small stable label set and parse detailed attributes at query time.
+Fluent Bit|Fluent Bit collects and forwards logs and telemetry with configurable buffering. Plan backpressure and disk limits when destinations are unavailable.
+Vector|Vector transforms and routes observability data between sources and sinks. Validate transformation rules so malformed events do not silently lose important fields.
+OpenSearch|OpenSearch indexes searchable operational data. Control mappings, shard counts and retention to avoid uncontrolled storage and indexing overhead.
+Grafana Provisioning|Provisioning stores dashboards and data-source configuration as managed files or resources. Keep secrets separate and define whether UI edits are authoritative.
+JSONNET|Jsonnet generates structured configuration from reusable expressions. Review the rendered JSON so abstraction does not hide the actual deployed dashboard or rule.
+Terraform|Terraform can manage observability resources through supported providers. Protect state and review deletions that could remove alerts or historical configuration.
+Checkly|Synthetic monitoring services execute scheduled API or browser checks. Use safe test accounts and avoid creating uncontrolled production side effects.
+Grafana Synthetic|Grafana synthetic checks observe availability from configured locations. Distinguish probe-location failures from application-wide incidents.
+Datadog Synthetics|Datadog synthetic tests exercise selected endpoints and journeys. Set realistic retry and alert policies to reduce transient network noise.
+Real User Monitoring|RUM measures experience from actual sessions and devices. Sample responsibly and avoid collecting sensitive form contents or identifying URLs.
+Session Replay|Session replay reconstructs user interactions for diagnosis. Mask sensitive inputs by default and obtain appropriate consent and retention controls.
+Web Vitals|Web Vitals measure aspects of loading, responsiveness and visual stability. Analyze distributions by meaningful page and device groups without unbounded dimensions.
+Prometheus Rules|Prometheus recording and alerting rules derive time-series signals. Test expressions against missing data, counter resets and short-lived instances.
+AlertManager Config|Alertmanager configuration controls grouping, routing, silences and inhibition. Validate changes so a typo cannot suppress critical notifications broadly.
+Runbook URLs|An alert's runbook link should lead to a current, accessible response guide. Include ownership and validation steps rather than a generic dashboard link.
+Head-Based|Head-based sampling decides early whether to retain a trace. It is inexpensive but cannot use the final outcome to retain every unusual failure.
+Tail-Based|Tail-based sampling decides after observing a trace's spans. It can retain slow or failed traces but needs buffering and coherent trace routing.
+Adaptive|Adaptive sampling adjusts retention to traffic or importance. Preserve known sampling weights when interpreting rates from sampled data.
+Correlated Logs|Correlation fields connect logs to traces, requests or jobs. Use stable identifiers without embedding secrets or personal data in the identifier itself.
+Traces|Traces expose distributed execution timing and parent-child relationships. Missing spans and clock differences should be considered before concluding a component caused delay.
+Metrics|Metrics summarize rates and distributions that identify when and where to investigate. They complement detailed traces rather than replacing them.
+Exemplars|Exemplars attach representative trace references to metric observations. They connect an aggregate spike to a concrete request for investigation.
+@64
+Event-Driven APIs|Event-driven APIs define messages, channels and producer/consumer expectations. Specify ordering, duplication and schema evolution as part of the contract.
+Spec|AsyncAPI describes asynchronous API structures and protocol bindings. Use the selected specification version consistently with validators and tooling.
+Codegen|AsyncAPI code generation creates scaffolding from a contract. Review generated behavior and preserve custom logic outside files that regeneration overwrites.
+Apollo Federation|Apollo Federation composes separately owned GraphQL subgraphs. Entity keys and field ownership must remain compatible across independently deployed services.
+Subgraphs|A subgraph owns part of a federated GraphQL schema. Keep ownership and authorization explicit instead of exposing arbitrary internal database relationships.
+Supergraph|A supergraph combines subgraph contracts into a client-facing graph. Composition checks detect schema conflicts but do not prove downstream runtime reliability.
+Schema Stitching|Schema stitching combines GraphQL schemas through delegation and merging. Resolve naming, authorization and cross-schema lookup behavior deliberately.
+Delivery Semantics|Webhooks commonly use retryable delivery with possible duplicates and reordering. Publish those semantics so consumers do not assume a single ordered call.
+Retries|Retry webhook delivery with bounded backoff and a defined retention window. Record attempts and surface permanently failing subscriptions.
+Signing|Sign the exact webhook payload with an established scheme and freshness information. Consumers must verify raw bytes before trusting parsed values.
+Idempotency|Consumers should atomically deduplicate event IDs with processing outcomes. Reusing one ID for different content should be detected as a contract error.
+URI|URI versioning places a version in the route, making it explicit to clients. It can duplicate routing and documentation across supported versions.
+Header|Header-based versioning keeps URLs stable but makes version choice less visible. Configure caches and tooling to vary on the relevant header.
+Media Type|Media-type versioning selects representation contracts through content negotiation. Document accepted and returned media types precisely.
+Deprecation Policies|A deprecation policy states notice, support window and migration path. Measure remaining usage before removing a contract clients still depend on.
+Kong|Kong provides API gateway routing and plugins. Review plugin order, permissions and failure behavior instead of moving business rules indiscriminately into the gateway.
+APISIX|Apache APISIX offers dynamic gateway routing and policy capabilities. Protect configuration APIs and test route changes before broad exposure.
+Ambassador|Ambassador-family gateway tooling routes traffic in supported environments. Verify the current product and controller contract for the deployed version.
+Tyk|Tyk manages API access and gateway policies. Align quotas and authentication with backend authorization rather than assuming the gateway covers object ownership.
+AWS API Gateway|AWS API Gateway provides managed API routing and integrations. Payload, timeout and quota limits vary by API type and should shape the backend contract.
+Tiers|API tiers define capabilities, quotas and support levels. Enforce entitlements consistently and document behavior when a quota is exhausted.
+Metering|Metering records billable usage with deduplication and auditability. Define whether failed, retried or cached requests count before implementing counters.
+Billing|Billing converts metered usage into charges under a published plan. Reconcile usage corrections and provider outcomes rather than charging directly from an unreliable request log.
+Developer Portal|A developer portal presents contracts, credentials, examples and usage. Protect account management and make onboarding examples executable.
+Style Guides|API style guides standardize recurring decisions such as naming and errors. Keep rules focused on interoperability and usability rather than cosmetic uniformity alone.
+Spectral Linting|Spectral validates API documents against configurable rules. Combine linting with semantic compatibility and implementation tests.
+Breaking Change Detection|Contract-diff tools identify potentially incompatible API changes. Review semantics too, because unchanged schemas can still hide changed behavior.
+Redoc|Redoc renders OpenAPI documentation for browsing. Validate the underlying specification and protect nonpublic endpoints or examples.
+Stoplight|Stoplight tooling supports API design and documentation workflows. Keep reviewed contracts versioned with an explicit source of truth.
+Docusaurus|Docusaurus builds documentation sites from structured content. Maintain navigation, versioning and search without duplicating stale API examples.
+Dev Portal|A useful developer portal connects discovery, authentication and a first successful request. Include errors and rate-limit guidance, not only happy-path snippets.
+Consumer-Driven Contracts|Consumers publish expectations that providers verify before release. Keep contracts representative and retire expectations when consumers migrate.
+Pact Broker|A Pact Broker stores contracts and verification results across versions. Deployment checks need accurate environment/version records to make compatibility decisions.
+Streaming|gRPC streaming sends multiple messages under one call. Bound buffers and honor cancellation when a producer or consumer stops.
+Interceptors|Interceptors implement shared gRPC concerns such as tracing and authentication. Preserve status and deadline semantics instead of swallowing failures.
+Deadlines|A gRPC deadline bounds the total call lifetime and can propagate downstream. Servers should stop unnecessary work after cancellation where safely possible.
+Reflection|gRPC reflection exposes service descriptors for tooling. Enable it deliberately and consider whether schema discovery should be publicly available.
+Load Balancing|gRPC load balancing depends on name resolution, connection behavior and configured policy. Long-lived HTTP/2 connections can defeat naive connection-level traffic distribution.
+@65
+Fork|OpenSearch originated from an Elasticsearch codebase but evolves independently. Shared history does not guarantee current API, plugin or index compatibility.
+Compatibility|Compatibility must be checked for clients, queries, mappings and plugins. Pin tested versions rather than assuming products remain interchangeable.
+Migration from Elasticsearch|Search migration needs mapping conversion, data transfer and relevance validation. Run representative queries and plan rollback before switching production traffic.
+Embeddings|Embeddings encode content as vectors for semantic similarity. Use one compatible model space and retain model/version metadata for future reindexing.
+k-NN|k-nearest-neighbor search returns vectors closest under a selected distance measure. Exact search is accurate but expensive; approximate methods trade recall for speed.
+HNSW|HNSW builds a layered proximity graph for approximate nearest-neighbor search. Construction and search parameters trade memory, indexing cost and recall.
+IVF|An inverted-file vector index partitions vectors into coarse clusters. Searching more clusters improves recall at increased query cost.
+PQ|Product quantization compresses vectors into compact codes. It reduces memory but introduces distance approximation error that should be measured on real queries.
+BM25 + Vector|Hybrid search combines lexical matching with semantic similarity. Lexical search preserves exact identifiers while vectors can recover differently worded concepts.
+RRF|Reciprocal Rank Fusion combines ranked lists using rank positions rather than incompatible raw scores. Tune candidate depth and evaluate whether fusion improves relevant recall.
+Reranking|A reranker rescoring a smaller candidate set can improve relevance. Candidate retrieval must first include the useful documents, and reranking adds latency.
+Boost|Boosting changes the relative influence of fields or clauses. Validate against judged queries so one broad boost does not bury exact relevant matches.
+Function Score|Function scoring combines text relevance with signals such as freshness or popularity. Normalize and bound signals to prevent them overwhelming topical relevance.
+Learning to Rank|Learning-to-rank models order candidates using relevance features and training judgments. Avoid feedback loops from biased click data and evaluate held-out queries.
+Query Logs|Query logs reveal user language and search failures. Minimize personal data and redact secrets that users may accidentally enter.
+CTR|Click-through rate measures interaction with shown results. Position bias and misleading titles mean higher CTR does not automatically imply better learning outcomes.
+Zero-Result Queries|Zero-result queries reveal missing content, vocabulary or matching behavior. Group them by intent before adding synonyms or external-search fallback.
+Custom Analyzers|Custom analyzers combine tokenization and filters for the domain's language. Test technical identifiers such as C++, JWT and class names explicitly.
+Synonyms|Synonyms connect equivalent user vocabulary and indexed terms. Prefer scoped, reviewed mappings so broad synonyms do not create irrelevant matches.
+Stemming|Stemming reduces words toward a common form for matching. It can damage technical names or change meaning, so choose language and field scope carefully.
+Stop Words|Stop-word removal discards selected common terms. Short technical phrases and code identifiers may depend on those terms, so do not apply it blindly.
+ILM|Index lifecycle policies automate rollover and retention where supported. OpenSearch and Elasticsearch use different lifecycle tooling, so select the correct engine's mechanism.
+Hot/Warm/Cold|Storage tiers place recent and older data on different performance/cost resources. Retrieval requirements and query frequency determine when data can move.
+Rollover|Rollover starts a new write index when size, age or document conditions are met. Use stable aliases or data streams so clients do not hardcode physical index names.
+Shrink|Shrinking reduces an index's shard count under engine-specific prerequisites. Plan disk space and read/write restrictions before running the operation.
+Force Merge|Force merge consolidates index segments, commonly for read-only data. It is resource-intensive and can be counterproductive on actively written indexes.
+CCS|Cross-cluster search queries data in remote clusters through configured connections. Bound latency and define partial-result behavior when one cluster is unavailable.
+Remote Clusters|Remote-cluster configuration establishes discovery, transport and trust. Restrict permissions so search access does not become unintended administrative access.
+Federation|Federated search combines results from independent sources. Normalize identifiers and ranking signals while preserving source permissions and provenance.
+Logs|Searchable logs require controlled mappings and retention. Avoid indexing every arbitrary payload field, which can cause mapping explosion and privacy exposure.
+Metrics|Metric storage benefits from time-series-aware aggregation and bounded dimensions. Full-text search infrastructure may not be the best store for every metric workload.
+Traces Storage|Trace storage must support trace-ID lookup and useful attribute queries. Sampling and retention affect which incidents can later be reconstructed.
+Retention|Retention defines when indexed data and backups expire. Align it with diagnostic needs, cost and applicable data-handling obligations.
+@66
+POM|A Maven POM declares project metadata, dependencies and build configuration. Effective configuration also includes inherited parents and active profiles.
+Parent POM|A parent POM centralizes inherited configuration across modules. Distinguish inheritance from aggregation so module builds behave as intended.
+BOM|A Bill of Materials manages compatible dependency versions. Importing a BOM does not automatically add every managed dependency to the project.
+Profiles|Maven profiles conditionally alter build configuration. Keep activation explicit in CI so local environment differences do not silently change artifacts.
+Plugins|Maven plugins perform lifecycle tasks and goals. Pin plugin versions and inspect generated or transformed outputs before release.
+Lifecycle|Maven lifecycle phases run associated plugin goals in order. Invoking verify includes earlier phases, while calling one plugin goal directly may not.
+Enforcer|Maven Enforcer checks rules such as tool versions or dependency constraints. Use it to fail early on unsupported build environments.
+Groovy vs Kotlin DSL|Gradle supports Groovy and Kotlin build DSLs with different syntax and tooling. Choose for maintainability and team support rather than assuming one changes task semantics.
+Build Cache|Gradle's build cache reuses task outputs for matching declared inputs. Incorrect input declarations can produce stale artifacts that look successfully built.
+Configuration Cache|The configuration cache reuses Gradle's configured task graph under supported constraints. Plugins and build logic must follow its compatibility requirements.
+Composite Builds|Composite builds combine independently defined Gradle builds with dependency substitution. Use them for coordinated local development without publishing temporary artifacts.
+Nx|Nx computes project/task relationships and affected work. Keep dependency metadata accurate so skipped tasks are genuinely unaffected.
+Turborepo|Turborepo schedules workspace tasks and caches outputs. Declare inputs, environment variables and output paths for reliable reuse.
+Bazel|Bazel emphasizes explicit inputs and hermetic build actions. Undeclared filesystem or network dependencies undermine reproducibility and remote caching.
+Remote Caching|Remote caches share verified build outputs across machines. Authenticate writes and isolate trust boundaries to prevent untrusted builds poisoning shared artifacts.
+Affected Builds|Affected-build analysis runs tasks impacted by a change. Include configuration, shared tools and transitive dependencies, not only directly edited source files.
+Version Catalogs|Gradle version catalogs centralize dependency aliases and versions. They improve consistency but do not by themselves enforce every transitive resolution outcome.
+Constraints|Dependency constraints restrict acceptable resolved versions. Review conflicts and compatibility instead of forcing a version merely to silence a warning.
+Dependency Locking|Locking records resolved dependency versions for reproducibility. Update locks deliberately and verify integrity and vulnerability changes.
+SonarQube|SonarQube analyzes selected quality and security properties. Treat findings as review inputs and avoid equating a green quality gate with complete correctness.
+Checkstyle|Checkstyle enforces Java source conventions. Keep rules consistent with automated formatting to avoid contradictory feedback.
+SpotBugs|SpotBugs analyzes Java bytecode for likely defects. Review findings in context and document narrow suppressions rather than disabling broad categories.
+PMD|PMD checks supported source patterns and potential problems. Tune rules to meaningful project risks and avoid noisy limits with no behavioral value.
+ESLint|ESLint validates JavaScript or TypeScript with configured rules and parsers. Use type-aware rules deliberately because they add setup and execution cost.
+Biome|Biome provides supported formatting and linting capabilities. Verify language/framework support and review changes when replacing existing tooling.
+Prettier|Prettier applies consistent formatting to supported files. Separate formatting from semantic changes so reviews remain easy to assess.
+Google Java Format|Google Java Format applies a consistent Java layout. Pin its version and avoid hand-formatting regions the formatter will rewrite.
+Spotless|Spotless integrates formatters and style checks into builds. Run check mode in CI and keep automatic application available locally.
+EditorConfig|EditorConfig communicates basic indentation, newline and encoding preferences. It complements language formatters rather than replacing them.
+Husky|Husky manages Git hooks for supported Node projects. Keep hooks fast and repeat required checks in CI because local execution is bypassable.
+lint-staged|lint-staged runs selected tools on staged files. Ensure formatter changes are handled correctly and do not assume staged-file checks cover cross-file semantics.
+pre-commit|The pre-commit framework runs versioned hooks across supported languages. Pin hook revisions and avoid network-dependent slow work on every commit.
+Lefthook|Lefthook coordinates repository hooks and commands. Document setup and make failures actionable rather than burying developers in unrelated output.
+OpenAPI Generator|OpenAPI Generator produces clients or server scaffolding from a contract. Pin templates and versions and verify serialization and error behavior with contract tests.
+jOOQ Codegen|jOOQ code generation creates database-aware Java types from schema metadata. Regenerate from the intended schema version and review generated diffs after migrations.
+Protobuf|Protobuf generation creates typed message and service code. Keep compiler/runtime compatibility and reserve removed field numbers.
+MapStruct|MapStruct generates Java mapping implementations at compile time. Fail on important unmapped targets so new fields are not silently omitted.
+semantic-release|semantic-release automates versioning and publication from configured change conventions. Protect release credentials and verify branch and package policies before enabling publication.
+changesets|Changesets records package-level release intent in a monorepo. Review dependency bumps and changelog text as part of the change.
+JReleaser|JReleaser automates supported Java release distribution tasks. Separate artifact validation from publishing and protect signing and registry credentials.
+GoReleaser|GoReleaser builds and distributes Go artifacts through configured pipelines. Pin toolchains and verify checksums and target compatibility before publishing.

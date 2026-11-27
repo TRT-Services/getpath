@@ -1,0 +1,159 @@
+@21
+React + TS|Type component props and API DTOs separately, then validate network data at runtime: TypeScript types disappear from the delivered JavaScript.
+Redux Toolkit|Keep shared client state in slices and use query tooling for server caches. Avoid duplicating derived values that can become inconsistent.
+React Router|Map URLs to screens and preserve useful filter state in the URL. Client route guards improve navigation but cannot enforce server authorization.
+RHF|React Hook Form manages field registration and validation with limited rerendering. Match server errors to fields and preserve entered values after failures.
+Axios Interceptors|Interceptors centralize request headers and response handling. Coordinate concurrent token refreshes and prevent an expired refresh request from recursively retrying itself.
+Spring Boot|Expose a stable HTTP contract from a service layer, with validated configuration, bounded requests and operational health endpoints.
+Security|Enforce authorization on the server for every protected operation, including ownership checks. Hiding a frontend button does not restrict API access.
+JPA|Place persistence operations within explicit service transactions. Return DTOs so lazy associations and internal entity fields do not leak through serialization.
+JWT|Send access tokens only to their intended API and validate signature, audience and expiry there. Never treat a client-decoded claim as trusted authorization.
+Validation|Validate input on both sides for feedback and integrity. The server and database remain authoritative when clients bypass the UI or requests race.
+REST|Agree on resource URLs, request schemas, status codes and error shapes before integrating. Contract tests expose frontend/backend drift early.
+Auth Flow|Define login, token or session storage, expiry, refresh and logout together. A refresh failure should end the session cleanly rather than loop indefinitely.
+Error Handling|Separate field validation, permission denial, transient failure and unexpected errors. Preserve user input and attach a safe correlation identifier for support.
+CORS|Allow only intended browser origins and required methods/headers. Credentialed requests require matching client and server configuration; CORS does not secure non-browser access.
+Pagination|Send bounded page parameters and deterministic ordering. Keyset cursors suit growing lists where offset pages become slow or unstable.
+File Upload|Enforce size, type and authorization server-side; use generated storage names. Treat uploaded content as untrusted even when the filename looks harmless.
+Realtime|Handle initial snapshots, incremental events and reconnect reconciliation as one protocol. Version or sequence events so duplicates and gaps do not corrupt UI state.
+@22
+JUnit 5|JUnit Jupiter supplies test annotations and extensions on the JUnit Platform. Keep tests deterministic and name them after observable behavior.
+Assertions|Assert the result and meaningful side effects of an operation. Prefer precise failure messages over broad assertions that only prove no exception occurred.
+Lifecycle|Per-test setup isolates mutable state; suite-level setup can share expensive immutable fixtures. Always release resources even when a test fails.
+Parameterized|Parameterized tests run one behavior against multiple inputs. Include boundaries and invalid cases rather than repeating many equivalent happy-path examples.
+Test Doubles|Fakes, stubs, spies and mocks replace dependencies for different purposes. Choose the simplest double that preserves the behavior the test needs.
+Mockito|Mockito creates controlled collaborators and verifies selected interactions. Avoid mocking the class under test or asserting every internal call.
+Mocks/Spies/Stubs|Stubs provide answers, mocks verify expectations and spies observe real behavior. A spy may execute real side effects unless configured carefully.
+Matchers|Argument matchers describe acceptable mock inputs. Use them consistently within a call and avoid overly broad matches that hide wrong arguments.
+Verification|Verify interactions only when they are part of the contract, such as sending one notification. Prefer result assertions for implementation-independent behavior.
+@SpringBootTest|Load the application context when testing real wiring or integration. Use narrower tests for pure logic to keep the suite fast.
+@WebMvcTest|Exercise routing, JSON conversion, validation and relevant security with a focused MVC context. Replace downstream collaborators deliberately.
+@DataJpaTest|Test entity mappings and repository queries against realistic database semantics. In-memory substitutes can miss vendor-specific SQL and transaction behavior.
+MockMvc|MockMvc drives MVC processing without an actual socket. Use a real HTTP test when server configuration or network behavior is the concern.
+TestRestTemplate|TestRestTemplate makes HTTP requests in compatible Spring Boot integration tests. Start a real test server when verifying end-to-end HTTP behavior.
+Testcontainers|Testcontainers starts disposable real dependencies for tests. Pin images, wait for readiness and avoid assuming a locally cached container exists in CI.
+PostgreSQL|Run database integration tests on PostgreSQL when production uses it. Cover migrations, constraints and transaction behavior, not only repository CRUD.
+Kafka|Kafka tests should verify serialization, group processing, retries and duplicate handling. Await observable outcomes with deadlines instead of arbitrary sleeps.
+MongoDB|MongoDB integration tests verify indexes, document mappings and query semantics. Transactions require an appropriate replica-set configuration even in tests.
+Jest|Jest runs JavaScript tests with assertions and mocking tools. Reset modified globals and timers so tests do not depend on execution order.
+RTL|React Testing Library queries the UI as users perceive it. Prefer accessible roles and labels over component internals or fragile CSS selectors.
+User Event|User-event utilities simulate realistic interaction sequences such as typing and clicking. Await asynchronous updates before asserting the resulting UI.
+MSW|Mock Service Worker intercepts network requests at the API boundary. Model success, delays and failures without replacing every component's fetch implementation.
+Playwright|Playwright automates real browsers with auto-waiting and isolated contexts. Assert user-visible outcomes and record traces for reproducible failures.
+Cypress|Cypress provides browser-based end-to-end and component testing. Understand its queued command model and avoid mixing unmanaged async assumptions into test chains.
+POM|A Page Object Model groups stable interaction helpers for a screen. Keep business assertions in tests so helpers do not hide what each scenario proves.
+Postman|Postman collections describe API requests and assertions. Use environment variables for configuration and keep credentials out of exported collections.
+REST Assured|REST Assured expresses Java HTTP tests with request and response assertions. Verify status, schema and meaningful values rather than only successful connectivity.
+Newman|Newman runs Postman collections from the command line. Use deterministic fixtures and nonzero exit status to make failed API checks visible in CI.
+Pact|Pact records consumer expectations and verifies them against a provider. It catches contract incompatibility but does not replace full business integration tests.
+Spring Cloud Contract|Spring Cloud Contract generates producer tests and consumer stubs from contracts. Keep contracts representative of supported behavior rather than implementation snapshots.
+JMeter|JMeter generates protocol-level load and records timing/results. Run substantial tests outside the GUI and monitor the load generator for saturation.
+Gatling|Gatling models user journeys and load profiles as code. Separate arrival rate from concurrent-user assumptions and include realistic pacing.
+k6|k6 scripts load scenarios and enforce thresholds on metrics. Define acceptable error rates and latency percentiles before running a capacity experiment.
+AAA|Arrange establishes inputs, Act executes one behavior and Assert checks its result. This structure makes failures easier to understand without excessive setup.
+Isolation|Independent tests own their data and clean up external state. Parallel execution should not create collisions through fixed IDs, ports or shared accounts.
+Coverage|Coverage measures executed code, not correctness or assertion quality. Use uncovered critical branches to guide testing rather than chasing a percentage alone.
+Mutation Testing (PIT)|PIT changes production bytecode and checks whether tests detect the changes. Surviving meaningful mutants reveal weak assertions or missing cases.
+@23
+HTTP vs WS|HTTP follows request-response semantics; WebSocket maintains a bidirectional connection. Choose WebSocket when both sides need frequent unsolicited messages.
+Lifecycle|A WebSocket connection passes through handshake, open communication and closure. Handle authentication expiry, heartbeat failure and reconnect explicitly.
+Frames|WebSocket frames carry text, binary and control data. Applications must bound message sizes and account for fragmentation rather than assuming one frame equals one business event.
+Config|Configure endpoint paths, allowed origins, message limits and executors together. An unrestricted origin policy can expose cookie-authenticated sockets to cross-site abuse.
+STOMP|STOMP adds commands, destinations and acknowledgments over a transport such as WebSocket. Destination names need authorization just like HTTP routes.
+Broker|A broker routes messages between producers and subscribers. An in-process broker is simpler, while a shared broker supports coordination across application instances.
+Topics|Topic destinations distribute messages to interested subscribers. Distinguish broadcast topics from private user destinations and authorize subscriptions accordingly.
+@MessageMapping|@MessageMapping routes inbound STOMP application messages to Spring methods. Validate payloads and authorize the operation before changing server state.
+Auth|Authenticate the connection and authorize each sensitive message or subscription. A long-lived connection should not retain permissions indefinitely after account changes.
+JWT|Validate bearer tokens using the intended handshake or messaging protocol. Avoid putting long-lived tokens in URLs that proxies and analytics may log.
+Authorization|Check destination access and resource ownership for sends and subscriptions. Authentication alone must not permit subscribing to another user's private stream.
+Client|A socket client needs connection state, cleanup and a bounded outgoing queue. Cancel obsolete connections when the owning screen or session ends.
+STOMP.js|STOMP.js manages STOMP frames, subscriptions and reconnect behavior. Unsubscribe during cleanup and coordinate reconnects with authentication refresh.
+Realtime State|Apply events idempotently using stable entity IDs and versions. Reconcile against a fresh snapshot after gaps instead of trusting an incomplete event history.
+Reconnection|Reconnect with bounded exponential backoff and jitter. Restore subscriptions and fetch missed state; reconnecting the transport does not replay every lost event automatically.
+SSE vs WS|Server-Sent Events stream server-to-client text over HTTP; WebSocket supports bidirectional messages. SSE often suffices for notifications and progress updates.
+Spring SSE|Spring can emit event streams with a supported emitter or reactive publisher. Send heartbeats and release server resources when clients disconnect.
+Use Cases|Use SSE for dashboards and notifications, and WebSocket for interactive bidirectional sessions. Delivery guarantees still require application-level IDs and reconciliation.
+Redis Pub/Sub|Redis Pub/Sub distributes live messages without durable replay for disconnected subscribers. Use a persistent stream or broker when missed messages must be recovered.
+Broker Relay|A broker relay forwards messaging traffic to an external broker. Plan connection capacity and failure behavior for both application nodes and broker nodes.
+@24
+EDA|Event-driven architecture communicates facts through events. Define event ownership and schema evolution so consumers remain independent without losing meaning.
+Brokers|Kafka brokers store partition replicas and serve producers and consumers. Replication and acknowledgment settings determine durability under failures.
+Topics|A Kafka topic is a named stream divided into partitions. Choose retention and compaction according to whether consumers need history or latest keyed state.
+Partitions|Partitions provide ordered logs and parallelism. Ordering is within a partition, so key related events consistently when their sequence matters.
+Offsets|An offset identifies a record's position within one partition. Committing an offset records progress; it does not automatically make external side effects atomic.
+Consumer Groups|Consumers in a group divide assigned partitions. A partition normally has one active consumer in the group, limiting useful parallelism by partition count.
+API|Kafka producer and consumer APIs send records and poll batches. Configure timeouts and shutdown behavior, and avoid blocking poll progress with unbounded work.
+Serialization|Serialization converts keys and values into bytes under a schema. Stable key encoding matters because it can influence partition placement.
+Deserialization|Deserialization reconstructs typed data from bytes. Route malformed or incompatible records into an explicit failure process rather than endlessly retrying them.
+Acks|Producer acknowledgments control what broker confirmation is required. Combine acknowledgments with replication and minimum in-sync replica settings for the intended durability.
+KafkaTemplate|Spring KafkaTemplate sends records and exposes completion or failure. Observe asynchronous send results instead of assuming enqueueing means durable delivery.
+@KafkaListener|@KafkaListener invokes a handler for consumed records. Align acknowledgment, retry and transaction configuration with the handler's side effects.
+Error Handling|Separate transient infrastructure failures from permanent invalid records. Preserve enough original metadata to diagnose and safely replay failed events.
+Retry|Retry transient failures with bounded attempts and backoff. Repeated processing requires idempotency, and retry strategies can affect partition ordering.
+DLT|A dead-letter topic retains records that exhausted handling policy. Monitor it and define repair/replay ownership; moving a record there is not successful business processing.
+Partitioning|Partition keys balance load while preserving required per-key order. A hot key can bottleneck one partition even when total partition count is large.
+Ordering|Kafka preserves log order within each partition. Concurrent handlers and retry topics can change observed processing order unless explicitly controlled.
+Exactly-Once|Kafka transactions support exactly-once processing within defined Kafka read/write boundaries. External databases or APIs need their own idempotency or atomic coordination.
+Transactions|Kafka transactions atomically commit supported record writes and consumed offsets. Consumers must use appropriate isolation to avoid reading aborted transaction output.
+Kafka Streams|Kafka Streams builds stateful stream-processing applications from Kafka topics. State stores and changelogs support recovery, while repartitioning affects cost and ordering.
+Kafka Connect|Kafka Connect runs reusable source and sink connectors. Review connector delivery guarantees, offset storage and failure recovery for the specific external system.
+Schema Registry|A schema registry stores message schemas and checks configured compatibility. Compatibility policy must account for both existing readers and writers.
+ksqlDB|ksqlDB expresses streaming transformations with SQL-like queries. Distinguish continuously updated streams and tables from one-time relational query results.
+Event Sourcing|Event sourcing stores domain changes as the authoritative history. Replay requires stable event meaning, version handling and carefully controlled side effects.
+CQRS|CQRS separates write operations from read models. Independently updated projections may lag, so communicate consistency expectations to clients.
+Saga|A saga coordinates local transactions with compensating actions. Compensation reverses business effects where possible; it is not a database rollback across services.
+Outbox|Write a business change and its outgoing event in one local transaction. A relay publishes the outbox and consumers tolerate duplicate deliveries.
+@25
+AMQP|AMQP defines messaging concepts and protocol behavior. Confirm the broker's supported protocol version because AMQP variants are not interchangeable wire formats.
+Exchanges|RabbitMQ exchanges route published messages to queues through bindings. Exchange type determines whether routing uses exact keys, patterns or broadcast.
+Queues|Queues buffer messages for consumers. Configure durability, retention and capacity limits so a stalled consumer cannot create uncontrolled resource growth.
+Bindings|A binding connects an exchange to a queue with routing rules. A publish with no matching route needs explicit handling if message loss is unacceptable.
+Work Queues|Competing consumers divide queued jobs. Acknowledge after successful processing and set prefetch to avoid one slow worker reserving excessive work.
+Pub/Sub|Publish-subscribe gives each interested subscriber its own delivery path. Separate queues preserve independent processing progress between subscriber applications.
+Routing|Direct exchanges route by an exact binding key. Define routing keys as a stable contract rather than exposing arbitrary internal class names.
+Topics|Topic exchanges match dot-separated routing keys using wildcard bindings. Test overlapping patterns so consumers do not receive unintended event categories.
+RPC|Messaging RPC correlates a request with a reply and deadline. Timeouts leave the outcome uncertain, so retries must not duplicate non-idempotent work.
+RabbitTemplate|RabbitTemplate sends and receives messages through Spring AMQP. Configure publisher confirmations and unroutable-message handling when delivery must be observed.
+@RabbitListener|@RabbitListener dispatches queued messages to application handlers. Choose acknowledgment and retry policies that match the handler's transaction boundary.
+Acks|Consumer acknowledgments confirm completed handling; publisher confirms acknowledge broker acceptance. They protect different stages and neither alone proves an external side effect succeeded.
+Nacks|Negative acknowledgments reject a delivery with a requeue decision. Requeueing a permanently invalid message repeatedly creates a poison-message loop.
+Dead Letter|Dead-letter routing captures rejected, expired or otherwise eligible messages. Retain failure context and monitor the destination so errors do not disappear silently.
+Idempotency|An idempotent handler produces the intended effect once despite repeated delivery. Store a deduplication key atomically with the business change where possible.
+@26
+Why|Caching trades freshness and memory for lower latency or reduced backend load. Measure hit rate and miss cost before adding another stateful layer.
+Cache-Aside|Read the cache, load misses from the authoritative store and populate the cache. Coordinate invalidation after writes and tolerate concurrent miss races.
+Read/Write-Through|Read-through delegates loading to the cache layer; write-through updates storage through it. Understand failure ordering so cache and source do not diverge silently.
+Write-Behind|Write-behind acknowledges cached writes before later persistence. It improves write latency but needs durable buffering and recovery to avoid losing accepted data.
+Data Structures|Redis offers strings, hashes, lists, sets and sorted sets with distinct operation costs. Pick the structure matching access patterns rather than storing every object as opaque JSON.
+Commands|Redis commands have documented time complexities and atomic command behavior. Avoid expensive full scans or unbounded results on latency-sensitive instances.
+Persistence|Redis persistence uses snapshots and/or append-only logging with different recovery trade-offs. Configure durability deliberately and test restoration rather than equating persistence with zero data loss.
+Pub/Sub|Redis Pub/Sub sends live messages to connected subscribers. It does not retain a recoverable backlog for clients that were offline.
+Streams|Redis Streams retain ordered entries and support consumer groups. Monitor pending entries and reclaim abandoned work while making handlers safe for redelivery.
+Lua|Redis scripts execute atomically on their server execution path. Keep scripts bounded because long-running work delays other clients, and obey cluster key-placement rules.
+@Cacheable|@Cacheable reuses a cached method result for its key. Ensure keys include every result-affecting input and understand proxy self-invocation limitations.
+@CacheEvict|@CacheEvict removes cached entries after or before a configured operation. Align eviction timing with transaction success so failed writes do not create misleading cache state.
+@CachePut|@CachePut executes the method and updates its cache entry. Use a key consistent with readers and avoid conflicting cache annotations on one operation.
+CacheManager|CacheManager resolves named caches and their provider settings. Document TTL, serialization and capacity per cache instead of relying on accidental defaults.
+TTL|A time-to-live bounds how long an entry remains eligible for use. Add jitter to large batches of expirations to reduce synchronized reload spikes.
+Invalidation|Invalidation removes stale cached data after authoritative changes. Versioned keys or event-driven eviction can help, but races between reads and writes still need analysis.
+Distributed|A distributed cache shares state across application instances and introduces network failures. Define timeout and fallback behavior so cache trouble does not become total application failure.
+Stampede|A cache stampede occurs when many clients rebuild the same expired value. Single-flight loading, jitter and stale-while-revalidate can reduce synchronized backend pressure.
+Redis Cluster|Redis Cluster distributes keys across hash slots. Multi-key atomic operations require compatible key placement, and clients must handle redirects and topology changes.
+@27
+Index|An Elasticsearch index groups searchable documents under mappings and settings. Design shard count and lifecycle around expected volume and query workload.
+Document|A document is a JSON record indexed into searchable fields. Use stable IDs for updates and understand that search visibility follows refresh behavior.
+Mapping|Mappings assign field types and indexing behavior. Explicit mappings prevent accidental type conflicts and uncontrolled field growth from arbitrary JSON keys.
+Analyzers|An analyzer transforms text into tokens using character filters, tokenization and token filters. Index-time and query-time analysis must produce compatible terms.
+Match|A match query analyzes input text before searching. It suits full-text fields rather than exact identifiers that should use keyword mappings.
+Term|A term query searches an exact indexed term without full-text analysis. Use keyword fields for exact codes, statuses and identifiers.
+Bool|A bool query combines must, should, filter and must_not clauses. Filters express non-scoring constraints and make relevance intent clearer.
+Range|Range queries constrain ordered values such as dates or prices. Specify time zones and inclusive/exclusive boundaries explicitly for temporal filters.
+Fuzzy|Fuzzy matching tolerates limited edit distance between terms. Bound expansion and fuzziness because broad tolerance can increase cost and irrelevant matches.
+Aggregations|Aggregations summarize matching documents into metrics and buckets. High-cardinality buckets and distributed approximations require attention to memory and result accuracy.
+Repositories|Spring Data Elasticsearch repositories offer mapped persistence and query methods. Understand index refresh and mapping behavior rather than assuming relational transaction semantics.
+Template|Elasticsearch template operations expose more control than repository methods. Use them for queries or updates that need explicit engine features.
+Criteria|Criteria APIs build structured search predicates programmatically. Inspect the resulting query when relevance, nesting or boolean combinations behave unexpectedly.
+Sharding|Primary shards partition an index for storage and parallel work. Too many small shards waste resources; too few can limit scaling and recovery options.
+Replicas|Replica shards improve read capacity and resilience to eligible node failures. They do not replace independent snapshots against deletion or cluster-wide corruption.
+ILM|Index Lifecycle Management automates rollover and retention transitions where supported. Base policies on data value and recovery needs, not storage cost alone.
+Snapshots|Snapshots back up index data and cluster metadata to a repository. Test restoration and retain backups outside the failure domain of the live cluster.

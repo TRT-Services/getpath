@@ -1,0 +1,290 @@
+@04
+Variables|Use const for bindings that are not reassigned and let for changing bindings. Both are block-scoped; const does not make a referenced object immutable.
+Data Types|Distinguish primitive values from objects, including null and undefined. Numbers use floating-point semantics, while BigInt represents integers separately; validate conversions at input boundaries.
+Coercion|JavaScript can convert values implicitly during operations. For example, '2' + 1 concatenates while Number('2') + 1 adds; prefer deliberate conversion and strict equality.
+Operators|Check operand types, precedence and short-circuit behavior. && and || return operand values, not necessarily booleans; use parentheses when a mixed expression would be difficult to read.
+Control Flow|Use conditions and loops with explicit exit rules. A loop should make progress toward termination, and switch cases need deliberate break, return or fall-through behavior.
+Strict Mode|Strict mode rejects or changes some error-prone language behavior; ES modules already use it. It is distinct from React StrictMode and does not provide static type checking.
+Declarations|Function declarations define named callable behavior and can be referenced before their declaration within the relevant scope. Keep declaration scope clear and avoid depending on confusing block-level legacy behavior.
+Arrow|Arrow functions capture lexical this and do not have their own arguments object or constructor behavior. Use them for callbacks when that binding is intended, not as an automatic replacement for every method.
+Closures|A function retains access to lexical bindings from its creation context. A counter factory can keep private state; closures capture bindings, so later changes can affect what callbacks observe.
+IIFE|Invoke a function immediately to create a local execution scope or initialize a value. Modules often replace older IIFE isolation patterns, but the expression still makes one-time execution explicit.
+HOF|A higher-order function accepts functions or returns one. Array filtering accepts a predicate; document the callback's arguments, return meaning and whether invocation is synchronous.
+Currying|Transform a multi-argument operation into successive single-argument functions, such as add(a)(b). This differs from merely pre-filling some arguments through partial application.
+Memoization|Cache results of repeated calls under a suitable key. The function's dependencies and cache lifetime must be known; hidden mutable inputs can make a cached answer stale.
+Creation Patterns|Choose object literals, factories or constructors according to identity and reuse needs. Keep initialization invariants consistent instead of exposing partially configured objects.
+Prototype Chain|Property lookup can continue through an object's prototype chain. Own and inherited properties differ; avoid interpreting every inherited name as trusted application data.
+Classes|JavaScript classes organize constructors, methods and inheritance over prototype-based behavior. Instance state and static members have different ownership; classes do not introduce a separate object model.
+Getters/Setters|Expose property access through methods for validation or derived values. Avoid surprising expensive work or side effects behind what appears to be an ordinary field read.
+Symbol|Create a primitive identity usable as a property key or participate in well-known protocols. Two ordinary Symbols with the same description are distinct; the description is not their identity.
+WeakMap/WeakSet|Keep weakly held object-related associations or membership without exposing ordinary enumeration. They are useful for metadata tied to object lifetime, not for a list of all currently stored keys.
+map/filter/reduce|map transforms each element, filter selects elements and reduce accumulates a result. Choose an initial accumulator deliberately, especially for empty arrays, and avoid hidden mutation in callbacks.
+Destructuring|Extract fields or positions into bindings, optionally with defaults. Defaults apply to undefined, not every falsy value; destructuring a nullish object requires an appropriate guard.
+Spread/Rest|Spread expands iterable values or enumerable object properties; rest collects remaining arguments or properties. These operations normally make shallow copies, so nested objects can remain shared.
+Iterators|An iterator's next() returns a value and completion state. Iterable objects expose the iterator protocol, allowing for-of to consume values without requiring an array.
+Generators|A generator suspends at yield and resumes when requested, maintaining local state. It is useful for lazy sequences; creating the generator does not run its entire body immediately.
+Template Literals|Interpolate expressions and write multiline strings using backticks. Ordinary interpolation does not escape HTML or SQL, so it is not a safe substitute for context-aware output handling.
+Modules|Use explicit import/export boundaries and understand module evaluation and live bindings. Modules run in strict mode; circular dependencies can expose initialization-order problems.
+Optional Chaining|Use ?. to stop a property access or call when the relevant value is null or undefined. It does not suppress arbitrary exceptions or prove that a returned value is valid.
+Nullish Coalescing|Use ?? when only null and undefined should trigger a fallback. Unlike ||, it preserves meaningful values such as zero, false and the empty string.
+Top-Level Await|Await module initialization dependencies at module scope where supported. Dependent modules wait, so avoid turning an optional or slow request into a startup bottleneck.
+Event Loop|Synchronous code runs to completion, while queued work is scheduled afterward. Promise reactions use microtasks; excessive synchronous work or microtasks can delay user interaction and rendering.
+Callbacks|Pass behavior to another operation, but establish when and how it is invoked. A callback can be synchronous, asynchronous, repeated or never called depending on the API contract.
+Promises|Represent eventual fulfillment or rejection and compose outcomes with then, catch and finally. Returning a value or another promise changes the next promise's outcome; remember to propagate the chain.
+async/await|An async function returns a promise, and await suspends its continuation. Start independent work before awaiting both results; sequential awaits are appropriate when later work depends on earlier output.
+Combinators|all requires all inputs, allSettled reports every outcome, race follows the first settlement and any follows the first fulfillment. Aggregate completion does not automatically cancel other operations.
+AbortController|Pass an AbortSignal to supporting operations and abort when their result is no longer needed. Also check result ownership, because cancellation alone cannot prevent every stale UI update.
+Selection|Use DOM selection APIs with the intended scope and handle missing elements. querySelector returns one element or null; a selector match does not guarantee the element has the expected state.
+Traversal|Navigate parents, children or ancestors deliberately, using closest for a matching ancestor. Text nodes and element nodes differ, so choose the appropriate child or sibling API.
+Events|Understand target, currentTarget, propagation and default actions. preventDefault cancels a cancelable default action; stopPropagation affects propagation and is not the same operation.
+Delegation|Attach one handler to a stable ancestor and identify the relevant child with closest or matching. Verify the matched element belongs to the intended container before acting.
+Forms|Read named controls and manage submission with clear validation and feedback. Client checks improve usability but do not replace server checks; preserve data when a request fails.
+MutationObserver|Observe selected DOM changes asynchronously and disconnect when no longer needed. Avoid responding with an uncontrolled mutation loop or using it where a direct state update would be clearer.
+Fetch|Fetch fulfills for many HTTP error statuses, so check response.ok before parsing. Validate the body shape, handle cancellation and avoid treating a JSON parse error as valid empty data.
+Storage|Choose an origin-scoped storage API according to size and access needs. Handle quota or permission failures and avoid putting authentication secrets in ordinary script-readable storage.
+IndexedDB|Use asynchronous transactions over object stores for structured local data. Plan schema upgrades and transaction boundaries; a browser database remains device-local and can be removed.
+Web Workers|Move suitable computation to a separate worker and exchange messages. Workers do not directly manipulate the page DOM; copying or transferring data has its own cost and ownership rules.
+IntersectionObserver|Observe when targets intersect a root or viewport for tasks such as lazy loading. Threshold notifications are asynchronous and should not be treated as exact frame-by-frame geometry.
+ResizeObserver|Observe element size changes rather than only window resizing. Avoid feedback loops where the observer repeatedly changes the same measured size without reaching a stable layout.
+Geolocation|Request device location with user permission and handle denial, timeout and inaccurate results. Collect only the precision required for the task and explain why location is needed.
+Clipboard|Use permitted clipboard APIs after an appropriate user action and handle denied access. Report whether copying actually succeeded instead of always displaying a success message.
+Proxy|Intercept selected object operations through traps. Preserve the language's invariants and avoid surprising behavior; a Proxy does not automatically make remote data or security checks trustworthy.
+Reflect|Invoke standardized object operations such as Reflect.get, often from Proxy traps. Forward the receiver correctly when accessor behavior depends on this.
+Decorators|Decorators modify or annotate supported declarations under a particular toolchain's semantics. Standard and legacy decorator models differ; check compiler/runtime support before copying syntax across projects.
+try/catch|Catch exceptions thrown within the relevant execution or awaited promise path. Do not silently replace every failure with success; preserve useful error context and recovery behavior.
+Custom Errors|Extend Error to express meaningful failure categories while retaining message and stack information. Separate expected domain failures from programming defects and avoid exposing sensitive internal details.
+Global Handlers|Use uncaught-error and unhandled-rejection hooks for reporting and last-resort handling. They do not replace local recovery or guarantee that the application can safely continue.
+Error Boundaries|Contain failures at deliberate UI or application boundaries and offer recovery. JavaScript try/catch and framework error-boundary components catch different classes of work; use the mechanism that matches the failure.
+Garbage Collection|Reclaim objects that are no longer reachable under the runtime's model. Reachability, not leaving a visual screen, governs retention; external resources may still require explicit cleanup.
+Memory Leaks|Unwanted references keep objects reachable, often through listeners, timers or growing caches. Reproduce repeated activity and inspect retention paths rather than assuming every memory increase is a leak.
+Heap Snapshots|Compare snapshots and retaining paths to find unexpectedly retained objects. Capturing a snapshot has overhead and may expose sensitive data, so use controlled environments and handle files carefully.
+@05
+Type System|TypeScript checks assignability and other rules before execution, then emits JavaScript. Types do not validate untrusted runtime JSON or prevent every logic error.
+Inference|Let the compiler infer useful types from initializers and context. Add annotations at important boundaries; overly broad inference or assertions can hide the contract you intended.
+Interfaces vs Types|Interfaces describe object shapes and support declaration merging; type aliases can name unions and other type expressions. Choose for the modeling requirement rather than treating one as universally superior.
+Enums|Enums define named alternatives with runtime behavior that depends on their form and compilation. String unions can model alternatives without an enum object; understand emitted code before choosing.
+Tuples|Describe ordered positions with known element types and optional length constraints. A pair such as [number, string] is more specific than an array of either type.
+any vs unknown|any disables important checking at its use sites; unknown requires narrowing before use. Accept untrusted data as unknown and validate it instead of asserting the desired shape immediately.
+Union|A union permits one of several alternatives. Only operations valid for the currently narrowed alternative are safe; check a discriminant or other evidence before accessing variant-specific fields.
+Intersection|An intersection must satisfy all constituent type requirements. Conflicting property requirements can make a value impossible; intersection is not a runtime object merge.
+Generics|Express relationships between input and output types, such as preserving an array element type. Add constraints only for operations the implementation actually requires.
+Conditional|Conditional types choose a type based on assignability and can distribute over suitable unions. Test edge cases involving never and union members rather than assuming ordinary runtime branching rules.
+Mapped|Transform a set of property keys into another object type, optionally changing modifiers or names. This changes compile-time descriptions, not the runtime object's fields.
+Template Literal|Construct string-pattern types from literals and unions, such as event names. Large combinations can become unwieldy; runtime strings still need validation when they come from external input.
+Discriminated Unions|Give alternatives a shared literal tag and narrow by that tag. Exhaustive handling can expose missing cases when a new variant is added.
+Partial|Make the properties of a type optional at one level. Partial does not recursively make nested properties optional and does not define how omitted values should be merged.
+Required|Remove optional property modifiers at one level. It changes the static contract; it does not populate missing values in a runtime object.
+Pick|Select named properties from a type to define a smaller contract. The runtime object may still contain other properties unless the application deliberately creates a new representation.
+Omit|Describe a type without selected keys. Omit is not a runtime sanitization operation and cannot remove confidential fields from a JSON response by itself.
+Record|Describe values keyed by a specified key type, such as Record<string, number>. Decide how missing runtime keys are handled rather than assuming every arbitrary string has a stored value.
+Readonly|Prevent assignments through a type's properties at the checked level. It is a compile-time constraint, not a deep runtime freeze of the referenced object graph.
+Exclude|Remove union members assignable to another type. It operates on union alternatives, not on object properties; use Omit for a property-selection contract.
+Extract|Keep union members assignable to another type. This is useful for selecting matching variants, while runtime filtering still requires executable logic.
+ReturnType|Obtain a function type's return type for a related contract. It does not execute the function, and overloaded or generic functions can require careful interpretation.
+Props|Type a component's accepted inputs and distinguish required values from optional callbacks or children. Prefer modeling valid prop combinations over a broad collection of unrelated optional fields.
+Hooks|Preserve the value and setter contracts of state and other hooks. Supply a generic when inference cannot express the intended nullable or union state.
+Events|Use the event type corresponding to the element and handler. Narrow target values where necessary; a generic Event does not guarantee that a target has an input's value property.
+Context|Give shared context a clear value type and handle the missing-provider state intentionally. A non-null assertion can hide a wiring error rather than making a provider exist.
+Generic Components|Use type parameters when a component preserves a relationship, such as a selected item matching the list item type. Avoid generics that add complexity without expressing a real constraint.
+tsconfig|Configure compilation target, module resolution, included files and checking rules for the actual runtime/toolchain. A successful type check does not prove deployment compatibility with unsupported APIs.
+Strict Mode|Enable TypeScript's strict checking family and understand individual options such as null checks. Incremental migration may need explicit boundaries rather than disabling checks across the project.
+Declaration Files|Describe the types exposed by JavaScript or external modules in .d.ts files. Declarations supply no implementation and can be incorrect if they drift from runtime behavior.
+Type Guards|Narrow a value using runtime evidence such as typeof, a tag or a checked predicate. A user-defined guard is trusted by the compiler, so its implementation must justify the claim.
+satisfies|Check that an expression conforms to a target type while retaining useful inferred detail. It does not validate values arriving later from a network or storage.
+const assertions|Use as const to preserve literal information and readonly tuple/object properties in inference. This does not deeply freeze a runtime object or replace validation.
+Branded Types|Distinguish structurally similar values with an extra type-level brand, such as UserId versus OrderId. Validate at construction boundaries; a cast can otherwise bypass the distinction.
+Builder Types|Model construction stages so required information is present before build becomes available. Keep runtime validation too, since JavaScript callers and untrusted data do not obey TypeScript-only constraints.
+Type-Level Programming|Compose conditional, mapped and template-literal types to express reusable constraints. Prefer readable errors and bounded compiler cost over clever types that are difficult to maintain.
+@06
+Architecture|React derives UI from component inputs and state, then commits changes to the host environment. Keep rendering pure and place external synchronization in the appropriate lifecycle mechanism.
+JSX|JSX describes element structures and compiles to JavaScript calls. Embedded expressions are JavaScript; use stable keys for lists and avoid injecting untrusted raw HTML.
+Components|A component encapsulates a reusable UI contract and behavior. Choose boundaries around responsibilities and state ownership rather than splitting every small markup fragment into a separate abstraction.
+Props|Pass data and callbacks from a parent to a child and treat props as read-only. A child requests a change through an agreed callback instead of mutating the parent's data.
+State|State represents values that affect rendering across updates. Replace objects deliberately and use functional updates when the next value depends on the previous value.
+Lifecycle|Understand render, commit, synchronization and cleanup phases. Components may render more than once before a committed result; side effects during render can therefore behave incorrectly.
+useState|Store a component value and request updates with its setter. The current render sees its state snapshot; calling the setter does not immediately rewrite that local variable.
+useEffect|Synchronize with an external system after commit and return cleanup when needed. Declare actual reactive dependencies rather than suppressing them to force a preferred schedule.
+useContext|Read the nearest provider's value and subscribe to relevant context updates. Context is a delivery mechanism; large frequently changing values can cause broad consumer updates.
+useReducer|Represent state transitions with a reducer and explicit actions. Keep the reducer pure and model invalid transitions deliberately instead of scattering related updates across handlers.
+useRef|Keep a mutable reference across renders without causing a render when current changes. Use it for DOM access or imperative bookkeeping, not as a hidden replacement for visible state.
+useMemo|Cache a calculated value between renders when dependencies remain equal under React's comparison. Treat it as a performance optimization, not a requirement for program correctness.
+useCallback|Cache a function identity for consumers that benefit from stable references. Include its reactive dependencies; a stable callback with stale captured values is still incorrect.
+useLayoutEffect|Run layout-sensitive synchronization before the browser paints the committed update. It can block painting, so prefer ordinary effects when measurement timing does not require it.
+useId|Generate IDs for accessibility relationships across a component tree. Do not use useId as a replacement for stable keys derived from list data.
+useTransition|Mark eligible updates as non-urgent and expose pending state. It helps keep urgent interactions responsive but does not make expensive synchronous code disappear.
+useDeferredValue|Allow a value's less urgent rendering to lag behind urgent updates. Distinguish stale displayed content from current input and avoid treating deferral as a fixed-duration debounce.
+useSyncExternalStore|Subscribe to an external store with a consistent snapshot contract, including server rendering where applicable. Return stable snapshots when data has not changed.
+Custom Hooks|Extract reusable stateful logic into a function that follows hook rules. Each call has its own state unless the hook intentionally connects to a shared external store.
+Compound|Coordinate related components through an explicit shared contract, such as Tabs and TabPanel. Preserve accessible relationships and avoid hidden assumptions about child order.
+Render Props|Pass a function that determines part of a component's output. This shares behavior while allowing presentation control, but nested render functions can become difficult to follow.
+HOC|Wrap a component to add behavior or inputs under a defined contract. Preserve relevant refs and static behavior deliberately, and avoid recreating the wrapper inside each render.
+Controlled/Uncontrolled|A controlled input receives its value from React state; an uncontrolled input keeps native state and may use an initial default. Avoid switching modes unintentionally.
+Composition|Build larger behavior by combining smaller components and passing content through props. Prefer a clear composition contract to deep inheritance or a component with dozens of unrelated switches.
+Slots|Accept named regions such as header, content and actions to make layout composition explicit. Decide whether callers supply elements, render functions or data and keep the contract consistent.
+Local|Keep state near the components that own and use it. Lift it only when coordination requires a shared owner; global storage is not automatically more maintainable.
+Context|Distribute cross-cutting values such as theme or authenticated-user information. Split unrelated update domains where useful and avoid turning every keystroke into a broad provider update.
+Redux Toolkit|Organize shared state through slices, actions and configured middleware. Keep serializable state and clear ownership; server-data caches often need a query abstraction rather than handwritten reducers.
+RTK Query|Manage request lifecycles, cached server data and invalidation through endpoint definitions. Choose cache keys and invalidation tags that match the actual data dependencies.
+Zustand|Use a lightweight external store with selectors for shared state. Select only required values and plan persistence, reset and account isolation explicitly.
+TanStack Query|Cache and coordinate asynchronous server state with query keys and mutation lifecycles. Staleness and cache retention are different concerns; invalidation must match the changed resource.
+Jotai|Model state as atoms and derived dependencies. Keep atom identity stable where required and avoid cycles or overly broad derived computations.
+React Router v7|Define routes, nested layouts and supported data-loading behavior using the router mode in the project. Confirm version-specific APIs instead of mixing examples from different router generations.
+Nested|Represent child routes within parent layouts and render them in the parent's outlet. Shared layout state and error/loading boundaries should match the route hierarchy.
+Dynamic|Use route parameters for variable resource identifiers and validate them before loading data. A matching URL parameter does not prove the user may access that resource.
+Protected|Gate UI navigation based on session state for a useful experience. Enforce authorization on the server too; a protected client route alone cannot protect data.
+Data Loaders|Fetch route data under the router's loading and error contracts. Handle cancellation, redirects and failures without duplicating the same request in an unrelated component effect.
+Lazy|Load route or component code when needed to reduce initial transfer. Provide a useful pending state and handle chunk-load failures after a deployment.
+Controlled|Drive form values from application state and update them through handlers. Keep input updates responsive and ensure reset behavior restores both displayed values and validation state.
+React Hook Form|Manage form registration, validation and submission through the library's model. Integrate controlled widgets deliberately and distinguish form state from remote server validation errors.
+Zod|Define executable schemas that parse and validate unknown values. Static inference is useful, but validation only happens when the schema is actually executed at the boundary.
+File Uploads|Track selected files, upload progress and failure states without assuming the browser selection is trustworthy. Validate size, content and authorization at the receiving service.
+Multi-step|Divide a form into coherent stages while preserving entered data and cross-step rules. Allow safe back navigation and avoid losing values when a step unmounts.
+Fetch|Check status and payload shape before updating component state. Cancel or invalidate obsolete requests so a response for an earlier selection cannot overwrite the current one.
+Axios|Use the client's configured requests, interceptors and cancellation support consistently. Normalize error handling and avoid attaching credentials or tokens to unintended destinations.
+Error Handling|Represent loading, success, empty and failure as distinct UI states. A failed request is not the same as an empty result; offer recovery without erasing useful user input.
+Cancellation|Stop unnecessary supported requests and separately guard against stale result publication. Component unmounting or a changed query should invalidate the previous operation's ownership.
+Optimistic Updates|Show a predicted mutation result before confirmation and reconcile it with the server. Preserve enough information for rollback and handle overlapping mutations in a defined order.
+Infinite Queries|Fetch successive pages under a stable query identity and cursor contract. Prevent duplicate concurrent page requests and deduplicate records when boundaries or server data change.
+React.memo|Allow React to skip some renders when props compare equal under the chosen contract. Context and local state still matter; measure benefit before adding custom comparisons.
+useMemo/useCallback|Memoize a calculated value or function identity when a measured consumer benefits. Correct dependencies matter more than making every reference stable.
+Code Splitting|Divide application code at useful loading boundaries such as routes. Avoid creating many tiny sequential downloads and include recovery for unavailable deployment chunks.
+Virtualization|Render a window of a large list while preserving scroll geometry. Handle variable heights, keyboard focus and accessibility; fewer DOM nodes do not automatically make every interaction correct.
+Profiler|Measure commits and rendering cost under representative interactions. Inspect what changed and why before applying memoization, and compare production-relevant behavior rather than one development trace.
+Concurrent Features|Allow React to schedule eligible work with different urgency and interrupt render preparation. Keep rendering pure because a render attempt may be restarted or never committed.
+Jest|Run isolated tests with assertions, mocks and controlled timers where appropriate. Reset shared mocks and test observable behavior instead of internal implementation details.
+RTL|Test components through accessible roles, labels and user-visible behavior. Prefer realistic interactions and async waits to brittle selectors or assertions about private component state.
+Hooks Testing|Exercise a hook through a component or supported test harness with its required providers. Verify cleanup and dependency changes, not just the first returned value.
+MSW|Mock network behavior at a request boundary so the UI uses its ordinary client code. Include errors, delays and malformed responses rather than only a successful fixture.
+Integration Tests|Verify cooperating components, routing, state and API boundaries together. Keep a controlled environment and choose assertions that reflect a user task.
+Error Boundaries|Catch supported descendant rendering failures and present a fallback with reporting and recovery. They do not automatically catch event-handler errors or every asynchronous rejection.
+Suspense|Show a fallback while supported rendering dependencies suspend. Place boundaries around useful interface regions; Suspense does not automatically make arbitrary effect-based fetching suspend.
+RSC|React Server Components execute in the server environment and pass supported output to client components. Keep secrets server-side and respect serialization and module-boundary constraints.
+Portals|Render a subtree into another DOM container while retaining its React relationship. Dialog portals still require focus management, labeling and background interaction control.
+Build Optimization|Measure bundle composition, eliminate unnecessary dependencies and split useful boundaries. Keep source maps and error reporting intentional, and verify behavior in the actual production build.
+Server Components|Use server-side component execution for data access and reduced client code where the framework supports it. Interactive state and browser APIs belong in client-capable boundaries.
+Streaming|Deliver usable rendered regions as their dependencies complete. Design meaningful loading boundaries and error behavior; streaming does not remove the cost of the underlying work.
+Suspense Boundaries|Choose which region may show a fallback independently while another remains usable. Very broad boundaries can hide useful content; excessive small boundaries can fragment the experience.
+Transitions|Mark eligible non-urgent state updates so urgent input can remain responsive. Pending indicators should reflect actual work rather than imply that all network operations are automatically managed.
+Framer Motion|Use the animation library's motion and presence primitives for interface transitions. Check the installed package's current naming and APIs, and preserve reduced-motion and keyboard behavior.
+React Spring|Model motion using spring parameters instead of only fixed-duration interpolation. Tune settling and interruption so animation communicates state without delaying essential interaction.
+Layout Animations|Animate changes in position or size to preserve continuity. Measure layout cost and ensure entering or leaving elements do not unexpectedly move focus or block controls.
+@07
+App Router|Organize application routes through the framework's app-directory conventions, layouts and server/client boundaries. Use documentation matching the project's Next.js version because defaults evolve.
+Layouts|Share a route segment's surrounding UI across descendants. Place persistent navigation and suitable state boundaries there, while keeping per-page data and authorization requirements explicit.
+Server vs Client Components|Server components can use server-only capabilities; client boundaries enable interaction and browser APIs. A client component may still participate in server-rendered initial HTML.
+File-Based Routing|Map folders and route files to URL structure under the chosen router. Distinguish page, layout and handler roles instead of assuming every file creates a public endpoint.
+Server Components|Fetch and render on the server when appropriate, then pass serializable data across client boundaries. Do not expose secrets through returned props or rendered output.
+Server Actions|Execute declared server-side mutations through the framework's supported mechanism. Authenticate, authorize and validate every invocation; UI visibility is not an access-control boundary.
+Route Handlers|Implement HTTP endpoints with explicit method, input, status and caching behavior. Keep business logic reusable rather than embedding every rule directly into a route file.
+Caching|Distinguish request memoization, data caches, rendered output and client navigation caches. Defaults depend on release and configuration; specify freshness and user-specific behavior deliberately.
+Revalidation|Refresh cached data or output through time or explicit invalidation policies. Invalidate all dependent representations and account for requests already in flight.
+ISR|Regenerate eligible static output according to the framework's incremental regeneration contract. Readers may see an earlier version during regeneration; choose a freshness policy appropriate to the content.
+Middleware|Run supported request-boundary logic such as routing decisions before the final handler. Naming and runtime capabilities vary by release; do not rely on it as the only authorization check.
+Dynamic|Resolve parameterized or request-dependent content with the appropriate rendering mode. A dynamic route segment and dynamically rendered output are related but different concepts.
+Parallel|Render independent route slots within a layout. Define default and unmatched-slot behavior so refresh and direct navigation do not produce unexpected missing regions.
+Intercepting Routes|Present a route in an alternate navigation context, such as opening an item in a modal. Ensure direct URL entry still has a complete usable destination.
+Streaming|Send rendered content progressively around supported loading boundaries. Keep fallbacks useful and handle failures without presenting an unfinished region as completed data.
+PPR|Combine a pre-renderable shell with request-dependent regions under the version's partial-rendering support. Verify maturity, configuration and caching semantics for the installed release.
+NextAuth.js|Use the authentication library's provider and session contracts for the installed version. Validate trusted callback destinations and keep authorization decisions separate from successful sign-in.
+Sessions|Represent authenticated continuity with a chosen server or token-backed session design. Define expiry, revocation, cookie protection and account changes rather than only storing a user name.
+Protected Routes|Check access before returning protected data and provide appropriate sign-in or denial behavior. Client navigation guards are a convenience layer, not the authoritative enforcement point.
+OAuth|Delegate authorization through an established provider flow with correct redirect validation and state protections. Use an identity layer such as OpenID Connect when the goal is authentication.
+Image|Use framework image handling to control dimensions, source policy and delivery where supported. Reserve layout space and avoid optimizing an untrusted remote source without appropriate restrictions.
+Font|Load fonts with a strategy that limits blocking and layout shifts. Match subsets and weights to actual usage, and retain readable fallback typography.
+Metadata API|Define titles, descriptions and sharing metadata under the router's metadata contract. Keep canonical and dynamic values consistent with the actual page content.
+SEO|Serve meaningful content and metadata with crawlable links and correct status codes. Server rendering can aid availability but does not guarantee search ranking or indexing.
+Edge Runtime|Run code under the platform's edge execution constraints when latency and capability requirements fit. Confirm API availability and avoid assuming a full Node.js environment.
+@08
+Architecture|Node provides a JavaScript runtime with event-driven I/O and host APIs. Separate application code from worker-pool, operating-system and external-service work when diagnosing latency.
+V8|V8 executes JavaScript, while Node supplies filesystem, process and network capabilities. A V8 optimization detail should not become an application correctness assumption.
+Event Loop|Callbacks and scheduled work execute through the runtime's event-loop phases and microtask handling. Long synchronous computation can delay unrelated requests even when I/O APIs are asynchronous.
+Non-Blocking I/O|Allow the process to continue other work while an I/O operation is pending. Asynchronous calls still consume resources and need limits, timeouts and failure handling.
+npm|Manage packages, scripts and dependency metadata with a lockfile-aware workflow. Review install scripts and dependency provenance rather than assuming every published package is safe.
+package.json|Declare package metadata, scripts, dependencies and module-related settings. Distinguish runtime from development dependencies and keep the entry points consistent with emitted files.
+fs|Use filesystem APIs with explicit error handling and appropriate async operations in request paths. Resolve and constrain untrusted paths to prevent access outside the intended directory.
+path|Construct and normalize filesystem paths using platform-aware operations. Normalization alone does not authorize a path or prevent symlink-related escapes.
+os|Read operating-system information through the runtime API. Treat it as environment data, not a guarantee that container limits or available resources match the physical host.
+http|Create or consume HTTP messages with explicit headers, body handling and timeouts. Drain or terminate streams appropriately and validate application payloads beyond the status line.
+https|Use HTTP over TLS with certificate and hostname validation. Keep credentials out of URLs and do not disable certificate verification to bypass a configuration problem.
+events|Coordinate named events through EventEmitter contracts. Listeners are normally called synchronously by emit; manage listener lifetime and error events deliberately.
+stream|Process data incrementally and respect backpressure between producers and consumers. Use suitable pipeline/error handling so a failed stage does not leave upstream work running indefinitely.
+crypto|Use established cryptographic primitives and secure randomness for the intended protocol. Do not design a custom encryption format or treat ordinary hashing as password storage.
+buffer|Represent binary bytes with explicit encoding conversions. Byte length differs from character count; avoid interpreting arbitrary binary data as UTF-8 text.
+worker_threads|Run JavaScript in separate workers for suitable CPU-heavy tasks. Account for message transfer and synchronization costs; ordinary asynchronous I/O often does not need another worker.
+child_process|Run external programs with bounded resources and controlled arguments. Prefer argument arrays and avoid shell interpolation of untrusted data.
+Callbacks|Follow an API's completion and error conventions, commonly error-first callbacks. Ensure completion happens once and propagate failures instead of silently continuing with invalid data.
+Promises|Compose asynchronous results and propagate rejections through returned chains. A promise is not a thread and does not make a synchronous CPU loop non-blocking.
+async/await|Write promise-based control flow with explicit try/catch where recovery belongs. Limit concurrent work rather than starting an unbounded promise for every input record.
+EventEmitter|Publish events to registered listeners with a defined payload contract. Remove listeners when their owner ends and handle the emitter's error behavior to avoid unexpected process failure.
+Streams (Readable/Writable/Transform)|A readable produces chunks, a writable consumes them and a transform converts input to output. Respect backpressure, chunk boundaries and failures across the whole pipeline.
+File System|Handle permissions, missing files and partial failures as normal operating conditions. Use atomic replacement patterns where appropriate and avoid unsafe path construction from request input.
+HTTP Server|Parse requests under size and time limits, route them and finish every response path. Separate validation and business rules from transport plumbing.
+Env Vars|Read deployment configuration from the environment and validate required values at startup. Environment variables are strings and should not be logged wholesale when they contain secrets.
+Process|Understand exit codes, standard streams and process lifetime. Unhandled fatal states may require controlled shutdown rather than attempting to continue with corrupted assumptions.
+Clustering|Run multiple processes to use available CPU capacity and isolate failures. Shared state must live in an appropriate external system or coordinated mechanism, not an assumed shared memory object.
+Signal Handling|Respond to supported termination signals by stopping new work, draining bounded in-flight work and closing resources. Set a shutdown deadline so the process cannot hang forever.
+Profiling|Measure CPU, allocation and event-loop behavior under a representative workload. Optimize the dominant measured cost instead of assuming a particular function or dependency is responsible.
+Diagnostics|Collect useful logs, metrics, traces and runtime reports with controlled overhead. Correlate symptoms across requests and protect sensitive data in diagnostic artifacts.
+Memory Leaks|Find objects retained beyond their useful lifetime, such as listeners or unbounded maps. Compare repeated workload cycles and retaining paths before calling ordinary cache growth a leak.
+perf_hooks|Measure timings and runtime performance signals through supported performance APIs. Choose meaningful boundaries and avoid adding heavy instrumentation to every hot-path operation.
+@09
+Setup|Create an Express application with explicit configuration, middleware order and a server entry point. Validate environment settings and separate app construction from listening to simplify testing.
+Routing|Match a method and path to handlers, with parameters validated before use. Router pattern syntax can differ across Express releases, so use the installed version's contract.
+Middleware|A middleware handles a request, ends its response or passes control onward. Order matters for parsing, authentication and errors; calling next after sending can cause double-response bugs.
+Error Handling|Route failures to a centralized error handler with appropriate status and safe public messages. Async rejection forwarding depends on framework version; preserve diagnostic context without leaking secrets.
+Template Engines|Render server-side HTML from a template and data. Understand default escaping and avoid marking untrusted values as raw HTML.
+Methods|Use HTTP methods according to the operation's semantics, including safe reads and idempotent replacements where applicable. Do not use GET for state-changing actions.
+Status Codes|Return statuses that distinguish success, invalid input, unauthenticated access, forbidden actions and server failures. A consistent error body complements rather than replaces the status.
+Content Negotiation|Select representations using headers such as Accept and report the actual Content-Type. Reject unsupported formats clearly instead of guessing how to parse arbitrary bodies.
+API Versioning|Evolve contracts with an explicit compatibility policy and deprecation path. Versioning a URL does not remove the need to preserve semantics for existing clients.
+MVC|Separate model/domain responsibilities, request coordination and presentation. Keep business rules out of thin controllers so they can be tested without an HTTP server.
+Routes → Controllers → Services → Repositories|Routes select handlers, controllers translate transport data, services enforce use-case rules and repositories access storage. Avoid bypassing service authorization through an alternate route.
+DTOs|Define request and response representations separately from persistence objects. Select fields deliberately so internal flags or credentials are not accidentally exposed.
+Validation|Validate body, parameters and query values before use, then enforce domain constraints in the service layer. Schema validity alone does not establish that an operation is authorized.
+JWT|Validate token signature, allowed algorithm, issuer, audience and time claims under a defined trust policy. Decoding a token is not verification, and tokens require an expiry/revocation strategy.
+bcrypt|Use a maintained password-hashing implementation with a suitable work factor and the algorithm's input limits understood. Passwords need dedicated slow hashing, not a general-purpose digest.
+OAuth2|Delegate authorization through a provider's supported flow and validate redirects and state. Do not invent a token exchange or confuse authorization with a complete identity protocol.
+CORS|Configure permitted browser origins, methods and credential behavior intentionally. A permissive CORS policy does not authenticate requests or authorize access to a resource.
+Helmet|Apply useful HTTP security headers through configured middleware. Review policy interactions, especially CSP, and do not treat a header package as complete application security.
+Rate Limiting|Bound abusive request rates using an appropriate identity and shared storage in multi-instance deployments. Return usable retry information and avoid relying only on an untrusted forwarded IP.
+Sanitization|Normalize or remove unsafe content only under the destination's rules. Prefer parameterized storage and safe output APIs; one generic sanitizer cannot make every context safe.
+Multer|Handle multipart uploads with explicit limits, storage policy and accepted fields. Validate file content and authorization; never trust a client filename as a safe filesystem path.
+Nodemailer|Send email through a configured transport with timeouts and failure handling. Keep credentials protected and use a queue or retry policy that avoids duplicate messages.
+Socket.io|Use the library's event and connection model for real-time features. It is not interchangeable with a raw WebSocket client; define authentication, rooms and reconnect semantics.
+Cron|Schedule recurring work with clear timezone, overlap and ownership rules. Multiple server instances can run the same job unless coordination prevents duplicate execution.
+Winston/Pino|Produce structured logs with request correlation and redaction. Choose transport and buffering behavior that does not block requests or expose tokens and personal information.
+Swagger|Describe and inspect API contracts through OpenAPI-related tooling. Keep the specification aligned with implemented validation and responses; generated documentation does not prove correctness.
+@10
+NoSQL|Choose a non-relational data model for the access patterns and consistency requirements, not merely to avoid schemas. Document databases still need deliberate validation and relationship design.
+Documents|Store related fields as a BSON document and design its growth boundaries. A document is a useful atomic unit, but unbounded embedded arrays can create size and update problems.
+Collections|Group documents with a coherent purpose and indexing policy. Flexible fields do not remove the need for agreed schemas, validation and controlled migrations.
+BSON|Use MongoDB's binary document representation and supported data types. BSON is not identical to JSON; dates, binary values and numeric types require correct client handling.
+Shell|Use the supported database shell to inspect data and execute controlled operations. Confirm database and environment before writes, and avoid treating interactive history as a migration system.
+CRUD|Create, read, update and delete documents with explicit filters and result checks. An unexpectedly broad filter can modify many records, so verify scope before bulk changes.
+Operators|Use query and update operators according to field type and intended predicate. Distinguish missing fields from null values and avoid accepting arbitrary client-supplied query operators.
+Projection|Return only required fields to reduce transfer and accidental exposure. Projection changes the returned representation, not the stored document or the caller's authorization.
+Sort|Specify an ordering supported by suitable indexes where practical. Add a stable tie-breaker for pagination so equal values do not produce inconsistent page boundaries.
+Pagination|Use bounded pages and consider range/cursor pagination for large offsets. Keep sorting stable and bind a cursor to the filter and order it represents.
+Aggregation|Transform and combine documents through pipeline stages such as match, group and project. Place selective work appropriately and inspect the plan and intermediate data size.
+Map-Reduce|Recognize legacy map-reduce code but prefer supported aggregation alternatives for new MongoDB work. Check the server version's deprecation and support status before maintaining or migrating it.
+Embedded vs Referenced|Embed bounded data commonly read and updated together; reference independently growing or shared entities. The choice follows access patterns, atomicity and update cost.
+Patterns|Apply modeling patterns such as computed values or buckets to a measured access need. Every duplication or grouping introduces maintenance and growth constraints that should be explicit.
+Relationships|Represent one-to-one, one-to-many or many-to-many associations through embedding or references. Plan how consistency is maintained when related data lives in separate documents.
+Denormalization|Duplicate selected values to improve reads while accepting update and consistency costs. Define the authoritative source and repair strategy when copies diverge.
+Types|Choose indexes for the query shape, including ordinary, unique, text or geospatial needs. Every index consumes storage and increases write work; do not index every field automatically.
+Compound|Order fields in a compound index to support actual filters, sorting and range access. Verify the query plan rather than assuming any index containing the fields is equally useful.
+Text|Use the text-search capability appropriate to the deployment and language requirements. Understand tokenization and ranking limitations; ordinary text indexes and hosted search products have different contracts.
+Geospatial|Use supported geometry formats and spatial indexes for location queries. Validate coordinate order and units so a correct query does not search the wrong region.
+TTL|Expire eligible documents through a TTL index under the database's background process. Deletion is not an exact real-time timer, so application validity checks may still be necessary.
+Explain|Inspect selected plans, examined records and returned results for representative queries. A tiny development collection cannot establish production index effectiveness.
+Schemas|Define Mongoose field types, defaults and validation intentionally. An ODM schema does not guarantee that every writer to the database uses the same rules.
+Models|Use a model as the interface between application operations and a collection under its schema. Keep business authorization outside assumptions about model naming or document shape.
+Validation|Validate both structural requirements and domain rules at the correct boundary. Understand which update operations run which validators; direct database writes can bypass ODM checks.
+Middleware|Attach hooks to the intended document, query or model lifecycle. Avoid assuming a save hook runs for every update path, and keep side effects retry-safe.
+Population|Resolve referenced documents through Mongoose's population mechanism. It can add queries and data volume; select fields and compare with aggregation or explicit batched reads.
+Virtuals|Expose derived document properties without storing them as ordinary fields. Decide whether serialization includes them and avoid hiding expensive work behind a seemingly simple property.
+ACID Transactions|Group eligible multi-document changes into a transaction when one invariant requires them. Keep transactions short and handle retryable failures under the deployment's supported topology.
+Replica Sets|Maintain replicated members with a primary and failover behavior. Replication improves availability but does not replace backups or eliminate stale-read and write-concern decisions.
+Sharding|Distribute data using a shard-key strategy that balances access and growth. A poor key can create hot partitions or scatter-gather queries even when storage is evenly distributed.
+Change Streams|Observe supported database changes with resumable stream semantics. Persist resume information and make consumers idempotent because failures and retries can repeat processing.
+Time Series|Store time-oriented measurements using the database's supported time-series model. Choose metadata and retention carefully, and verify query and update limitations for the server version.

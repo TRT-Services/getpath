@@ -1,0 +1,255 @@
+@python-setup
+Installing Python|Install a supported Python 3 release and verify the interpreter with python --version or the platform's launcher. Keep project dependencies in a virtual environment.
+Running a Python file|Save source in a .py file and run it with the intended interpreter. The working directory affects relative file paths.
+Using the interactive shell|The interactive shell evaluates statements immediately and is useful for small experiments. Save reusable logic in a file so it can be rerun reliably.
+Indentation|Indentation defines Python blocks rather than merely formatting them. Use consistent spaces and align statements belonging to the same block.
+Comments|A # comment runs to the end of the line. Explain non-obvious intent rather than repeating the adjacent statement.
+Printing output|print converts values to text and writes them with configurable separators and endings. It returns None, so it is not a replacement for returning a function result.
+Reading input|input returns a string without its trailing newline. Convert and validate it explicitly when a number is required.
+Using help and dir|help describes an object's documented interface; dir lists discoverable names. A listed internal attribute is not necessarily a stable public API.
+@python-values
+Variable names|Names bind to objects and are case-sensitive. Use descriptive identifiers and avoid shadowing built-ins such as list or sum.
+Assignment|Assignment binds a name to an object; it does not copy that object. Two names assigned the same list observe the same mutations.
+Integer values|Python integers support arbitrary precision subject to memory limits. Very large arithmetic still costs time proportional to operand size.
+Floating-point values|Binary floating-point approximates many decimal fractions, so 0.1+0.2 need not equal 0.3 exactly. Use suitable tolerances or Decimal for exact decimal requirements.
+Boolean values|True and False represent logical values. They are also integer subclasses, but using that fact should not obscure the meaning of a condition.
+String values|A str is an immutable sequence of Unicode code points. Methods produce new values rather than editing characters in place.
+None|None represents absence or no result and is a singleton. Test it with “is None” rather than confusing it with zero or an empty collection.
+Type inspection|type returns an object's exact type, while isinstance also recognizes subclasses. Prefer behavior-oriented checks when several types legitimately support the operation.
+Type conversion|Constructors such as int, float and str perform supported conversions. int("3.5") raises ValueError; conversion is not automatic input validation.
+Multiple assignment|Multiple assignment evaluates the right side before binding targets. Thus a,b=b,a swaps references without a temporary name.
+Mutable and immutable values|Lists and dictionaries can change in place; numbers, strings and tuples cannot change their own structure. An immutable tuple can still reference a mutable list.
+@python-operators
+Arithmetic operators|Arithmetic operators combine numeric values with type-specific behavior. The / operator performs true division, while // performs floor division.
+Floor division|Floor division rounds the quotient toward negative infinity. Therefore −7//3 is −3, not −2.
+Remainder operator|For nonzero b, a==(a//b)*b+a%b. Python's remainder follows the divisor's sign, so −7%3 equals 2.
+Exponentiation|The ** operator raises a value to a power and associates to the right. Use parentheses to clarify expressions involving unary minus and powers.
+Comparison operators|Comparisons return truth values and can chain: 0<=x<10 checks both bounds. A chain evaluates its middle expression once.
+Logical operators|and and or short-circuit and return an operand, not necessarily a bool. not always returns a boolean result.
+Short-circuit evaluation|and skips its right operand when the left is falsy; or skips it when the left is truthy. Use this carefully when operands have side effects.
+Identity versus equality|is compares object identity; == compares values through equality methods. Use is for None, not for comparing ordinary strings or numbers.
+Membership operators|in and not in test membership under the container's rules. Dictionary membership checks keys rather than values.
+Bitwise operators|&, |, ^ and shifts operate on integer bit representations. Parenthesize mixed comparisons and bitwise expressions to avoid precedence surprises.
+Operator precedence|Precedence determines grouping, but parentheses make intent explicit. Write (a+b)*c when addition must occur before multiplication.
+@python-conditions
+If statements|An if statement executes its block when the condition is truthy. The condition need not literally equal True.
+Elif branches|elif tests another condition only if earlier branches were not selected. Put narrower overlapping conditions before broader ones.
+Else branches|else handles the remaining cases after preceding conditions fail. It has no separate condition.
+Nested conditions|Nested if statements express decisions dependent on earlier decisions. Guard clauses can reduce nesting when invalid cases can return early.
+Truthy and falsy values|None, False, numeric zero and empty containers are falsy. A nonempty string such as "False" is truthy.
+Conditional expressions|“a if condition else b” evaluates only the selected branch and returns its value. Keep it simple enough to read without nested puzzles.
+Structural pattern matching|match/case matches structural patterns in supported Python versions. Bare names can capture values, so they are not always constant comparisons.
+@python-loops
+For loops|A for loop consumes values from an iterable. Mutating the same collection during traversal can skip or invalidate expected work.
+While loops|A while loop repeats while its condition remains truthy. Ensure each iteration progresses toward termination or intentionally waits on a bounded external condition.
+The range function|range represents an integer progression with an excluded stop value. range(2,7,2) produces 2,4,6.
+Enumerating positions|enumerate yields index-value pairs without manual index bookkeeping. Its start argument changes the reported index, not which elements are visited.
+Pairing iterables with zip|zip pairs corresponding values and normally stops at the shortest input. Use strict=True in supported versions when unequal lengths indicate a bug.
+Break statements|break exits the innermost loop immediately. It also prevents that loop's else clause from running.
+Continue statements|continue skips the rest of the current iteration. In a while loop, make sure required state updates are not skipped accidentally.
+Loop else clauses|A loop's else runs when iteration ends without break. It is useful for a search that found no matching item.
+Nested loops|Nested loops perform inner work for each outer iteration. Total complexity depends on actual bounds, not simply the number of loop statements.
+Loop termination|Define a quantity that decreases or a finite iterable that is consumed. Boundary tests expose loops that never advance on one branch.
+@python-strings
+String indexing|s[i] returns the code point at index i as a one-character string. An out-of-range index raises IndexError.
+Negative indexing|Negative indexes count from the end: s[−1] is the last element. They still raise IndexError when outside the sequence.
+String slicing|s[start:stop:step] selects a range with an excluded stop. Out-of-range slice bounds are clipped rather than raising an indexing error.
+String immutability|Strings cannot be changed by assigning to an index. Build a new string or join a collection of fragments.
+String concatenation|The + operator creates a combined string. Joining many fragments is usually clearer and more efficient than repeatedly growing a string in a loop.
+F-strings|F-strings embed expressions and formatting inside a string literal. They format data but do not sanitize SQL, HTML or shell commands.
+Stripping whitespace|strip removes matching characters from both ends, not from the middle. Its argument is a character set, not an exact prefix or suffix.
+Splitting strings|split without a separator splits on runs of whitespace. An explicit separator preserves different empty-field behavior.
+Joining strings|separator.join(parts) combines string elements with a separator. Every element must already be a string.
+Finding substrings|find returns the first matching index or −1; index raises ValueError when absent. Do not treat a found index of 0 as failure.
+Replacing substrings|replace returns a new string with selected occurrences replaced. Assign the result if the updated value must be retained.
+Character classification|Methods such as isalpha and isdigit use Unicode-aware classifications. They do not necessarily restrict input to ASCII letters or decimal digits accepted by every parser.
+Unicode strings|Python strings store Unicode code points, while a visible grapheme may contain several. Character count and display width are not always len(s).
+Encoding and decoding|encode converts text to bytes and decode converts bytes to text using an encoding. Specify the encoding and handle malformed input deliberately.
+@python-sequences
+Creating lists|A list is an ordered mutable collection created with brackets or list(iterable). Multiplying a nested list repeats references rather than creating independent inner lists.
+Accessing list elements|Indexing retrieves one element in constant time. Check empty-list cases before accessing the first or last element.
+Updating list elements|Assigning to an index replaces the referenced element in place. Other aliases of the same list observe the update.
+Appending elements|append adds one object to the end and returns None. Its amortized cost is constant, though occasional resizing copies references.
+Extending lists|extend adds each element from an iterable. Extending with a string adds its characters, whereas append adds the whole string as one element.
+Inserting elements|insert places an element before an index and shifts later elements. Repeated insertion near the front can make an otherwise simple algorithm quadratic.
+Removing elements|remove deletes the first equal value and raises ValueError if absent. It searches by value rather than interpreting the argument as an index.
+Popping elements|pop removes and returns an indexed element, defaulting to the last. Popping from the front shifts remaining elements; deque is better for repeated queue removal.
+Deleting slices|del sequence[start:stop] removes a range in place. Indices of later elements change, which matters during iteration.
+Sorting in place|list.sort rearranges the list and returns None. It is stable, so equal-key elements preserve their relative order.
+The sorted function|sorted returns a new sorted list from an iterable. The original list remains unchanged, and a key function defines comparison values.
+Reversing sequences|reverse changes a list in place; reversed returns an iterator; slicing with [::-1] creates a reversed sequence copy. Choose based on mutation and memory needs.
+List aliasing|Assigning b=a makes both names refer to the same list. A mutation through b is visible through a.
+Shallow copies|A shallow copy duplicates the outer container but shares nested objects. a.copy() does not isolate mutable lists inside a.
+Deep copies|deepcopy recursively copies supported object graphs while tracking repeated references. It can be expensive and is not appropriate for every external resource.
+Nested lists|Nested lists model rows or grouped data. Use a comprehension to create independent rows rather than [[0]*m]*n.
+Creating tuples|A tuple is formed by commas, so a one-item tuple needs a trailing comma. Parentheses mainly group the expression.
+Tuple unpacking|Unpacking assigns iterable elements to matching targets. Without a starred target, the element count must match exactly.
+Extended unpacking|A starred target collects remaining elements into a list. In first,*middle,last=values, at least two input elements are required.
+@python-hashing
+Creating dictionaries|A dictionary maps unique hashable keys to values. Later assignment to an equal key replaces its value rather than adding a duplicate key.
+Dictionary lookups|d[key] retrieves a value or raises KeyError. Use explicit membership or get when absence is an expected case.
+Default values with get|get returns a default without inserting it into the dictionary. A returned mutable default is still the same object supplied by the caller.
+Updating dictionaries|Assignment updates one key; update merges supplied entries and overwrites matching keys. Nested dictionaries are not recursively merged automatically.
+Deleting dictionary entries|del d[key] removes a key or raises KeyError. pop can return the removed value and accept a default for expected absence.
+Dictionary keys|keys returns a dynamic view of dictionary keys. Mutating dictionary size during iteration can raise RuntimeError.
+Dictionary values|values returns a dynamic view that may contain duplicates. Value membership generally scans rather than using key hashing.
+Dictionary items|items yields key-value pairs in insertion order. Iterate over it when both parts are needed instead of performing a second lookup.
+Hashable keys|A hashable object's hash must remain stable and agree with equality. Tuples are hashable only when every contained element is hashable.
+Creating sets|A set stores unique hashable elements. Use set() for an empty set because {} creates a dictionary.
+Set membership|Set membership uses hashing for expected constant-time lookup. Do not rely on set iteration order as an application contract.
+Set union|Union contains elements present in either set. The | operator returns a new union while update mutates a set.
+Set intersection|Intersection contains elements shared by both sets. It is useful for checking common capabilities or overlapping identifiers.
+Set difference|A−B contains elements in A but not B. Difference is directional, so B−A generally gives a different result.
+Symmetric difference|Symmetric difference contains elements in exactly one of two sets. It excludes the intersection and is written A^B.
+Frozen sets|frozenset is an immutable, hashable set of hashable elements. It can serve as a dictionary key representing an unordered group.
+@python-functions
+Defining functions|def creates a function object with parameters and a body executed when called. Function definitions can themselves run inside other scopes.
+Calling functions|A call binds arguments to parameters and executes the function body. Argument expressions are evaluated before the call begins.
+Return values|return supplies the caller's result and exits the function. Falling off the end returns None.
+Positional arguments|Positional arguments bind according to parameter order. Too many or missing required arguments produce TypeError.
+Keyword arguments|Keyword arguments bind by parameter name. A parameter cannot receive both a positional value and another keyword value in the same call.
+Default arguments|Default expressions are evaluated once when the function is defined. Use defaults for stable values rather than expecting a fresh computation on every call.
+Mutable default arguments|A list or dictionary default is shared across calls that omit it. Use None and create a new container inside the function when independence is intended.
+Variable positional arguments|*args collects additional positional arguments into a tuple. It does not imply the function accepts arbitrary keyword arguments.
+Variable keyword arguments|**kwargs collects additional keyword arguments into a dictionary. Validate accepted keys instead of silently ignoring misspelled options.
+Positional-only parameters|Parameters before / must be supplied positionally. This lets an API avoid promising those parameter names as keyword interfaces.
+Keyword-only parameters|Parameters after * must be named at the call site. They make flags such as timeout or overwrite clearer and harder to swap accidentally.
+Local scope|Assignment normally creates or updates a local name inside a function. Reading that name before its local assignment can raise UnboundLocalError.
+Enclosing scope|Nested functions can read names in enclosing function scopes. These bindings can outlive the outer call through closures.
+Global scope|Global names belong to the module namespace. A global declaration permits rebinding that module name but can make dependencies and tests harder to isolate.
+The nonlocal statement|nonlocal rebinds an existing name in an enclosing function scope. It does not create a module-global variable.
+Lambda expressions|A lambda defines a small anonymous function with one expression. Use def when names, statements or clearer debugging would help.
+Recursive functions|A recursive function solves a problem through smaller calls to itself. Python's recursion limit makes deep linear recursion unsuitable without redesign.
+Base cases|A base case returns without further recursion. Every valid recursive path must progress toward a base case.
+Closures|A closure retains access to enclosing bindings. Loop-created closures often share the final binding value unless a per-iteration value is captured deliberately.
+@python-comprehensions
+List comprehensions|A list comprehension transforms an iterable into a new list. Keep the expression simple and avoid using it only for side effects.
+Filtering comprehensions|An if clause filters inputs before producing output. [x*x for x in values if x>0] squares only positive values.
+Nested comprehensions|Multiple for clauses execute in the same order as nested loops. Readability declines quickly when conditions and nesting become complex.
+Dictionary comprehensions|A dictionary comprehension builds key-value pairs. If generated keys repeat, the later value replaces the earlier one.
+Set comprehensions|A set comprehension collects unique hashable results. Duplicate transformed values collapse automatically.
+Generator expressions|A generator expression produces values lazily and is consumed once. It avoids storing all results but does not avoid the work of computing them.
+@python-modules
+Importing modules|import loads a module and binds its namespace, normally caching it for later imports. Top-level module statements can have side effects.
+Importing selected names|from module import name binds a selected object locally. Later rebinding the module attribute does not automatically rebind the imported local name.
+Import aliases|An import alias gives a module or object a local name. Use conventional aliases where they improve recognition and avoid collisions.
+The main entry point|The __name__ == "__main__" guard runs code only when the module is executed as the entry script. Imported definitions remain reusable without running that block.
+Organizing packages|Packages organize modules under a namespace. Keep imports and public interfaces clear rather than relying on arbitrary working-directory changes.
+Relative imports|Relative imports resolve within a package using leading dots. They require package context and can fail when a package file is run directly as an isolated script.
+Virtual environments|A virtual environment isolates a project's interpreter environment and installed packages. Activate or invoke its interpreter explicitly to avoid installing into the wrong environment.
+Installing dependencies with pip|Use the intended interpreter's “python -m pip” to install dependencies. Review package names and sources and do not treat installation scripts as harmless data.
+Recording dependencies|Record direct dependencies and reproducible resolved versions using appropriate project files. A raw environment dump can include unrelated tools and platform-specific packages.
+Reading command-line arguments|sys.argv contains command-line strings including the script name. argparse provides structured parsing, help and validation for more than trivial interfaces.
+@python-exceptions
+Syntax errors|A syntax error prevents code from being parsed. Read the indicated location and nearby preceding lines because the actual missing delimiter may be earlier.
+Runtime exceptions|Runtime exceptions interrupt execution when an operation cannot proceed. Catch only failures the current layer can handle meaningfully.
+Try and except|try encloses an operation that may fail and except handles matching exceptions. Keep the protected block focused so unrelated bugs are not swallowed.
+Catching specific exceptions|Catch specific types such as ValueError for invalid conversion. A broad Exception handler should log or translate deliberately rather than silently continue.
+Exception else clauses|The else clause runs when the try block completes without an exception. Put success-only work there to avoid catching its failures accidentally.
+Finally blocks|finally runs during normal exit and exception unwinding for cleanup. Returning from finally can suppress an earlier return or exception and is usually confusing.
+Raising exceptions|raise signals a failure with an appropriate exception type and message. Avoid exposing secrets in diagnostic text.
+Custom exception classes|A custom exception subclasses Exception or a suitable domain base. Use it when callers need to distinguish a meaningful failure category.
+Exception chaining|“raise NewError(...) from original” preserves the causal relationship. Chaining helps diagnose low-level failures after translating them into an application error.
+Reading tracebacks|A traceback shows the call path and final exception. Start with the exception message, then inspect the relevant application frame and its inputs.
+@python-files
+Opening files|open returns a file object with a selected mode and encoding. Prefer a with block so closure happens even after exceptions.
+File modes|r reads, w truncates, a appends and x creates exclusively; b selects bytes. Opening an existing file with w destroys its previous contents immediately.
+With statements|with delegates entry and cleanup to a context manager. It reliably closes files when control leaves the block, including through an exception.
+Reading text files|Text reading decodes bytes using an encoding. Read incrementally for large files instead of always loading the entire file into memory.
+Writing text files|Text writing encodes strings to bytes. Specify encoding and use an atomic replacement strategy when a partially written configuration would be harmful.
+Iterating over file lines|Iterating a text file yields lines incrementally, often retaining newline characters. Strip only the line endings you intend to remove.
+Binary files|Binary mode reads and writes bytes without text decoding. Use it for images, archives and other formats whose bytes must remain unchanged.
+Path handling with pathlib|pathlib models filesystem paths as objects with joining and inspection methods. Validate user-controlled paths against an allowed root before reading or writing.
+Reading JSON|json.load parses JSON into Python values. Validate the resulting shape and size because syntactically valid JSON can still violate the application contract.
+Writing JSON|json.dump serializes supported values to text. Configure Unicode and formatting deliberately and avoid serializing secrets into public artifacts.
+Reading CSV|csv.reader handles quoted delimiters and row structure. Open files with newline='' as documented and validate expected columns and types.
+Writing CSV|csv.writer escapes CSV structure but does not neutralize spreadsheet formulas. Treat untrusted cells beginning with formula markers according to the export's safety policy.
+@python-objects
+Defining classes|A class defines behavior and attributes for instances. Keep class-level shared state distinct from per-instance state.
+Creating instances|Calling a class constructs an instance through its creation and initialization process. Constructor arguments should establish valid initial state.
+The self parameter|self is the conventional first parameter of instance methods. It refers to the instance supplied automatically during a bound-method call.
+Initializing with __init__|__init__ initializes an already created instance and must return None. Validate required inputs before exposing partially initialized behavior.
+Instance attributes|Instance attributes belong to one object's state. Assign them through self to avoid confusing local variables with persistent object fields.
+Class attributes|Class attributes are shared defaults or class-level values. A mutable class attribute can accidentally share one list across all instances.
+Instance methods|Instance methods operate on a particular object through self. They can read class attributes but should mutate shared state only intentionally.
+Class methods|A classmethod receives cls and often implements an alternative constructor. Use cls rather than hardcoding the class so subclasses can participate correctly.
+Static methods|A staticmethod receives no automatic instance or class argument. It groups a related utility without pretending that utility needs object state.
+Properties|A property presents method-controlled access through attribute syntax. Keep access predictable and avoid hiding expensive I/O behind an ordinary-looking attribute.
+Inheritance|Inheritance specializes a parent contract. Prefer composition when the relationship is “uses” rather than a substitutable “is a.”
+Method overriding|A subclass overrides a method to change behavior under the same contract. Preserve expected arguments and result semantics for callers using the base type.
+The super function|super follows the method-resolution order for cooperative inheritance. It is not simply a hardcoded call to one named parent.
+Composition|Composition builds behavior from contained collaborators. It makes replacement and testing easier when capabilities vary independently.
+Duck typing|Duck typing relies on supported behavior rather than exact class identity. Document the required operations and fail clearly when they are absent.
+String representations|__str__ provides user-facing text and __repr__ a diagnostic representation. Avoid including credentials or private data in either by default.
+Object equality|__eq__ defines value comparison for objects. Return NotImplemented for unsupported comparisons so Python can try the other operand's behavior.
+Object hashing|Equal objects must have equal hashes, and a key's hash must remain stable. Mutable value-based objects usually should not be hashable.
+Dataclasses|dataclass generates methods such as initialization and representation from field declarations. Use default_factory for mutable defaults and review equality/hash behavior.
+@python-iterators
+Iterables versus iterators|An iterable can produce an iterator; an iterator tracks traversal state and returns successive values. Many iterators are exhausted after one pass.
+The iter function|iter obtains an iterator from an iterable. Calling iter on an iterator usually returns that same iterator rather than restarting it.
+The next function|next advances an iterator or raises StopIteration at exhaustion. A supplied default handles expected exhaustion without an exception.
+StopIteration|StopIteration signals iterator exhaustion. Inside generator functions, return normally ends iteration; explicitly leaking StopIteration can be transformed into RuntimeError.
+Custom iterators|A custom iterator implements __iter__ and __next__ with a clear exhaustion condition. Keep traversal state separate when independent passes are required.
+Generator functions|A function containing yield returns a generator whose body runs during iteration. Local state is retained between yielded values.
+Yield expressions|yield pauses a generator and produces a value to its caller. Advanced send/throw interactions resume the suspended expression under a defined protocol.
+Delegating with yield from|yield from forwards iteration to another iterable or generator. It also supports delegation of generator protocol behavior beyond a simple yield loop.
+Lazy evaluation|Lazy computation delays work until a value is requested. It saves memory but may defer errors and hold resources longer than expected.
+@python-stdlib
+Frequency counting with Counter|Counter maps elements to occurrence counts. Missing entries read as zero, while stored zero or negative counts still require deliberate cleanup when treating it as a multiset.
+Default dictionaries|defaultdict creates a missing value through a factory on indexed access. get does not invoke the factory or insert a missing key.
+Double-ended queues|collections.deque supports efficient appends and pops at both ends. Middle indexing is not its strength; use a list for frequent random access.
+Heap operations with heapq|heapq commonly maintains a min-heap in a list. The root is minimal, but the remaining list is not globally sorted.
+Binary insertion with bisect|bisect locates an insertion position in a sorted sequence in O(log n). Inserting into a Python list still shifts elements in O(n).
+Custom sorting keys|A key function computes the comparison value for each item. Tuples express multi-field order, such as (score,name).
+Stable sorting|Stable sorting preserves input order among equal keys. This permits multi-pass sorting from the least significant key to the most significant.
+Lexicographic ordering|Sequences compare their first differing elements, then length if one is a prefix. Numeric-looking strings therefore sort differently from numbers.
+Cartesian products|itertools.product yields every combination choosing one element from each input. Output size is the product of input lengths.
+Permutations|itertools.permutations yields ordered selections without reusing positions. Repeated input values can produce equal-looking outputs because positions remain distinct.
+Combinations|itertools.combinations yields selections in input-position order without replacement. It does not deduplicate equal values from different input positions.
+Accumulation|itertools.accumulate yields running combinations, defaulting to sums. It is useful for prefix totals without manually maintaining an output list.
+Chaining iterables|itertools.chain visits several iterables sequentially without first concatenating them. It consumes each source according to normal iterator behavior.
+Memoization with functools.cache|cache stores results by hashable arguments without a size bound. Use it for pure computations and consider memory growth and stale external dependencies.
+Bounded caching with lru_cache|lru_cache limits retained call results and evicts least-recently-used entries. Arguments must be hashable and cached results may share mutable objects.
+Greatest common divisor|math.gcd computes a nonnegative greatest common divisor for integer inputs. gcd(0,x)=abs(x), which is useful in normalization.
+Integer square roots|math.isqrt returns the floor of a nonnegative integer's exact square root. It avoids floating-point rounding for very large integers.
+Fast input with sys.stdin|Buffered stdin reads can reduce overhead in coding problems. Parse according to the actual format and avoid reading unlimited input unnecessarily in general applications.
+Parsing multiple test cases|Read the declared case count and consume exactly each case's input. Reset case-specific state so one test does not affect the next.
+Formatting problem outputs|Match the required separators, precision and line count exactly. Debug messages on standard output can invalidate an otherwise correct judge submission.
+@python-testing
+Assertions|assert checks an internal assumption and can be disabled with optimization. Do not use it as the sole validation of untrusted input or permissions.
+Unit tests with unittest|unittest organizes test cases, assertions and fixtures. Test observable behavior with deterministic inputs and isolated state.
+Test setup and teardown|setUp and tearDown manage per-test state and cleanup. Use context managers or addCleanup for resources acquired before setup might fail.
+Testing exceptions|assertRaises checks that a specific operation raises the expected type. Keep the enclosed block narrow so an unrelated failure cannot satisfy the test.
+Mocking dependencies|Mocks replace external collaborators with controlled behavior. Patch the name where it is looked up, not automatically where it was originally defined.
+Testing boundary cases|Boundary tests exercise values at and around thresholds. Include maximum sizes, duplicate values and invalid transitions relevant to the contract.
+Testing empty inputs|Empty inputs reveal assumptions about first elements and initial totals. Decide whether empty input returns a neutral value or raises an error.
+Debugging with pdb|pdb pauses execution to inspect variables and step through code. Reproduce the failing input first and remove accidental breakpoints before release.
+Logging|logging supports levels, handlers and structured context. Avoid logging secrets and configure it at the application boundary rather than repeatedly inside libraries.
+Reproducing failing inputs|Save the smallest input and environment details that reproduce a failure. Turn the case into a regression test after understanding the cause.
+@python-advanced
+Function decorators|A decorator replaces or wraps a function when it is defined. Preserve its contract and avoid unexpected state shared across unrelated calls.
+Preserving metadata with wraps|functools.wraps copies useful metadata and exposes the wrapped function. This improves introspection without making the wrapper's behavior automatically identical.
+Class decorators|A class decorator receives and returns a class or replacement object after class creation. Document any generated methods or altered construction behavior.
+Context manager methods|__enter__ acquires or exposes a resource and __exit__ handles cleanup. A truthy __exit__ return suppresses the exception, which should be intentional.
+Context managers with contextlib|contextlib.contextmanager builds a context manager around a generator yielding once. Put cleanup in finally so exceptional exits release resources.
+Type hints|Type hints describe intended types for tools and readers. Python generally does not enforce them at runtime without additional validation.
+Optional values in type hints|T|None means a value may be absent; it does not mean a parameter has a default. A default must still be declared separately.
+Union types|A union permits one of several types. Narrow the actual value before using operations supported by only one member type.
+Generic collections in type hints|Collection annotations describe element and key/value types, such as list[int]. They do not validate every inserted element during normal execution.
+Protocols|A typing Protocol describes required behavior structurally. It supports static duck typing without forcing every implementation to inherit from one concrete base.
+Reference counting|CPython commonly reclaims objects when reference counts reach zero. This is an implementation detail and cycles require additional handling.
+Garbage collection|Garbage collection handles unreachable objects, including cycles in relevant implementations. Resource cleanup should use explicit context managers rather than depend on collection timing.
+Measuring execution time|Use a monotonic performance clock and repeat measurements under comparable conditions. Tiny one-off timings are easily dominated by startup and system noise.
+Profiling with cProfile|cProfile records function-call timing and counts. Use it to locate expensive paths before optimizing code based on intuition.
+@python-concurrency
+Async functions|Calling an async def function creates a coroutine object rather than immediately completing its body. It runs when awaited or scheduled appropriately.
+Await expressions|await suspends the current coroutine while an awaitable progresses. It does not make a blocking synchronous function nonblocking.
+Running an event loop|asyncio.run manages an event loop for a top-level coroutine. Do not nest it inside an already running loop in the same thread.
+Creating asynchronous tasks|create_task schedules a coroutine to run concurrently on the loop. Retain and await tasks or manage them in a structured task group.
+Waiting for concurrent tasks|gather or TaskGroup coordinates multiple awaitables with different failure semantics. Bound task creation so concurrency does not exhaust external resources.
+Task cancellation|Cancellation requests interrupt a task at an await point through CancelledError. Clean up resources and normally propagate cancellation rather than swallowing it.
+Async context managers|async with awaits resource entry and cleanup. It suits asynchronous connections or locks whose lifecycle includes awaitable operations.
+Thread basics|Threads share process memory and suit many blocking-I/O workflows. CPU parallelism depends on interpreter build and extension behavior; do not assume every Python runtime has identical GIL behavior.
+Locks|A lock protects a shared-state invariant across threads. Keep critical sections small and use a context manager to release the lock reliably.
+Process-based parallelism|Separate processes can execute CPU work independently but require serialization and coordination. Startup and data-copy costs can exceed the benefit for small tasks.
+Choosing async, threads or processes|Use async for cooperative I/O, threads for blocking I/O integration and processes for suitable CPU workloads. Measure overhead and external limits before increasing concurrency.

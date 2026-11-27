@@ -1,0 +1,100 @@
+@concepts
+Welcome to DSArchive — Platform Guide|Getpath retains the DSArchive syllabus and original problem links under one progress system. Learn in dependency order, mark completed work and use the library for reading.
+Complete DSA Learning Roadmap|Begin with one language, complexity and basic data structures; then learn patterns and practice their application. Revisit weaknesses using solved-problem evidence rather than topic count alone.
+Guide to Coding Platforms (LeetCode, GFG, DSArchive)|Use Getpath to organize learning, original problem platforms for specifications and judging, and references for explanations. Similar problem titles do not guarantee identical constraints.
+DSA Fundamentals & Big-O Notation|Data structures organize data; algorithms transform or query it. Big O compares growth under stated assumptions, not exact runtime or guaranteed judge acceptance.
+C++ Fundamentals for DSA|Understand values, references, lifetime, containers and complexity before optimizing C++ solutions. Undefined behavior can invalidate code that appears correct on sample inputs.
+C++ STL Deep Dive|The standard library supplies containers, iterators and algorithms with documented guarantees. Match iterator requirements and remember mutation can invalidate stored positions.
+C++ Pointers & Memory Management|Pointers require valid target lifetime and access rules. RAII containers and smart pointers express ownership and make cleanup reliable across exceptions.
+Java Fundamentals for DSA|Java primitives and references are passed by value, arrays have fixed length and collections provide specialized operations. Choose types that avoid overflow and unnecessary boxing.
+Java Control Flow — Conditionals & Loops for DSA|Define branch conditions and loop invariants before coding. Ensure each iteration makes progress and test empty, singleton and exact-boundary inputs.
+Java OOP for DSA|Use classes to model coherent state and operations, such as graph edges or cache entries. Keep equality and hashing aligned with the identity required by collections.
+Java Collections Framework|Select List, Set, Map, Queue or Deque from the operation contract. ArrayList, HashMap and TreeMap have different ordering, mutation and complexity behavior.
+Java Stream API for DSA|Streams express transformations over data but can obscure stateful algorithm steps. Prefer explicit loops when mutation, early termination or index relationships are central.
+Java Data Types — Primitive & Non-Primitive|Primitives hold values and reference types refer to objects or null. Use long before multiplication when int intermediates could overflow.
+Complexity Analysis (Time & Space)|Count total work and maximum live storage as input grows. Include helper calls, recursion depth and preprocessing, and distinguish worst-case from amortized or expected bounds.
+Array Data Structure|Arrays provide indexed access and compact traversal. Dynamic-array resizing gives amortized append, while middle insertions still require shifting elements.
+String Data Structure|Strings represent text under language-specific encoding and mutability rules. Distinguish bytes, code units, code points and visible graphemes when processing Unicode.
+Linked List Data Structure|Linked nodes support local rewiring but require traversal to locate positions. A reference to a node is useful only while its surrounding structure remains valid.
+Singly Linked List|A singly linked node points to its successor. Save next before changing links and use a dummy head to simplify first-node operations.
+Doubly Linked List|Previous and next links permit constant-time removal of a known node. Update both neighbors and endpoint references consistently.
+Circular Singly Linked List|A circular singly linked list loops from tail to head. Stop traversal by identity or a known count rather than waiting for null.
+Circular Doubly Linked List|A circular doubly linked list connects both ends in both directions. A sentinel can represent the empty state without null endpoint branches.
+Linked List Manipulation|Reversal, merging and deletion depend on preserving references before rewiring. Draw a small example and verify that every original node remains reachable or intentionally removed.
+Stack|A stack retains pending work in last-in-first-out order. Nested syntax and DFS naturally require this reversal of arrival order.
+Stack Types & Variants|Array-backed and linked stacks share LIFO semantics; min-stacks and monotonic stacks maintain additional invariants. Choose the variant from required queries.
+Queue|A FIFO queue processes older work before newer work. Efficient front removal usually needs a deque or circular buffer rather than shifting an array.
+Queue Data Structure|A queue's contract includes insertion, removal, peek and empty behavior. Concurrent queues additionally need visibility and atomicity guarantees.
+Queue Types & Variants|Circular queues reuse fixed slots, deques allow both ends and priority queues select by rank. These structures are not interchangeable despite similar method names.
+Deque (Double-Ended Queue)|A deque supports efficient operations at both ends. Monotonic deques use those operations to retain only useful sliding-window candidates.
+Heap / Priority Queue|A heap exposes the current minimum or maximum while allowing efficient updates. It preserves a partial order, so its internal traversal is not sorted output.
+Tree Data Structure|A tree represents hierarchical relationships without cycles under its standard definition. Rooting determines parent/child roles and traversal dependencies.
+Binary Tree|A binary tree allows at most two children per node. Search requires traversal unless additional ordering information is guaranteed.
+Binary Search Tree (BST)|A BST partitions keys around every node. Its search cost follows height, so an unbalanced tree can degrade to a linear chain.
+AVL Tree (Self-Balancing BST)|AVL balance keeps child heights within one at every node. Rotations restore that condition while preserving inorder key order.
+Red-Black Tree|Red-black color and black-height rules bound tree height logarithmically. Updates repair local violations with recoloring and rotations.
+Segment Tree|A segment tree stores summaries over nested ranges. Define an associative merge and identity element, then update only affected root paths.
+Fenwick Tree (Binary Indexed Tree)|A Fenwick tree represents prefix aggregates through low-bit index jumps. Conventional one-based indexing supports logarithmic point updates and prefix queries.
+Graph Data Structure|Graphs model arbitrary relationships through vertices and edges. Direction, weights, density and connectivity determine suitable algorithms.
+Graph Representation & Types|Adjacency lists favor sparse traversal and matrices favor direct edge lookup. Weighted, directed and multigraph cases need explicit edge information.
+Graph BFS (Breadth First Search)|BFS explores increasing edge-count distance with a queue. Mark on discovery and retain parents when reconstructing a path.
+Graph DFS (Depth First Search)|DFS explores a branch until completion before returning. Active versus completed state helps detect directed cycles and compute structural summaries.
+Graph Algorithms Master Reference|Use BFS for unit weights, Dijkstra for nonnegative weights, Bellman-Ford for negative-edge handling, DSU for connectivity and topological DP for DAG dependencies.
+Sorting Algorithms Deep Dive|Compare sorts by worst/expected time, auxiliary space, stability and input assumptions. A library sort often offers stronger engineering guarantees than a handwritten classroom implementation.
+Comparison-Based Sorting Algorithms|General comparison sorting has an Ω(n log n) worst-case comparison lower bound. Stability and memory still distinguish merge, heap and quicksort variants.
+Non-Comparison Sorting (Linear Time)|Counting and radix sorts exploit bounded key structure rather than arbitrary comparisons. Their complexity includes key range or digit count, so “linear” needs those assumptions.
+Searching Algorithms|Linear search needs no order; binary search needs a monotonic relation; hashing needs suitable equality and hash behavior. Include index-building cost when comparing approaches.
+Recursion|A recursive function defines its result through smaller states and a base case. Prove both termination and correctness of the combination step.
+Recursion Types & Patterns|Linear recursion follows one child, tree recursion branches and mutual recursion spans functions. Total calls and maximum stack depth can grow at different rates.
+Recursion with Memoization (Top-Down DP)|Memoization stores results of repeated states. The cache key must include every value affecting future choices, and unseen state must differ from a valid zero result.
+Backtracking|Backtracking explores choices and undoes them before exploring alternatives. Constraint checks prune impossible partial states without removing valid completions.
+Recursion & Backtracking Deep Dive|Backtracking adds state restoration and pruning to recursive enumeration. Copying state is simpler but can cost more than carefully paired choose/undo operations.
+Divide & Conquer|Divide a problem, solve smaller parts and combine their results. The recurrence must account for subproblem count, size and combination work.
+Divide & Conquer Analysis (Master Theorem)|The Master Theorem compares f(n) with n^(log_b a) in T(n)=aT(n/b)+f(n), subject to its conditions. Irregular splits or borderline functions may need other analysis.
+Divide & Conquer — Classic Applications|Merge sort solves both halves and merges; binary search solves one selected half. This difference explains their O(n log n) versus O(log n) work.
+Two Pointers|Two pointers represent positions with an invariant that justifies movement. Linear complexity follows when each pointer advances only a bounded number of times.
+Two Pointers — Advanced Techniques|Partitioning, compaction and k-sum use different pointer invariants. State which region is already processed before deciding how a swap or advance preserves correctness.
+Two Pointers — Fast & Slow Variants|Different traversal speeds locate midpoints or cycles. Initial positions and stopping conditions determine even-length midpoint behavior.
+Fast & Slow Pointers|Floyd's algorithm detects cycles in a repeated next relation. After a meeting, a reset-and-walk phase can locate the cycle entrance.
+Sliding Window (Fixed)|Maintain a fixed-length range by adding one entering element and removing one leaving element. Initialize carefully when the requested length exceeds the input.
+Sliding Window (Fixed) — Advanced Applications|Frequency maps support anagram windows and monotonic deques support extrema. Each summary must efficiently discard expired contributions.
+Sliding Window — Fixed vs Variable Decision Guide|Use a fixed window when length is prescribed and a variable window when a monotonic validity rule controls shrinking. Arbitrary negative sums can break the latter rule.
+Sliding Window Variable|Expand the right boundary and shrink the left until the invariant holds. Count or optimize windows only at a point where their validity is established.
+Sliding Window Variable Advanced Applications|Distinct-count and constrained-frequency windows track threshold crossings rather than rescanning counts. Derive counting formulas carefully for “at most” versus “exactly” conditions.
+Prefix Sum|A padded prefix array answers static interval sums by subtraction. Use a wide enough type for accumulated totals.
+Prefix Sum — Advanced Applications|Prefix maps count target-sum ranges, and two-dimensional prefixes answer rectangle sums. Seed the empty prefix and avoid counting the current prefix too early.
+Prefix Sum vs Sliding Window — Decision Guide|Prefix methods support arbitrary static range sums and hash-based sum matching. Sliding windows require sequential boundary movement with a maintainable invariant.
+Prefix XOR|XOR prefixes cancel shared portions, so range XOR is the XOR of two prefix values. This relies on x^x=0.
+Prefix XOR — Advanced Applications|A prefix-frequency map counts subarrays with target XOR using earlierPrefix=currentPrefix^target. Insert the current prefix after querying to preserve range boundaries.
+Hash Map / Hashing|Hash maps trade memory for expected fast lookup. Equality consistency, collision behavior and stable keys are essential to correctness.
+Hash Map — Advanced Techniques  Internals|Load factor controls density, resizing redistributes entries and collision handling preserves distinct keys. Expected O(1) depends on assumptions and is not a universal worst-case guarantee.
+Frequency Map  Counting|A frequency map stores multiplicity rather than membership alone. Remove zero counts when map size is intended to mean distinct active values.
+Frequency Map — Advanced Applications|Frequency signatures group anagrams, count complements and track windows. Use an unambiguous key covering the allowed value domain.
+Binary Search|Binary search repeatedly discards a half that cannot contain the answer. A precise interval invariant is more reliable than memorizing one loop template.
+Binary Search in Rotated Sorted Array|Use the remaining sorted half to decide where the target can lie. Duplicate values may make the decision ambiguous and degrade the worst case.
+Binary Search on Matrix tod Binary Search|Flattened binary search requires each row to follow the previous row's range. Merely sorting rows and columns supports different search strategies.
+Binary Search on Answer|Search an ordered answer domain using a monotonic feasibility checker. Derive bounds and whether the desired boundary is first feasible or last feasible.
+Binary Search on Answer — Complete Applications|Capacity, speed and allocation problems often yield monotonic decision checks. The checker must satisfy the original constraints exactly, including integer rounding.
+Binary Search — Boundary  Insertion Point|Lower bound locates the first value ≥ target and upper bound the first > target. Returning n is a valid insertion boundary, not an array element.
+Depth First Search DFS|DFS maintains a current exploration path and pending alternatives. An explicit stack avoids recursion limits but must preserve needed enter/exit behavior.
+DFS — Classic Applications  Patterns|DFS finds components, detects cycles and computes subtree summaries. Directed-cycle detection needs active-path state beyond a simple visited set.
+Breadth First Search BFS|BFS visits unweighted distance layers in order. Enqueue each state once after marking it discovered.
+BFS — Classic Applications  Shortest Paths|Multi-source BFS starts all sources at zero; 0–1 BFS uses a deque for binary weights. General weighted paths need a suitable weighted algorithm.
+DFS vs BFS — Complete Decision Guide|Choose DFS for branch structure and postorder dependencies, BFS for levels and unit-weight shortest paths. Memory depends on depth versus frontier width.
+Dynamic Programming 1D|A one-dimensional DP state must fully identify the remaining subproblem. Write its meaning, base cases and valid predecessors before selecting iteration order.
+DP oneD Classic Problem Patterns|Stair counts, linear selection and prefix optimization use different recurrences despite one-dimensional storage. Separate counting, feasibility and optimization objectives.
+DP oneD Space Optimization Techniques|Replace a table with a few recent states only when older values are never needed again. Preserve update order so one variable does not overwrite another dependency.
+DP oneD Subarray & Subsequence Problems|Subarrays are contiguous, while subsequences may skip positions. Kadane and LIS therefore track different state and cannot be substituted blindly.
+Dynamic Programming 2D|Two dimensions represent independent information such as two prefix lengths or item count and capacity. Define unreachable states separately from zero-valued answers.
+DP twoD Classic Problem Patterns|LCS, edit distance and knapsack use superficially similar tables but different transitions. Derive each transition from the permitted operation.
+DP twoD Space Optimization Techniques|Rolling rows reduce memory when dependencies stay in the current and previous rows. Reconstructing a full solution may require retained choices or a separate method.
+DP twoD  Grid & Matrix Problems|Grid DP follows an acyclic movement order and combines reachable predecessor states. Obstacles and negative costs require initialization matching the objective.
+Greedy Algorithms|A greedy algorithm commits to a locally selected choice. Correctness requires an exchange, dominance or other proof connecting that choice to a global optimum.
+Greedy — Classic Problem Patterns|Earliest-finish scheduling and fractional value-density selection work under specific objectives. Weighted intervals and 0/1 knapsack demonstrate where similar-looking rules fail.
+Greedy — Advanced Applications & Proofs|A proof can transform an optimal solution to include the greedy choice without worsening it. Then the remaining subproblem must preserve the same assumptions.
+Matrix Traversal|Track row/column bounds and the exact visit order. Single-row, single-column and empty cases reveal many traversal bugs.
+Matrix Traversal — Classic Patterns|Spiral traversal shrinks boundaries, diagonal traversal uses coordinate sums/differences and flood fill follows connectivity. Each has a different no-duplicate invariant.
+Matrix — Advanced Search & In-Place Operations|Exploit guaranteed ordering for search and preserve unread values during in-place transformations. A square-matrix rotation strategy does not automatically generalize to rectangular dimensions.
+Bit Manipulation|Masks encode flags and subsets through shifts, AND, OR and XOR. Check bit width, sign extension and language overflow rules before applying identities.
+Math / Number Theory|GCD, prime factors, modular arithmetic and combinatorics simplify integer constraints. Division modulo m requires an inverse with appropriate coprimality conditions.
+Simulation|Simulation executes the specification's state transitions directly. Define simultaneous versus sequential updates and jump between events when empty time spans are large.

@@ -1,0 +1,230 @@
+@34
+Monolith vs Modular vs Microservices|A modular monolith separates capabilities within one deployment; microservices add independent deployment and network boundaries. Choose from team ownership and operational needs, not fashion.
+Boundaries|Service boundaries should follow cohesive business capabilities and data ownership. Frequent cross-service transactions often indicate a poorly chosen split.
+Decomposition|Decompose incrementally by extracting a capability behind a stable contract. Resolve shared data and migration paths before moving code into another process.
+Eureka|Eureka maintains service-instance registrations for discovery. Clients must tolerate stale registry information and failed instances despite successful discovery.
+Consul|Consul provides service discovery and related networking capabilities. Protect its control plane and understand health-check, consistency and failure behavior.
+Registration|Registration advertises a service instance and its reachable address. Deregistration, health checks and expiry prevent retired instances remaining valid destinations indefinitely.
+Spring Cloud Gateway|Spring Cloud Gateway routes requests through configured predicates and filters. Keep business workflows in services and bound gateway timeouts and buffering.
+Routing|Routing selects an upstream from request attributes and discovery information. Validate forwarded paths and prevent untrusted input from choosing arbitrary upstream hosts.
+Filters|Gateway filters implement cross-cutting request and response behavior. Ordering matters for authentication, rate limits, header rewriting and error handling.
+Rate Limiting|Gateway rate limiting protects shared entry capacity. Combine it with service-level resource limits because internal traffic can bypass the public gateway.
+Spring Cloud Config|Spring Cloud Config supplies externalized configuration to applications. Secure access and define behavior when the configuration service is unavailable during startup.
+Centralized|Centralized configuration provides consistent versioned settings across services. Separate secrets and retain an audit trail of changes affecting production behavior.
+Refresh|Runtime refresh updates supported configuration without a full restart. Apply related settings atomically where possible and test components that retain old values.
+REST|Service-to-service REST uses explicit HTTP contracts and deadlines. Avoid long synchronous call chains that multiply latency and failure dependencies.
+gRPC|gRPC provides typed RPC and streaming between services. Propagate deadlines and evolve protobuf fields compatibly across independently deployed versions.
+Kafka|Kafka decouples services through retained event streams. Design partition keys, replay behavior and schema compatibility before relying on asynchronous integration.
+RabbitMQ|RabbitMQ distributes routed messages and queued work. Confirm publication, acknowledge completed work and handle duplicates at business boundaries.
+OpenFeign|OpenFeign declares HTTP clients through interfaces in supported integrations. Configure timeouts and error decoding explicitly rather than hiding remote failures behind local-looking calls.
+Circuit Breaker|A circuit breaker rejects calls while a dependency appears unhealthy. Recovery probes and useful fallback behavior prevent a breaker from becoming a permanent outage.
+Retry|Retry only recoverable failures within a total deadline. Add backoff and jitter and ensure repeated commands cannot create duplicate business effects.
+Timeout|Each remote operation needs a deadline within its caller's remaining budget. A timed-out call may still complete remotely, so its outcome can remain uncertain.
+Bulkhead|Separate connection pools or concurrency limits by dependency. One slow downstream should not occupy every worker needed by unrelated operations.
+Fallback|A fallback supplies an intentionally degraded result when a dependency fails. Never silently replace authoritative financial or permission data with fabricated defaults.
+Saga|A saga records distributed workflow progress and compensating steps. Each local transaction must be idempotent or protected against duplicate commands.
+Choreography|Choreography lets services react to one another's events without a central workflow coordinator. Traceability becomes harder as implicit dependencies multiply.
+Orchestration|Orchestration uses a coordinator to direct workflow steps and recovery. Persist coordinator state so a restart does not lose in-progress work.
+Eventual Consistency|Separate service stores may temporarily disagree after a change. Expose pending states and reconciliation rather than pretending every read is immediately synchronized.
+Tracing (Zipkin/Jaeger)|Tracing links service spans to reveal latency and failures along a request. Instrument outbound calls and propagate context across asynchronous messages.
+Correlation IDs|A correlation ID connects related logs and operations. Validate externally supplied identifiers and avoid using them as authentication or authorization evidence.
+ELK|Elasticsearch, Logstash and Kibana collect and explore logs. Control retention and sensitive fields so observability does not become an uncontrolled copy of user data.
+Istio|Istio applies service networking policy and telemetry through its supported data-plane modes. Evaluate operational overhead and version-specific configuration before adoption.
+Linkerd|Linkerd provides service-mesh capabilities such as identity and traffic telemetry. A mesh secures transport but does not replace application authorization.
+Sidecar|A sidecar proxy intercepts application traffic to provide shared networking behavior. Account for its resource usage, startup ordering and failure modes.
+mTLS|Mutual TLS authenticates service peers using certificates. Rotate identities and authorize the authenticated service for the requested operation.
+Blue-Green|Blue-green deployment keeps old and new environments ready, then switches traffic. Database changes must remain compatible during the switch and possible rollback.
+Canary|A canary sends a small controlled traffic share to a new version. Compare meaningful error and latency signals before increasing exposure.
+Rolling|Rolling deployment replaces instances gradually. Maintain compatibility between simultaneously running versions and enough capacity while old instances drain.
+@35
+Scalability|Distributed scaling adds coordination and communication costs alongside capacity. Measure hot partitions and shared dependencies that remain serial bottlenecks.
+Availability|Availability is defined for an operation and observation window. A reachable server returning invalid or unusably late results may not satisfy the service objective.
+Reliability|Reliability combines correct behavior, failure containment and recovery. Test the entire recovery path rather than assuming replicas automatically make the service dependable.
+Fault Tolerance|Fault tolerance preserves specified behavior despite a bounded failure set. State which failures are covered and which correlated failures exceed the design.
+CAP|Under a network partition, guaranteeing every request a response conflicts with linearizable consistency. Describe behavior per operation instead of labeling a whole database simply CP or AP.
+PACELC|PACELC considers latency versus consistency during normal operation as well as availability versus consistency during partitions. Replication topology makes these trade-offs concrete.
+Strong|Linearizable operations appear to take effect atomically between invocation and response. Achieving this across replicas requires coordination and can reduce availability during partitions.
+Eventual|Eventually consistent replicas converge after updates stop if propagation and conflict resolution succeed. It does not specify how long convergence takes.
+Causal|Causal consistency preserves dependencies such as a reply following the message it answers. Independent concurrent writes need not have one globally agreed order.
+Idempotency|Use a stable operation identifier and atomic outcome recording to make retries safe. Deduplication windows must cover the realistic retry and replay period.
+Distributed Locking|Lease-based locks can expire while a paused client still works. Protect the resource with fencing tokens so stale holders cannot overwrite newer work.
+Leader Election|Election chooses a coordinator using a membership and quorum protocol. An elected leader still needs an epoch or term to reject stale authority.
+Rate Limiting|Distributed rate limits trade precision, latency and resilience. Document how isolated nodes behave when the shared counter cannot be reached.
+Circuit Breaker|A breaker stops repeated calls to a failing dependency and periodically probes recovery. Its thresholds should reflect real failure behavior, not arbitrary defaults.
+Retry + Backoff|Exponential backoff with jitter spreads retries over time. Cap attempts and total elapsed time to avoid retry storms and indefinite work.
+DLQ|A dead-letter queue isolates messages that cannot currently be processed. Keep original context and define inspection, repair and replay procedures.
+Health Checks|Readiness determines whether traffic should arrive; liveness detects a process needing restart. Dependency outages should not automatically trigger restart loops across all instances.
+Graceful Shutdown|Stop accepting work, drain bounded in-flight operations and release resources before termination. Coordinate queue acknowledgments so unfinished work can be redelivered safely.
+Raft|Raft separates leader election, log replication and safety rules. A majority quorum is required for progress under its standard failure assumptions.
+Paxos (concepts)|Paxos reaches agreement through proposal and acceptance rounds with intersecting quorums. Safety and liveness are separate properties; progress requires suitable communication conditions.
+Lamport|Lamport clocks assign logical timestamps that respect happens-before ordering. A smaller timestamp does not prove that one event causally preceded another.
+Vector Clocks|Vector clocks track per-participant progress to distinguish causality from concurrency. Metadata size and participant changes complicate large dynamic systems.
+Hybrid Logical Clocks|Hybrid logical clocks combine physical time with a logical counter to preserve causal ordering properties. They still require assumptions about clock error for time-based interpretations.
+@36
+Resource URLs|Resource URLs identify stable domain resources and collections. Avoid exposing storage layout or placing secrets in paths and query strings.
+Methods|Use HTTP methods according to safe and idempotent semantics. Repeating DELETE may change the response while still preserving its intended idempotent effect.
+Status|Status codes communicate the protocol outcome; a structured body explains details. Distinguish invalid input, missing authentication, denied access and server failure.
+Pagination|Bound list results and define a stable ordering. Opaque cursors should be validated and should not expose sensitive internal state.
+Filtering|Filtering parameters express supported query predicates. Allowlist fields and operators and cap complexity to prevent expensive arbitrary database queries.
+Sorting|Expose documented sort fields with a deterministic tie-breaker. Do not concatenate an untrusted sort expression directly into SQL.
+DTOs|DTOs define explicit API representations separate from persistence entities. Separate writable fields from server-controlled identity, ownership and audit fields.
+Versioning|Evolve contracts additively where possible and version unavoidable breaking changes. Track client adoption before removing deprecated fields or endpoints.
+Error Structure|A consistent error object includes a stable code, safe message and relevant field details. Keep stack traces and sensitive implementation data server-side.
+Idempotency Keys|An idempotency key associates repeated requests with one logical operation. Store the request fingerprint and outcome atomically and reject conflicting key reuse.
+Rate Limit Headers|Rate-limit metadata helps clients schedule retries. Document units and semantics and provide Retry-After when appropriate instead of assuming all header conventions are universal.
+Schema|A GraphQL schema defines available types, fields and operations. Nullability is a contract with error-propagation consequences, so choose it deliberately.
+Queries|GraphQL queries request selected fields without intended state changes. Enforce depth, cost and authorization limits on the actual resolved data.
+Mutations|Mutations express state-changing operations in a GraphQL schema. Define input validation, authorization and retry/idempotency behavior for each operation.
+Resolvers|Resolvers obtain values for GraphQL fields. Avoid one database query per list item and check access at the relevant object boundary.
+DataLoader|DataLoader batches and caches related loads within an appropriate scope. Use request-scoped instances to avoid leaking cached data across users.
+Subscriptions|Subscriptions deliver ongoing GraphQL results over a supported transport. Handle authentication expiry, cleanup, backpressure and reconnect gaps explicitly.
+Protobuf|Protocol Buffers encode structured messages using numbered fields. Never reuse removed field numbers; reserve them to preserve compatibility with older messages.
+Services|A gRPC service defines typed RPC methods and message contracts. Treat errors and deadlines as part of the API rather than local method exceptions.
+Streaming|gRPC supports client, server and bidirectional streams. Apply flow control and cancellation so slow consumers do not create unbounded buffers.
+Interceptors|gRPC interceptors add cross-cutting behavior such as authentication and tracing. Preserve cancellation and avoid logging sensitive payloads by default.
+OpenAPI 3.0|OpenAPI 3.0 describes HTTP paths, schemas, security and responses. Validate the document and test that implementation behavior matches the published contract.
+Swagger|Swagger tooling renders or generates clients from OpenAPI. Review generated clients and keep documentation access controls appropriate to the API.
+API Blueprint|API Blueprint describes HTTP APIs in a Markdown-oriented format. Keep examples executable or contract-tested so prose does not drift from implementation.
+API Keys|API keys identify an application or caller under a defined policy. Rotate them, restrict scope and avoid embedding privileged keys in public browser code.
+OAuth2|OAuth2 delegates access through tokens and authorization flows. Select a flow appropriate to the client and validate token audience and granted scope.
+JWT|JWT is a token format, not a complete authentication protocol. Validate signatures and claims and plan key rotation and revocation behavior.
+mTLS|Mutual TLS authenticates both network peers with certificates. Map certificate identity to explicit permissions instead of assuming every trusted certificate has equal access.
+HMAC|HMAC authenticates a message using a shared secret and hash construction. Sign a canonical request representation and include freshness data to resist replay.
+@37
+Containers vs VMs|Containers share a host kernel while VMs virtualize a separate guest system. Isolation and compatibility differ; a container is not automatically a complete security boundary.
+Images|A container image is a layered filesystem and execution configuration. Pin immutable digests for reproducibility and rebuild regularly for dependency fixes.
+Docker Hub|Docker Hub distributes public and private images. Verify publisher trust and scan pinned images instead of assuming a familiar image name is sufficient.
+Dockerfile|A Dockerfile describes image build steps. Keep builds reproducible, minimize privileged runtime behavior and never copy secrets into image layers.
+Multi-Stage|Multi-stage builds separate compilation from the final runtime image. Copy only required artifacts so build tools and temporary files do not ship unnecessarily.
+Caching|Docker reuses unchanged build layers. Copy dependency manifests before frequently changing source files, while ensuring cached steps do not hide required security updates.
+.dockerignore|.dockerignore excludes files from the build context. Omit credentials, local dependencies and generated clutter to reduce exposure and transfer cost.
+Security|Run with least privilege, restrict capabilities and keep the runtime image updated. Scanning helps find known issues but does not prove the application is secure.
+Distroless|Distroless images omit many general-purpose shell utilities. They reduce runtime surface but require planned debugging and compatible application dependencies.
+Services|Compose services declare application components and their runtime settings. Readiness is distinct from process startup, so dependencies still need retry or health-aware coordination.
+Networks|Compose networks provide scoped connectivity and service-name resolution. Publish only ports that external clients actually need.
+Volumes|Volumes persist data beyond a container's writable layer. Define ownership, backups and migration behavior rather than treating a volume as an automatic backup.
+Env Vars|Environment variables supply runtime configuration to containers. Keep privileged secrets out of committed Compose files and avoid exposing values through diagnostics.
+JVM Containerization|Configure JVM memory with room for heap, native memory and thread stacks inside the container limit. A heap equal to the entire limit risks termination.
+Node|A Node container should install reproducible production dependencies and handle termination signals. Use a non-root runtime user and avoid development watchers in production.
+Health Checks|A container health check reports a narrowly defined service condition. Keep it lightweight and avoid checks that amplify an already failing dependency.
+Jib|Jib builds Java container images without requiring a handwritten Dockerfile. Configure base images and reproducible layers explicitly for the deployment environment.
+Buildpacks|Buildpacks detect source requirements and produce runnable images. Review builder/runtime versions and build configuration rather than assuming all detection defaults fit production.
+@38
+Architecture|Kubernetes uses a control plane to reconcile declared resources while worker nodes run workloads. Desired state and observed state can differ during reconciliation.
+Pods|A Pod groups containers sharing networking and selected volumes. Pods are replaceable; persistent identity and data require higher-level resources and storage design.
+Services|A Service provides a stable network abstraction over selected Pods. Correct labels and readiness determine which endpoints receive traffic.
+Deployments|A Deployment manages replicated Pods through ReplicaSets and rollout policy. Keep applications compatible with multiple versions running during an update.
+Namespaces|Namespaces scope many resource names and policies. They help organization but do not alone provide strong tenant isolation.
+ConfigMaps|ConfigMaps hold non-secret configuration. Applications may need reload or restart logic because changing a ConfigMap does not refresh every consumption method immediately.
+Secrets|Kubernetes Secrets hold sensitive values but base64 encoding is not encryption. Restrict access, configure appropriate protection and avoid exposing them through logs or broad service accounts.
+Env Vars|Pod environment variables are captured when the container starts. Updating the source ConfigMap or Secret generally requires a new container to change those values.
+ClusterIP|A ClusterIP Service exposes a stable internal address. It provides discovery and routing, not automatic authentication between callers and backends.
+NodePort|NodePort exposes a service through a port on eligible nodes. Review firewall exposure and prefer a managed ingress path when direct node access is unnecessary.
+LoadBalancer|A LoadBalancer Service requests external load-balancing integration from the environment. Provisioning, cost and available behavior depend on the cluster's implementation.
+Ingress|Ingress defines HTTP routing fulfilled by an installed controller. The resource alone does not provide a working proxy; controller behavior and supported alternatives vary.
+Network Policies|NetworkPolicies restrict Pod traffic when the network plugin enforces them. Start from explicit allow rules and verify DNS and control-plane dependencies.
+Volumes|Pod volumes provide storage with a defined lifecycle and access mode. Distinguish temporary working data from data that must survive Pod replacement.
+PV|A PersistentVolume represents provisioned storage capacity independent of one Pod. Its reclaim policy determines what happens after the claim is released.
+PVC|A PersistentVolumeClaim requests storage characteristics for a workload. Access modes describe supported mounting behavior and should match the application's concurrency assumptions.
+StorageClass|A StorageClass describes dynamic provisioning parameters. Binding mode, expansion and reclaim behavior affect scheduling and data lifecycle.
+Helm|Helm packages Kubernetes templates and values into charts. Render and validate manifests before deployment and keep secrets out of ordinary values files.
+HPA|The Horizontal Pod Autoscaler adjusts replica count from configured metrics. Resource requests and startup time affect scaling effectiveness; it cannot remove downstream capacity limits.
+Rolling Updates|Rolling updates replace Pods according to surge and unavailability limits. Readiness and graceful termination prevent traffic reaching unready or retiring instances.
+Resource Limits|Requests guide scheduling and limits constrain resource use. CPU throttling and memory termination have different symptoms and require workload-based sizing.
+Operators|An operator reconciles custom resources to automate application-specific operations. Reconciliation must tolerate retries and partial completion safely.
+Service Mesh|A service mesh applies networking policy and telemetry between workloads. Evaluate added latency, resources and operational complexity against the required capabilities.
+RBAC|Kubernetes RBAC grants verbs on resources to identities. Use narrow roles and bindings instead of giving routine workloads cluster-admin privileges.
+Service Accounts|Service accounts identify workloads to Kubernetes and integrated systems. Use dedicated accounts and short-lived projected credentials where supported.
+Pod Security|Pod security controls restrict privileged containers, host access and other risky settings. Enforce a suitable policy and document narrowly scoped exceptions.
+@39
+CI|Continuous integration combines small changes with automated build and validation. A green pipeline is useful only when checks reflect the application's meaningful risks.
+CD|Continuous delivery keeps a tested artifact ready for release with a deliberate production decision. Build once and promote the same immutable artifact.
+CD (Deployment)|Continuous deployment automatically releases changes that pass the pipeline. It requires reliable checks, observability and a tested rollback or roll-forward strategy.
+Workflows|GitHub Actions workflows define event-triggered jobs. Restrict token permissions and treat pull-request code as untrusted, especially when secrets are available.
+Jobs|Jobs execute steps in a runner environment and can depend on other jobs. Pass artifacts explicitly rather than assuming filesystem state is shared across runners.
+Secrets|CI secrets should be scoped to the smallest required job or environment. Prefer short-lived workload identity and never expose secrets to untrusted fork code.
+Matrix|A matrix runs a job across selected versions or platforms. Choose supported combinations that reveal compatibility issues without multiplying redundant work.
+Reusable|Reusable workflows centralize consistent automation contracts. Pin references and define inputs and permissions explicitly so updates do not silently alter every consumer.
+Pipelines|Jenkins pipelines describe build, test and delivery stages as code. Isolate agents and keep privileged deployment credentials away from untrusted build steps.
+Jenkinsfile|A Jenkinsfile versions pipeline behavior with the project. Separate configuration from secrets and make failures stop dependent release stages.
+Plugins|Jenkins plugins extend capabilities but add maintenance and security dependencies. Install only necessary plugins and test upgrades against pipeline behavior.
+Maven|Maven builds Java projects from a declarative POM and lifecycle. Pin plugins and dependencies and use the wrapper for a reproducible tool version.
+Gradle|Gradle models tasks and dependency graphs with incremental build support. Declare task inputs and outputs correctly so caching never reuses stale results.
+npm/yarn|JavaScript package managers resolve dependencies from manifests and lockfiles. Use immutable or clean CI installation modes and review lifecycle scripts from dependencies.
+pnpm|pnpm shares package storage while maintaining explicit dependency links. Declare every directly used dependency instead of relying on accidental hoisting.
+ArgoCD|Argo CD reconciles Kubernetes resources from declared Git state. Review sync policies and protect the repository because Git changes can become production changes.
+Flux|Flux controllers reconcile cluster state from versioned sources. Scope credentials and separate image-update automation from uncontrolled production promotion.
+Declarative Deployments|Declarative deployment specifies desired state rather than a sequence of manual edits. Detect drift and keep emergency changes reconciled with the source of truth.
+Blue-Green|Run old and new environments concurrently, then switch traffic. Preserve database compatibility and verify rollback before relying on the old environment as a safety path.
+Canary|Release to a small traffic slice and compare user-impacting metrics. Define automatic stop conditions before expanding the rollout.
+Rolling|Replace instances gradually while maintaining capacity. Mixed-version API and schema compatibility is necessary throughout the rollout window.
+Feature Flags|Feature flags separate deployment from feature exposure. Assign ownership and expiry dates so temporary flags do not become permanent branching complexity.
+@40
+IaaS/PaaS/SaaS|IaaS exposes infrastructure, PaaS manages more application runtime concerns and SaaS provides a finished application. Security responsibilities shift rather than disappear.
+Regions|A cloud region is a geographic deployment area with its own services and limits. Choose from user latency, resilience and applicable data-location requirements.
+AZs|Availability Zones provide separate infrastructure failure domains within a region. Multi-zone design still needs replicas, routing and application recovery behavior.
+EC2|EC2 provides configurable virtual compute instances. Manage patching, identity, storage and recovery; an instance alone is not a highly available service.
+ECS|ECS schedules containers using defined tasks and services. Choose capacity and networking modes based on operational control and workload requirements.
+EKS|EKS provides a managed Kubernetes control plane. Workload security, node capacity and cluster add-ons still need explicit operational ownership.
+Lambda|Lambda runs event-driven functions with managed execution environments. Handle retries and cold starts and keep external effects idempotent.
+Fargate|Fargate supplies managed compute for supported container orchestrators. Configure resource sizes and networking while avoiding assumptions about persistent local state.
+S3|S3 stores objects addressed by bucket and key. Restrict public access deliberately and use lifecycle, versioning and backup policies appropriate to the data.
+EBS|EBS provides block volumes for compatible compute workloads. Plan availability-zone placement, snapshots and performance provisioning for the application.
+EFS|EFS provides managed shared file storage. Evaluate access patterns and latency instead of assuming it behaves like a local disk.
+Glacier|S3 archival storage classes trade retrieval characteristics for storage economics. Choose retrieval and retention policies from recovery requirements, not price alone.
+RDS|RDS manages supported relational database operations. Applications still own schema, queries, permissions and tested recovery objectives.
+Aurora|Aurora is AWS's managed relational engine family with compatible interfaces. Validate engine-specific behavior and scaling characteristics rather than assuming identical upstream internals.
+DynamoDB|DynamoDB stores keyed data with access-pattern-driven design. Partition-key distribution and consistency choices determine performance and correctness.
+ElastiCache|ElastiCache manages supported in-memory data engines. Configure eviction, failover and persistence assumptions according to whether data is cached or authoritative.
+VPC|A VPC defines an isolated virtual network with routing and address ranges. Network placement does not replace identity-based authorization.
+Subnets|Subnets divide a VPC's address space within availability zones. Public reachability depends on routes and addresses, not merely a subnet's label.
+SGs|Security groups control allowed traffic for attached resources. Use narrow sources and ports and understand their stateful behavior.
+Route 53|Route 53 provides DNS and routing capabilities. TTLs affect change propagation, and DNS health routing does not instantly move established connections.
+ALB/NLB|ALB routes HTTP-aware application traffic; NLB handles transport-level flows. Choose based on protocol and routing needs, then configure health checks and draining.
+CodePipeline|CodePipeline orchestrates release stages and artifact movement. Keep approvals and deployment identities scoped to the environment being changed.
+CodeBuild|CodeBuild executes builds in managed environments. Pin runtime inputs and restrict the build role's access to only required resources.
+CodeDeploy|CodeDeploy coordinates supported application deployment strategies. Verify lifecycle hooks and health checks before allowing automated traffic shifts.
+CloudFormation|CloudFormation declares AWS resources as stacks. Review change sets and replacement behavior before applying updates to stateful resources.
+Terraform|Terraform plans and applies declared infrastructure using state. Protect state files and locking because they can contain sensitive values and coordinate ownership.
+Pulumi|Pulumi defines infrastructure using general-purpose languages and managed state. Keep programs deterministic enough to review plans and avoid unintended side effects during evaluation.
+CDK|AWS CDK synthesizes infrastructure definitions from code constructs. Inspect synthesized changes and pin dependencies so abstraction upgrades do not surprise deployments.
+API Gateway|API Gateway exposes managed API entry points and integrations. Configure authentication, throttling and payload limits according to the backend contract.
+Step Functions|Step Functions coordinates durable workflows with retries and branching. Make task effects idempotent and distinguish workflow retries from repeated business operations.
+SAM|AWS SAM describes serverless applications and deployment workflows. Validate generated infrastructure and keep local emulation differences in mind during integration testing.
+@41
+Structured|Structured logs use consistent machine-readable fields. Record event names and correlation IDs while excluding credentials and unnecessary personal data.
+Levels|Log levels express severity and intended operational attention. Expected validation failures should not flood error logs like unexpected service failures.
+ELK|The ELK stack ingests, indexes and explores logs. Control retention and field cardinality so indexing costs remain predictable.
+Loki|Loki indexes log labels and stores log content for querying. Keep labels low-cardinality; request IDs belong in log content rather than label sets.
+Prometheus|Prometheus collects time-series metrics with labels. Unbounded labels create excessive series, so aggregate by stable dimensions.
+Grafana|Grafana visualizes metrics and other data sources. Build dashboards around operational questions rather than filling screens with unrelated charts.
+Micrometer|Micrometer instruments JVM applications through a metrics facade. Use consistent units and bounded tags across the selected monitoring backend.
+Custom|Custom metrics should measure meaningful outcomes or bottlenecks. Define their units, aggregation and ownership before adding another counter.
+OpenTelemetry|OpenTelemetry standardizes instrumentation and export of telemetry. Propagate context across services and configure sampling and sensitive-attribute filtering.
+Jaeger|Jaeger stores and explores distributed traces. Useful traces require coherent instrumentation and context propagation, not merely deploying the collector.
+Zipkin|Zipkin helps visualize spans across distributed requests. Clock differences and missing instrumentation can complicate interpretation of apparent gaps.
+AlertManager|Alertmanager groups, routes and silences alerts. Configure deduplication and escalation so one incident does not create hundreds of independent pages.
+PagerDuty|Incident-routing tools connect actionable alerts to an on-call responder. Maintain escalation policies and test delivery rather than assuming notifications reach someone.
+Slack|Chat notifications suit collaborative investigation and lower-urgency signals. Critical paging needs an acknowledged escalation path rather than a busy channel alone.
+Error Budgets|An error budget is the permitted unreliability implied by an SLO. Use burn rate to guide release risk and reliability work.
+Golden Signals|Latency, traffic, errors and saturation summarize service health. Examine tail latency and successful versus failed request behavior separately where useful.
+@42
+JProfiler|JProfiler inspects JVM CPU, allocation and runtime behavior. Profile a representative workload and account for instrumentation overhead before interpreting timings.
+VisualVM|VisualVM observes JVM processes, threads and memory. Heap and thread evidence help distinguish leaks, contention and blocked work.
+async-profiler|async-profiler samples JVM and native execution with low-overhead techniques. Select CPU, allocation or lock events according to the suspected bottleneck.
+Chrome DevTools|DevTools records browser network, rendering and JavaScript work. Reproduce the slow interaction under realistic device and network conditions.
+Heap|Heap sizing balances allocation capacity, collection behavior and process memory limits. Leave room for native memory and avoid treating every high occupancy as a leak.
+GC|Garbage-collection tuning begins with allocation and pause measurements. Reducing unnecessary object churn can help more than changing collector flags blindly.
+JIT|JIT compilation optimizes hot code after observing execution. Use a proper benchmark harness so warm-up and dead-code elimination do not invalidate measurements.
+Flags|JVM flags vary by release and collector. Document the reason and evidence for each nondefault setting and retest after runtime upgrades.
+Query Plans|Execution plans reveal scans, joins and row-estimate errors. Compare actual workload parameters and data distributions before accepting a proposed optimization.
+Indexes|Indexes improve selected reads while increasing write work. Remove redundant indexes only after checking actual query usage and constraint roles.
+Partitioning|Partitioning can reduce scanned data when predicates align with the partition key. It does not automatically accelerate every query on a large table.
+Connection Pools|A pool limits database concurrency and reuses sessions. Excessive pool size can increase contention and tail latency instead of improving throughput.
+JMeter|Use JMeter to model realistic protocol traffic and assert response correctness. Monitor the generator so its own limits do not masquerade as server capacity.
+Gatling|Gatling load profiles distinguish arrival rate from active concurrency. Include think time and representative data to avoid unrealistic cache-only results.
+k6|k6 thresholds turn latency and error objectives into pass/fail load criteria. Include ramp-up, sustained load and recovery observations.
+Locust|Locust models user behavior in Python with distributed load generation. Keep simulated users realistic and measure both service and generator saturation.
+Lighthouse|Lighthouse provides lab-based audits and performance diagnostics. Treat one score as a measurement under specific conditions, not a universal user experience guarantee.
+Core Web Vitals|Core Web Vitals assess loading, responsiveness and visual stability using LCP, INP and CLS. Field data reveals actual user distributions beyond a local lab run.
+Bundle Analysis|Bundle analysis identifies large dependencies and duplicated code. Split by meaningful usage boundaries and verify that extra chunks do not worsen network overhead.

@@ -1,0 +1,120 @@
+@C++ Programming
+Data Types & Variables|A C++ variable has a declared or deduced static type and a storage lifetime. Initialize it before reading; uninitialized fundamental values can cause undefined behavior.
+Control Flow & Loops|Conditions choose branches and loops repeat work under explicit bounds. Check signed/unsigned comparisons and ensure each path advances toward termination.
+Functions & Overloading|Functions define typed parameters and results; overload resolution selects a compatible signature. Changing only the return type cannot create a distinct overload.
+Arrays & Strings|Built-in arrays have fixed extent, while std::vector and std::string manage dynamic storage. Bounds and lifetime remain the programmer's responsibility.
+Pointers & References|A pointer stores an address and may be null; a reference aliases an existing object. Neither may be used after the referenced object's lifetime ends.
+Dynamic Memory|Dynamic allocation separates object lifetime from a local scope. Prefer ownership-managing containers and smart pointers over scattered raw new/delete operations.
+Classes & Objects|A class defines a type's representation and operations; an object is an instance. Keep invariants valid through constructors and controlled public methods.
+Constructors & Destructors|Constructors establish valid state and destructors release owned resources. RAII ties cleanup to lifetime, including exception unwinding.
+Inheritance|Public inheritance should represent substitutability. Use a virtual destructor when objects may be deleted polymorphically through a base pointer.
+Polymorphism|Virtual functions dispatch through the runtime object type; overloads resolve from compile-time information. Object slicing loses derived state when copying into a base value.
+Templates|Templates parameterize code by types or values and instantiate compatible forms at compile time. Error messages often reveal unmet operations required by the template.
+Exception Handling|Throw exceptions for failures handled at a higher boundary and catch by const reference where appropriate. Destructors should not let exceptions escape during unwinding.
+File I/O|File streams manage formatted or raw input/output. Check open and read/write state, and distinguish text assumptions from byte-preserving binary operations.
+Vector|std::vector stores elements contiguously with dynamic capacity. Reallocation invalidates pointers, references and iterators into its elements.
+List & Forward List|std::list is doubly linked and std::forward_list singly linked. They support efficient known-position insertion but lack constant-time random indexing.
+Stack & Queue|std::stack exposes LIFO operations and std::queue FIFO operations over an underlying container. Check empty before accessing or removing an element.
+Deque|std::deque supports efficient insertion/removal at both ends and constant-time indexing. Its elements are not guaranteed to occupy one contiguous allocation.
+Priority Queue|std::priority_queue exposes the highest-priority element under its comparator. The default is a max-heap, unlike Java's natural-order PriorityQueue.
+Set & Multiset|std::set stores unique ordered keys; multiset permits equivalent keys. Ordered lookup and updates are logarithmic in container size.
+Map & Multimap|std::map associates unique ordered keys with values; multimap allows repeated keys. Use find when lookup should not insert a default value.
+Unordered Set & Map|Unordered containers use hashing for expected constant-time operations. Poor hashing or adversarial collisions can degrade performance, and iteration order is unspecified.
+Algorithms|Standard algorithms operate on iterator ranges, usually [first,last). Check required iterator category and preconditions such as sorted input for binary_search.
+Bitset|std::bitset<N> stores a compile-time fixed number of bits. It supports bit operations but differs from a dynamically sized vector of booleans.
+Primitive Types|Fundamental types include bool, character, integer and floating-point families. Exact widths of several integer types depend on the implementation.
+Boolean type|bool represents true or false and converts zero to false and nonzero values to true. Prefer boolean conditions over integer flag conventions when possible.
+Character type|Character types store code units, not necessarily complete visible characters. Plain char's signedness is implementation-defined.
+Integer types|Integer types have finite ranges and signedness. Signed overflow is undefined behavior; choose a sufficiently wide type before performing the arithmetic.
+Floating-point types|Floating-point values approximate real numbers within finite precision. Compare with a suitable tolerance when the problem permits approximate equality.
+Type Modifiers|signed, unsigned, short and long select integer variants under language rules. Use limits or fixed-width types when a specific range is required.
+Signed integers|Signed integer types represent negative and nonnegative values within a finite range. Overflow is not a portable wraparound operation.
+Unsigned integers|Unsigned arithmetic wraps modulo 2 to the type's width. Mixed signed/unsigned comparisons can convert a negative value into a large unsigned one.
+Short integers|short is an integer type with a guaranteed minimum range but implementation-dependent size. Do not assume it saves memory in every object layout.
+Long integers|long and long long provide larger minimum ranges with platform-dependent widths. Use int64_t when an available exact 64-bit type is part of the contract.
+Auto Decltype|auto deduces a type from an initializer; decltype derives a type from an expression under different rules. References and constness need deliberate attention.
+auto type deduction|auto commonly drops top-level references and const qualifiers in value declarations. Use auto& or const auto& when aliasing or read-only access is intended.
+decltype expressions|decltype preserves type information according to expression form. Parenthesizing an lvalue expression can yield a reference type, unlike an unparenthesized variable name.
+Constants|const prevents modification through the qualified object or reference. constexpr additionally supports compile-time evaluation when its requirements are met.
+Constant declarations|A const variable must be initialized and cannot be reassigned through its declaration. A const pointer and a pointer to const express different restrictions.
+Compile-time constants|constexpr values can participate in constant expressions when initialized accordingly. const alone does not guarantee every value is known during compilation.
+if-else switch|if handles general conditions; switch selects among supported discrete case values. Add breaks where fall-through is not intended.
+for while do-while|for and while may execute zero times; do-while executes its body at least once. Choose the form matching the required initial behavior.
+break continue goto|break exits a loop or switch, continue starts the next loop iteration and goto jumps to a label under language restrictions. Prefer structured flow for clarity.
+Pass by Value Reference|Value parameters copy or move an argument; reference parameters alias it. Use const references for non-owning read access to expensive objects when appropriate.
+Default Args|Default arguments fill omitted trailing parameters at the call site. Keep declarations consistent and avoid defaults that create ambiguous overloads.
+Inline Functions|inline primarily permits compatible definitions across translation units. It does not guarantee the compiler will replace calls with the function body.
+Recursion|Recursion solves smaller instances until a base case. Account for stack depth and avoid assuming tail-call optimization is guaranteed.
+Base case|A base case returns without another recursive call. Empty or smallest valid input often supplies the terminating case.
+Recursive step|The recursive step must reduce a well-defined measure of remaining work. A branch that repeats the same state can recurse forever.
+Call stack|Each active function call retains its parameters and local execution state. Deep recursion can exhaust stack storage even when heap memory remains available.
+Recursion depth|Recursion depth is the maximum number of simultaneously active calls. An O(n) recursive chain may fail earlier than an iterative O(n) loop.
+1D 2D Arrays|A built-in multidimensional array is an array of arrays with fixed extents. Array parameters can decay to pointers, losing some size information.
+C-String vs std::string|A C-string ends at a null character in a character buffer; std::string owns a length-aware sequence. Do not assume the buffer has enough room for copied text.
+C-String|A C-string requires a terminating '\0' within accessible storage. Missing termination can make length and copy functions read beyond the buffer.
+std::string|std::string owns a contiguous sequence of characters and tracks length. Operations may reallocate, invalidating pointers obtained from its storage.
+String Functions|Use length, find, substr and comparison according to their documented return values. std::string::npos is the absence sentinel, not an ordinary valid position.
+Pointer Arithmetic|Pointer arithmetic is defined within an array object and its one-past endpoint. The one-past pointer may be compared but not dereferenced.
+Reference vs Pointer|References normally bind once to an object; pointers can be reassigned and represent null. Both require a valid target lifetime.
+Reference|A reference aliases an existing object and assignment changes that object. Returning a reference to a local variable creates a dangling reference.
+Pointer|A pointer may address an object, be null or be invalid. Dereference only when lifetime, alignment and type access rules permit it.
+Null void Pointer|nullptr represents a null pointer; void* stores an untyped object address. A void pointer requires a valid typed conversion before dereferencing.
+Smart Pointers|unique_ptr models exclusive ownership, shared_ptr shared ownership and weak_ptr non-owning observation of shared ownership. Cycles of shared_ptr can prevent cleanup.
+new delete|new constructs an object and delete destroys and releases it. Match array new[] with delete[] and avoid manual ownership when RAII containers suffice.
+malloc free|malloc allocates raw bytes and free releases them without C++ construction/destruction. Never mix malloc/free ownership with new/delete.
+Memory Leak|A leak occurs when allocated resources remain owned but unreachable or never released. Scope-bound ownership prevents many leak paths, including exceptions.
+RAII|Resource Acquisition Is Initialization binds resource ownership to object lifetime. Destruction releases the resource on normal scope exit and exception unwinding.
+Class Declaration|A class declaration groups members and access control into a type. Keep representation private and expose operations that preserve invariants.
+Object Creation|Objects can have automatic, static or dynamic storage duration. Their destruction timing follows lifetime rules, not simply when a pointer goes out of scope.
+Access Specifiers|public exposes an interface, private restricts implementation access and protected allows derived-class access. Friendship grants specific access without making members public.
+this Pointer|this points to the current object inside a non-static member function. Static members have no current instance and therefore no this pointer.
+Default Parameterized|A default constructor permits construction without arguments; parameterized constructors accept initialization data. Prefer member-initializer lists for member construction.
+Copy Constructor|A copy constructor creates an object from another of the same type. Owning raw pointers require careful copy semantics or, preferably, ownership-managing members.
+Move Constructor|A move constructor transfers resources from a source that remains valid but may have unspecified content. std::move enables move selection; it does not itself move bytes.
+Destructor|A destructor releases owned resources when object lifetime ends. A polymorphic base generally needs a virtual destructor for deletion through a base pointer.
+Single Multiple|Single inheritance uses one direct base; multiple inheritance uses several. Resolve ambiguity and shared-base ownership deliberately.
+Multilevel Hierarchical|Multilevel inheritance forms a chain; hierarchical inheritance gives one base several derived types. Deep chains can make contracts and initialization harder to follow.
+Virtual Base Class|Virtual inheritance shares one base subobject across a diamond hierarchy. The most-derived constructor is responsible for initializing the virtual base.
+Function Overloading|Overloads share a name but differ in parameter signatures. Conversions and default arguments can make a call ambiguous.
+Operator Overloading|Operator overloads define supported behavior for user types. Preserve familiar meaning and do not expect to change operator precedence or operand count.
+Virtual Functions|Virtual calls through suitable references or pointers dispatch to the final overrider. Calls during construction/destruction have restricted dispatch behavior.
+Abstract Class|A class with a pure virtual function is abstract and cannot be instantiated directly. Derived concrete classes must implement the required operations.
+Function Template|A function template generates functions for deduced or explicit type arguments. Required operations must be valid for the selected types.
+Class Template|A class template defines a family of types such as vector<int> and vector<string>. Different template arguments generally produce distinct types.
+Template Specialization|Specialization supplies different behavior for selected template arguments. Keep its contract consistent with the primary template's expected meaning.
+try catch throw|throw transfers control to a matching catch while unwinding scopes. Catch derived exception types before broader base types.
+Standard Exceptions|Standard exception classes communicate categories such as invalid_argument or out_of_range. Catch by const reference to avoid slicing and unnecessary copies.
+Custom Exception|A custom exception can derive from std::exception or a suitable standard subclass. Provide stable diagnostic text and preserve meaningful failure categories.
+ifstream ofstream fstream|ifstream reads, ofstream writes and fstream supports both. Check stream state and choose open modes carefully to avoid unintended truncation.
+Binary File|Binary mode preserves byte-oriented I/O behavior. Raw object-memory dumps are not portable serialization because layout, endianness and pointers vary.
+Random Access|Random access means reaching an indexed position directly; vectors/deques and seekable files support it differently. Linked-list iterators require traversal instead.
+push_back pop_back|push_back appends and pop_back removes the last element without returning it. Access back before removal when the value is needed, and check nonemptiness.
+size capacity reserve|size counts constructed elements, capacity counts available storage and reserve requests capacity. reserve does not create elements or make indexing beyond size valid.
+Iterators|Iterators represent traversal positions with category-specific operations. Container mutation can invalidate them; consult the particular operation's guarantees.
+2D Vector|A vector of vectors has independently allocated rows and can be jagged. Construct each row explicitly when a rectangular matrix is required.
+Doubly Linked List|A doubly linked list stores previous and next links. Known-position insertion/removal is efficient, but finding that position may be linear.
+Singly Linked List|A singly linked list stores only a next link. forward_list operations often use a before-position because removing a node needs its predecessor.
+insert erase splice|List insertion and erasure change nodes; splice transfers compatible list nodes without copying elements. Iterator and allocator preconditions still apply.
+LIFO FIFO|LIFO removes the newest item, as a stack does; FIFO removes the oldest, as a queue does. Select from processing order, not container familiarity.
+Deque PriorityQ|A deque exposes both ends and indexing; a priority queue exposes the best priority. They solve different ordering requirements.
+Circular Queue|A circular queue wraps indices modulo capacity. Distinguish full from empty using a count or a deliberately unused slot.
+Double-Ended Queue|A deque permits insertion and removal at either end. It supports both stack-like and queue-like operations without front shifting.
+push_front push_back|push_front adds at the beginning and push_back at the end of supporting containers. Iterator invalidation depends on the container and operation.
+Max-Heap Default|The default std::priority_queue places the greatest element at top under its ordering. Iterating its storage as sorted output is not part of the interface.
+Min-Heap greater<int>|Using greater<int> as the priority_queue comparator makes the smallest integer appear at top. Comparator direction differs from an intuitive “higher priority” verbal description.
+Custom Comparator|A comparator must provide a strict weak ordering. Do not use <= as a less-than comparator, and avoid arithmetic subtraction that can overflow.
+Ordered Unique|std::set stores one representative per comparator-equivalence class in sorted order. Uniqueness is determined by ordering equivalence, not necessarily operator==.
+insert find erase|Ordered-container insert, find and key erase generally use logarithmic lookup. Iterator erasure and multikey containers have different detailed costs and return behavior.
+lower_bound upper_bound|lower_bound finds the first element not less than a key; upper_bound the first greater. Their half-open range covers equivalent elements.
+Key-Value Ordered|std::map orders entries by key and maintains one value per equivalent key. Changing a stored key requires a supported extraction/reinsertion strategy.
+operator[] insert|map operator[] inserts a default-mapped value when the key is absent. Use find or at for lookup that must not silently grow the map.
+find count|find returns an iterator or end; count reports matching entries. In unique-key containers count is at most one, while multikey containers can return more.
+Hash-based O(1)|Unordered lookup is expected O(1) under suitable hashing and load. Worst-case lookup can be linear, so the bound is not unconditional.
+bucket load_factor|Load factor is element count divided by bucket count. Rehashing redistributes buckets and can invalidate iterators even when element references remain valid under the container rules.
+Custom Hash|A custom hash must give equal keys equal hashes and remain stable while stored. Combine fields used by equality and avoid relying on process-specific hash persistence.
+sort binary_search|sort requires suitable random-access iterators; binary_search requires an appropriately ordered range. Use the same ordering relation for sorting and searching.
+next_permutation reverse|next_permutation advances lexicographic order and wraps after the last arrangement; reverse flips a range. Start sorted to enumerate distinct orderings predictably.
+count find max_element|count totals matching values, find returns the first match and max_element returns a maximal position. Handle end on empty or absent-result cases.
+Fixed-size Bit Array|bitset<N> stores N bits with size fixed in the type. Bit positions and displayed string order are different viewpoints and need careful indexing.
+set reset flip|bitset set writes ones, reset writes zeros and flip toggles bits. Overloads apply to one position or the entire bitset.
+count any none|count returns the number of set bits; any tests whether at least one is set; none tests whether all are clear. These avoid manual bit loops.

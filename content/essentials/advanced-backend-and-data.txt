@@ -1,0 +1,168 @@
+@50
+Reactive Streams|Reactive Streams specifies asynchronous stream interaction with demand signaling. Backpressure requires cooperation across the whole pipeline, not merely returning a reactive type.
+Backpressure|Backpressure lets a consumer signal how much work it can accept. Bound buffers and define overflow behavior when an upstream source cannot slow down.
+Publisher/Subscriber|A publisher supplies signals after a subscriber receives a subscription and requests demand. Respect terminal signals and cancellation rather than emitting indefinitely.
+Marble Diagrams|Marble diagrams visualize values, time and completion across stream operators. They help distinguish concurrency, ordering and delayed error behavior.
+Mono|Reactor Mono represents zero or one value, or an error. Empty completion differs from a null value and needs an explicit downstream interpretation.
+Flux|Reactor Flux represents zero to many asynchronous values. Choose operators according to ordering, concurrency and demand requirements.
+Operators|Reactive operators transform, combine or observe signals. flatMap may interleave results; concatMap preserves sequential processing at a throughput cost.
+Schedulers|Schedulers determine where subscribed work executes when configured by operators. Move blocking work to an appropriate bounded scheduler instead of blocking an event loop.
+Error Handling|An error terminates a reactive sequence unless an operator replaces or retries it. Retrying resubscribes and can repeat side effects.
+Router Functions|Router functions map requests to handlers with explicit predicates. Keep routing readable and test overlapping path and method conditions.
+Functional Endpoints|Functional WebFlux endpoints separate route definitions from handler functions. Validate requests and return reactive responses without hiding blocking calls.
+WebClient|WebClient performs nonblocking HTTP operations in a reactive pipeline. Configure deadlines, connection limits and response-size bounds and release consumed resources correctly.
+Reactive Security|Reactive security carries authentication through reactive context rather than ordinary thread-local assumptions. Authorize data access inside the actual asynchronous execution flow.
+Reactive SQL|R2DBC exposes database access through reactive drivers. Driver and database capabilities still determine transaction semantics and supported SQL behavior.
+Connection Pool|A reactive connection pool bounds database sessions while callers wait asynchronously. It does not make the database capable of unlimited concurrent queries.
+Transactions|Reactive transactions follow the subscribed pipeline and context. Avoid detached subscriptions that escape the intended transaction boundary.
+Repositories|Reactive repositories return publishers and defer execution until subscription. Avoid converting every result into a blocking collection inside a reactive request path.
+Jobs|A Spring Batch job defines a restartable batch workflow. Stable identifying parameters distinguish a new job instance from restarting an existing one.
+Steps|A batch step performs one bounded phase such as chunk processing or a tasklet. Persist execution metadata so failure recovery knows what completed.
+Readers|An ItemReader supplies input records under a repeatable reading strategy. Restartability requires tracking a reliable position or processed identity.
+Writers|An ItemWriter persists a chunk of processed output. Align its transaction and idempotency behavior with retries and partial failures.
+Chunking|Chunk-oriented processing reads and processes items before committing a batch. Chunk size trades transaction overhead against memory use and restart cost.
+Partitioning|Batch partitioning divides independent input ranges among workers. Choose nonoverlapping boundaries and prevent two workers from producing conflicting output.
+Channels|Spring Integration channels carry messages between components. Queueing versus direct dispatch changes threading, buffering and failure propagation.
+Adapters|Integration adapters connect message flows to external systems. Translate external failures into explicit retry or error-channel behavior.
+Routers|A message router selects destinations from headers or payload. Keep routing rules deterministic and handle unmatched messages deliberately.
+Transformers|A transformer changes message representation between components. Preserve required correlation and provenance metadata during conversion.
+Filters|A message filter accepts or rejects messages by a predicate. Define a discard path when rejected messages require auditing or later inspection.
+Binders|Spring Cloud Stream binders connect application functions to supported brokers. Broker-specific delivery and partition semantics still matter behind the abstraction.
+Functions|Functional bindings map application functions to message inputs and outputs. Keep serialization and error contracts explicit at each boundary.
+Sources|A source produces messages into a stream. Observe publication failures and avoid unbounded emission when the broker or downstream is slow.
+Sinks|A sink consumes messages and produces an external effect or terminal result. Acknowledge completion according to the effect's transaction and retry semantics.
+Processors|A stream processor transforms incoming messages into outgoing messages. Coordinate offsets and output where supported and tolerate duplicates across external boundaries.
+Quartz|Quartz schedules jobs with optional persistent state and clustering. Set misfire policy and design job execution to tolerate restart or duplicate triggering.
+Camunda|Camunda executes modeled business processes in supported engine versions. Version workflows and define how long-running instances behave during model changes.
+Temporal|Temporal persists workflow execution history and retries activities. Workflow code must follow deterministic replay rules, while activities handle external effects idempotently.
+Airflow concepts|Airflow schedules dependency graphs of tasks, commonly for data workflows. Logical runs and retries need idempotent outputs and explicit data intervals.
+MapStruct|MapStruct generates compile-time mapping code between Java models. Review unmapped fields and custom conversions rather than assuming similarly named fields are semantically identical.
+ModelMapper|ModelMapper performs convention-based object mapping at runtime. Configure ambiguous mappings explicitly and test important transformations.
+Lombok|Lombok generates Java boilerplate during compilation. Understand generated equality, constructors and accessors, especially for mutable entities and inheritance.
+Immutables|Immutables generates value-object implementations from declarations. Validate construction and use defensive collection handling to preserve actual immutability.
+MyBatis|MyBatis maps SQL statements and results to Java objects. It keeps query control explicit but still requires safe parameters and transaction boundaries.
+jOOQ|jOOQ builds type-aware SQL through a Java DSL and optional code generation. Database-specific SQL remains available, so portability must be a deliberate choice.
+JDBI|JDBI simplifies JDBC access and row mapping without requiring a full ORM. Manage handle lifetimes and transactions around coherent operations.
+QueryDSL|QueryDSL creates typed query expressions for supported backends. Keep generated types synchronized with the model and inspect complex joins and projections.
+HikariCP|HikariCP manages a bounded JDBC connection pool. Set acquisition timeouts and size the pool from database capacity, not application thread count.
+Tomcat JDBC|Tomcat JDBC Pool reuses JDBC connections with configurable validation and lifecycle behavior. Verify stale-connection handling and reset borrowed connection state.
+C3P0|C3P0 is a JDBC pooling library found in existing systems. Review compatibility and measured behavior before changing pool implementations during maintenance.
+Tuning|Pool tuning balances concurrency, wait time and database saturation. Measure active, idle and waiting counts alongside query latency before adjusting limits.
+Caffeine|Caffeine provides an efficient in-process Java cache with bounded eviction and loading options. Local caches need an explicit consistency strategy across application instances.
+Ehcache|Ehcache supports configurable Java caching and persistence options. Match serialization, expiry and topology to the actual version and deployment mode.
+Hazelcast|Hazelcast distributes data and computation across cluster members. Understand partitioning and consistency guarantees for the specific data structure used.
+Redis Cluster|Redis Cluster shards keys across hash slots and supports replica failover. Multi-key operations need compatible placement and clients must handle topology changes.
+@50-05
+Processors|An ItemProcessor transforms or filters an input item. Keep external side effects out of transformation when retries could repeat them unexpectedly.
+@51
+Why Migrations|Migrations make database changes versioned and reproducible across environments. The schema becomes an explicit release artifact rather than undocumented manual state.
+Immutable Changes|Once applied to shared environments, a migration should remain unchanged. Add a new corrective migration so history and checksums remain trustworthy.
+Ordering|Migration order must satisfy dependencies between tables, columns and data changes. Parallel feature branches need collision-resistant naming and integration validation.
+Migrations|Flyway applies versioned migrations and records schema history. Test from both a clean database and the currently deployed version.
+Baselines|A baseline marks an existing schema as a starting point for migration tracking. Verify its actual structure before skipping earlier migrations.
+Callbacks|Flyway callbacks run at lifecycle events around migration operations. Keep them deterministic and avoid hidden changes outside the tracked migration history.
+Repeatable|Repeatable migrations rerun when their checksum changes, often for views or routines. They must be safe to apply repeatedly after versioned migrations.
+Undo|Undo support and licensing depend on the Flyway edition and version. A reverse script cannot reliably recover data already destroyed by a migration.
+Changesets|A Liquibase changeset identifies a tracked unit of schema change. Keep its identity stable after execution and avoid rewriting applied history.
+Changes|Liquibase changes describe schema or data operations in supported formats. Inspect generated SQL for the actual database rather than assuming all abstractions are equivalent.
+Rollback|Rollback definitions specify how a changeset may be reversed. Test them and recognize that destructive data changes may require restoration instead.
+Contexts|Liquibase contexts select changesets for execution environments or purposes. Avoid using them to create undocumented production schema divergence.
+Labels|Liquibase labels provide another selection mechanism for changesets. Document selection expressions so deployment does not silently omit required changes.
+Expand-Contract|First add a compatible structure, migrate readers and writers, then remove the old structure. Separate phases allow mixed application versions during rollout.
+Backward-Compatible Changes|A compatible schema change keeps the previous application version working. Adding a required column without a safe default or backfill can break old writers.
+Zero-Downtime|Low-interruption migrations avoid long blocking operations and support mixed versions. Validate lock behavior and backfill in bounded batches on realistic data.
+Testcontainers|Disposable database containers test migrations against a real engine. Pin the image and exercise upgrade paths, constraints and representative data volumes.
+Faker|Synthetic-data generators create varied fixtures without copying production personal data. Seed randomness for reproducibility and include explicit edge cases.
+Data Faker|Data Faker supplies realistic-looking generated values for tests. Generated realism does not guarantee valid domain relationships, so construct those constraints explicitly.
+Snapshots|A test-data snapshot provides a repeatable starting dataset. Remove sensitive information and version it with the schema it expects.
+Forward-Only|Forward-only recovery applies a new corrective migration rather than reversing history. Keep old and new application versions compatible long enough to recover safely.
+Feature Flags|Feature flags can delay use of a new schema until migration completes. They cannot undo destructive database changes by themselves.
+Blue-Green DB|Running separate database environments complicates write synchronization and cutover. Define replication, data reconciliation and rollback before switching writers.
+Dev|Development databases should be reproducible from migrations and safe synthetic data. Avoid depending on one developer's manually edited schema.
+Test|Test environments need isolated data and the same migration chain as production. Resetting state must not conceal failures in real upgrade paths.
+Staging|Staging validates release behavior under production-like configuration and scale. Differences in extensions, permissions or data shape can invalidate migration confidence.
+Prod|Production migrations need backups, monitoring and a bounded execution plan. Separate schema deployment permissions from ordinary application access.
+DR|A disaster-recovery environment must restore both data and compatible schema/application versions. Test the recovery sequence rather than only copying backups.
+pg_dump|pg_dump creates logical PostgreSQL exports with selectable formats and scope. Verify restoration and remember that a single-database dump does not include every cluster-wide object.
+mysqldump|mysqldump exports MySQL schema and data logically. Consistency options and storage-engine behavior determine whether concurrent writes yield a coherent backup.
+PITR|Point-in-time recovery combines a base backup with retained transaction logs. Recovery is possible only within the available, valid log chain.
+@51-08
+Snapshots|Storage snapshots capture volume state under provider-specific consistency rules. Coordinate database consistency and test restoration instead of assuming every snapshot is application-consistent.
+@52
+Master-Slave|The legacy term describes primary-replica replication with one main writer. Replicas may lag, so route consistency-sensitive reads deliberately.
+Master-Master|Multi-writer replication accepts changes at multiple nodes. Conflicting writes require explicit resolution and can complicate uniqueness and ordering guarantees.
+Logical|Logical replication transmits data changes in a decoded form. It supports selective replication but needs explicit schema-change coordination.
+Physical|Physical replication copies storage-level changes and closely follows engine format. Version and platform compatibility constraints are generally tighter than logical replication.
+Streaming|Streaming replication continuously transfers changes to replicas. Monitor lag and distinguish received, flushed and applied positions when assessing recovery readiness.
+Range|Range sharding assigns key intervals to different shards. It supports locality but can create hot shards when new writes cluster at one end.
+Hash|Hash sharding spreads keys by a hash function. It balances many workloads but makes range scans and resharding more complex.
+Directory|Directory sharding uses a lookup service mapping keys or tenants to shards. The directory becomes critical infrastructure requiring consistent updates and availability.
+Geo|Geographic sharding places data near its primary users or required location. Cross-region queries and user relocation need explicit handling.
+Application vs DB-Level|Application sharding gives routing control but increases code responsibility. Database-managed sharding hides some mechanics while imposing engine-specific constraints.
+List|List partitioning assigns explicit key values to partitions. Define handling for new or unexpected values so inserts do not fail unexpectedly.
+Composite|Composite partitioning combines strategies, such as range then hash. It improves placement flexibility at the cost of more objects and operational complexity.
+Partition Pruning|Partition pruning skips partitions proven irrelevant to a query. Predicate shape, parameter handling and partition-key alignment affect whether pruning occurs.
+Full|A full backup captures the complete selected dataset at a consistent point. Test recovery time and include required configuration and metadata.
+Incremental|An incremental backup stores changes since a prior backup in its chain. Recovery depends on every required chain component remaining valid.
+Differential|A differential backup stores changes since the last full backup. It simplifies the restore chain compared with many incrementals but grows over time.
+PITR|Point-in-time recovery replays transaction logs from a base backup to a target. Preserve logs and verify the target time or transaction boundary carefully.
+WAL|PostgreSQL write-ahead logging records changes before affected data pages are considered durable. WAL supports crash recovery and replication under configured durability rules.
+Binlog|MySQL binary logs record events used for replication and recovery. Retention and format choices affect recoverability and downstream consumers.
+RPO|Recovery Point Objective states the acceptable amount of lost recent data. Backup and replication frequency must support that objective under realistic failures.
+RTO|Recovery Time Objective states how quickly service should be restored. Measure the whole recovery process, including detection, data restore and application validation.
+Multi-Region|Multi-region databases improve geographic resilience but add latency and conflict trade-offs. Define the write authority and behavior during inter-region partitions.
+Failover|Failover promotes or routes to a replacement database role. Prevent split-brain writes and verify client reconnection and replication catch-up.
+Chaos Drills|Database failure drills test detection, failover and restoration under controlled conditions. Limit blast radius and define stop conditions before injecting faults.
+PgBouncer|PgBouncer pools PostgreSQL connections with session or transaction modes. Transaction pooling changes assumptions about session state and prepared-statement support by configuration/version.
+ProxySQL|ProxySQL routes and pools supported database traffic. Query routing and failover rules must preserve transaction and consistency requirements.
+HikariCP|HikariCP pools connections within a Java application. Coordinate its limits with database-side proxies so multiple pooling layers do not obscure overload.
+Pool Sizing|Pool size should reflect database concurrency capacity and query duration. More connections can increase contention and reduce throughput.
+EXPLAIN ANALYZE|EXPLAIN ANALYZE executes a statement and reports observed plan behavior. Use safe transactions or nonproduction data when analyzing writes.
+Index Advisor|Index advisors propose indexes from observed or hypothetical workloads. Review write cost, redundancy and representative query behavior before applying suggestions.
+Statistics|Optimizer statistics summarize data distribution and cardinality. Stale or insufficient statistics can cause poor join order and access-path choices.
+VACUUM|PostgreSQL VACUUM reclaims reusable space from dead tuples and supports transaction-ID maintenance. It differs from rewriting a table to return all space to the operating system.
+Patroni|Patroni coordinates PostgreSQL high availability using a distributed configuration store. Quorum, fencing and client routing must work together to avoid split brain.
+Galera|Galera provides virtually synchronous replication for supported database variants. Certification conflicts and flow control affect write-heavy workloads.
+PostgreSQL HA|PostgreSQL high availability combines replication, failover coordination and client routing. Core replication alone does not define a complete automatic failover solution.
+MySQL Group Replication|Group Replication coordinates replicated MySQL members under configured modes. Understand quorum, consistency settings and client routing during membership changes.
+MongoDB Sharding|MongoDB distributes collection data using a shard key. Key choice controls write distribution, targeted queries and migration behavior.
+Cassandra|Cassandra distributes wide-column data with tunable consistency. Model tables around queries and understand partition size, tombstones and repair.
+DynamoDB|DynamoDB access patterns depend on partition/sort keys and secondary indexes. Avoid hot keys and choose read consistency explicitly where supported.
+ScyllaDB|ScyllaDB implements a distributed wide-column model with its own performance architecture. Query-driven modeling and partition discipline remain essential.
+Star Schema|A star schema connects a central fact table to descriptive dimensions. Define the fact grain first so joins and aggregates do not double-count measures.
+Snowflake|In warehouse design, a snowflake schema normalizes dimensions into related tables. The similarly named Snowflake platform is a separate product, so clarify the intended meaning.
+Redshift|Amazon Redshift is an analytical warehouse optimized for large scans and aggregations. Distribution and sort design differ from transactional database indexing.
+BigQuery|BigQuery provides managed analytical querying over large datasets. Partition pruning and selected columns help control scanned data and query cost.
+ClickHouse|ClickHouse is a column-oriented analytical database. Choose ordering and partitioning from query patterns and understand engine-specific update semantics.
+@52-03
+Range|Range partitioning groups rows by intervals such as dates within a logical table. It simplifies retention when complete old partitions can be removed.
+Hash|Hash partitioning distributes rows across a configured set of partitions. It balances keys but does not naturally support dropping one date range for retention.
+@53
+SaaS Models|A SaaS product serves tenants under shared operational ownership. Choose isolation and customization boundaries from data sensitivity, scale and support cost.
+Tenant Isolation|Tenant isolation prevents one tenant reading, changing or exhausting another's resources. Enforce it across storage, caches, jobs, exports and observability.
+Noisy Neighbor|A noisy neighbor consumes shared capacity and degrades other tenants. Apply per-tenant quotas, scheduling and visibility into resource usage.
+Shared DB / Shared Schema|Shared tables use tenant identifiers to separate rows. Every access path must enforce tenant scope, including joins, background jobs and administrative tools.
+Shared DB / Separate Schema|Separate schemas isolate namespaces within one database. They increase migration and connection-state complexity and still share database resources.
+Separate DB|A database per tenant offers stronger operational separation at greater cost. Automate provisioning, migrations, backups and tenant-aware routing.
+PostgreSQL RLS|Row-level security policies restrict visible or writable rows. Table-owner and privileged-role behavior must be understood so application connections do not bypass protection.
+Policies|Tenant policies define permitted reads and writes from trusted identity context. Test both USING and write-check behavior for relevant operations.
+Tenant Context|Tenant context must come from an authenticated, authorized mapping. Clear or reset pooled connection context so one request cannot inherit another tenant's identity.
+Subdomain|A subdomain can identify a tenant's requested workspace. Validate membership server-side; controlling a URL does not grant access to its tenant.
+Header|A tenant header selects context only after authorization checks. Never trust an arbitrary client-supplied tenant ID as proof of membership.
+JWT Claim|A verified token claim can carry tenant identity under a defined issuer contract. Validate audience and membership policy and handle users belonging to multiple tenants.
+Path|A path segment can name the tenant for an operation. Compare it with the authenticated user's authorized tenants before accessing data.
+Per-Tenant Partitions|Tenant partitions group data for management or locality. Large tenant counts and uneven sizes can make one partition per tenant impractical.
+Sharding by Tenant|Tenant-based sharding keeps a tenant's data together. Large tenants need a growth strategy so one customer does not outgrow a shard.
+Namespaced Keys|Cache keys must include trusted tenant identity and other result-affecting inputs. A missing namespace can expose one tenant's cached response to another.
+Redis DBs|Redis logical databases provide namespaces in supported modes, not strong security isolation. Cluster support differs, and shared memory or administrative access remains a concern.
+Cache Isolation|Cache isolation covers keys, permissions, quotas and invalidation. Test that identical resource IDs in different tenants never collide.
+Usage Tracking|Usage metering records billable events with stable identifiers and timestamps. Deduplicate retries and reconcile totals before producing invoices.
+Tiered Plans|Plan tiers map entitlements and limits to an explicit contract. Enforce limits server-side and define behavior when a tenant downgrades below current usage.
+Stripe Metering|Provider metering APIs report usage under a defined event and aggregation model. Validate current API contracts and reconcile retries, corrections and billing periods.
+Provisioning|Provisioning creates tenant identity, resources and initial permissions. Make steps resumable so partial failure does not leave an unusable or insecure tenant.
+Migrations|Tenant migrations need version tracking and bounded rollout across tenants. Stop or isolate failures instead of leaving unknown schema versions behind.
+Seeding|Seed only required tenant defaults and make the process idempotent. Never copy another tenant's private data as a convenient template.
+Offboarding|Offboarding revokes access and follows defined export, retention and deletion policies. Include backups, caches, search indexes and third-party integrations in the plan.
+Cross-Tenant Leaks|Cross-tenant leaks often arise from missing filters or shared cache keys. Defense in depth combines scoped repositories, database policies and adversarial isolation tests.
+Testing Isolation|Create at least two tenants with overlapping resource identifiers and test every access path. Include exports, background jobs and administrator impersonation flows.
+Auditing|Tenant audit records identify actor, tenant, action and outcome. Protect audit integrity and restrict who can inspect sensitive cross-tenant activity.

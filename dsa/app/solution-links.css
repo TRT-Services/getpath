@@ -1,0 +1,7 @@
+/* Keep learning actions readable when a worked solution is available. */
+#catalog-body .row-actions{flex-wrap:wrap;min-width:230px}
+#catalog-body .row-actions .solution-reference-link{background:var(--surface-soft)!important;color:var(--ink)!important}
+@media(max-width:900px){
+ #catalog-body .row-actions{min-width:0}
+ #catalog-body .row-actions:has(.solution-reference-link)>a[href*="leetcode.com/problems/"]{grid-column:auto}
+}

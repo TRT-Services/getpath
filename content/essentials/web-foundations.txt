@@ -1,0 +1,180 @@
+@00
+Empathize|Observe a learner doing a real task and ask about the last difficulty they encountered. Record evidence before proposing features; your preferences are not user research.
+Define|Turn observations into a specific problem: who struggles, during which task, and what improvement would count as success. Avoid defining the problem as a preferred implementation.
+Ideate|Generate several approaches to the same problem before selecting one. Compare constraints and expected benefit; a voting session alone does not validate an idea.
+Prototype|Build the cheapest representation that can test an assumption: a sketch for navigation or an interactive mockup for a checkout flow. Match fidelity to the question.
+Test|Give representative users a realistic task and observe completion, hesitation and errors. A successful demonstration by the designer is not evidence of independent usability.
+Double Diamond|Separate exploring the problem, defining it, exploring solutions and choosing a solution. Revisit earlier assumptions when research contradicts them rather than treating the stages as irreversible gates.
+Design Sprint|Time-box problem framing, solution sketching, selection, prototyping and user feedback. The result reduces uncertainty; it is not automatically a production-ready product.
+User Interviews|Ask open questions about actual behavior, such as how someone prepared for their last interview. Avoid leading questions that invite agreement with your proposed feature.
+Surveys|Use consistent questions to compare responses across a sample. Recruitment bias and ambiguous wording can distort results; percentages do not compensate for an unrepresentative sample.
+Personas|Summarize evidence-based user goals, constraints and behaviors. A useful persona informs a design choice; invented demographic detail adds little when it changes no requirement.
+Empathy Maps|Organize what users say, do, think and feel, distinguishing observations from hypotheses. Use gaps to plan research rather than presenting guesses as established facts.
+Journey Maps|Map stages of a user task, touchpoints and friction over time. A job application journey may span discovery, preparation, submission and follow-up across several tools.
+User Stories|Describe a user's goal and expected value, then add acceptance criteria. A story such as saving a bookmark needs observable behavior for reload, failure and account change.
+Sitemaps|Represent the hierarchy of destinations and content. A sitemap explains where material belongs; it does not show every interaction or the sequence a user follows.
+User Flows|Show the decisions and transitions needed to finish a task, including errors and cancellation. Compare the shortest successful route with likely recovery routes.
+Card Sorting|Ask participants to group content and, in open sorting, name the groups. Use recurring groupings to inform navigation; validate the resulting structure with retrieval tasks.
+Navigation Patterns|Choose navigation based on hierarchy, frequency and screen space. Keep labels stable and location visible; excessive menus can hide the next useful action.
+Low-Fidelity|Use rough layouts to examine structure cheaply. Omit visual polish when it distracts from questions about task order, information placement or missing states.
+Mid-Fidelity|Add consistent spacing, controls and interaction detail while keeping decoration limited. This helps test task flow without implying that the final visual design is settled.
+High-Fidelity|Represent typography, color, component states and realistic content closely enough to test visual behavior. High fidelity still does not establish performance or implementation feasibility.
+Sketching|Externalize several layouts quickly on paper or a simple canvas. Annotate intent and state changes; attractive drawings are less useful than clearly different alternatives.
+Crazy 8s|Sketch eight solution variations in a short session to escape the first obvious idea. Select promising assumptions for testing rather than combining every sketch into one crowded screen.
+Frames|Use frames as containers with dimensions, clipping and layout behavior. A phone frame can contain a scrolling page; a group alone does not express the same layout constraints.
+Auto Layout|Describe spacing, padding and sizing relationships so content changes can reflow. Test long labels and empty states instead of positioning every element with fixed coordinates.
+Constraints|Specify how an element responds when its parent resizes. Pinning to an edge and stretching between edges produce different results; verify narrow and wide containers.
+Components|Create reusable interface definitions and instances. Update the main component for shared behavior, while allowing only intentional instance overrides to prevent inconsistent copies.
+Variants|Represent related component states, such as primary/secondary and enabled/disabled. Prefer meaningful properties over a large collection of almost-identical detached components.
+Styles|Reuse visual properties such as typography and effects. Changing a shared style should express a system-wide decision rather than silently changing unrelated semantic roles.
+Design Tokens|Name design decisions such as surface color and spacing so tools and code can share intent. Semantic names like text-muted survive theme changes better than names tied only to a hex value.
+Component Sets|Group related component variants under shared properties. Keep the property combinations valid; a loading button and an icon-only button may require different accessibility details.
+Variables|Bind reusable values to properties and prototype behavior. A color variable can switch by mode; this design-tool binding is not a JavaScript variable declaration or assignment statement.
+Modes|Provide alternate values for a variable collection, such as light and dark themes. Check semantic contrast in each mode rather than merely reversing every color.
+Prototyping|Connect screens and states to demonstrate a task. Include back, cancel and error routes so the prototype tests recovery as well as the ideal path.
+Smart Animate|Animate matching layers between states to communicate continuity. Stable layer structure helps matching; animation should not obscure the task or ignore reduced-motion needs.
+Atomic Design|Organize interface pieces from small elements through composed sections and pages. The hierarchy supports reuse, but useful boundaries follow behavior and ownership rather than names alone.
+Tokens|Store reusable design values with semantic meaning and controlled changes. Separate foundational values from component-specific aliases to make theme updates predictable.
+Component Library|Maintain reusable controls with states, interaction contracts and accessibility behavior. A catalog of screenshots is incomplete without keyboard, loading, error and responsive specifications.
+Documentation|Record usage, states, constraints and examples for a component. Explain when not to use it; undocumented exceptions encourage teams to create inconsistent alternatives.
+Storybook|Render component examples in isolation for inspection and testing. Stories should cover meaningful states and edge cases, while integration tests still verify behavior in the full application.
+Clickable Prototypes|Link visible controls to simulated destinations and states. Make the prototype's supported tasks explicit; a clickable mockup does not demonstrate backend correctness.
+Micro-interactions|Use small feedback changes to show state, such as a saved indicator after confirmation. Do not show success before the underlying operation has actually succeeded.
+Transitions|Animate movement between states to preserve orientation. Keep duration and easing consistent, and provide a reduced-motion alternative for users who need it.
+User Testing|Observe representative people performing tasks without coaching the next click. Separate task success, errors and subjective feedback so visual preference does not hide usability failures.
+Dev Mode|Inspect design measurements, component information and assets for implementation. Generated snippets are starting points; developers still implement semantics, responsive rules and state behavior.
+Inspect|Read dimensions, spacing, colors and typography from the design. Identify relationships and tokens instead of copying coordinates that only fit one screenshot.
+Zeplin|Use a handoff workspace to communicate screens, assets and specifications. Keep it aligned with the authoritative design and code so outdated measurements do not become requirements.
+Specs|Specify dimensions, states, interactions and acceptance criteria that a developer can verify. Include behavior for long content, errors and unavailable data.
+Redlines|Annotate measurements and relationships on a design. Use them to explain constraints, not to imply that every viewport must retain identical pixel positions.
+Asset Export|Export images and vectors at appropriate sizes and formats. Preserve readable names, optimize file size and provide text alternatives where the image conveys meaning.
+Color Contrast (WCAG)|Evaluate foreground/background combinations under the relevant text or component criterion. Contrast depends on actual adjacent colors and states; color alone must not communicate meaning.
+Focus States|Make keyboard focus visibly distinguishable and keep it unobscured. A pointer hover effect does not replace focus feedback or establish a logical tab order.
+Touch Targets|Provide targets large enough to activate reliably, with spacing that reduces accidental taps. Check the applicable accessibility criterion and real device behavior, including crowded toolbars.
+Inclusive Design|Account for varied abilities, languages, devices and contexts from the beginning. Offer equivalent ways to complete essential tasks rather than treating accessibility as a final visual adjustment.
+Typography|Choose readable type sizes, line lengths and spacing with a clear heading hierarchy. Test zoom and long passages; decorative typography should not reduce comprehension.
+Color Theory|Use hue, lightness and saturation to establish relationships and emphasis. Verify contrast and meaning in each state instead of relying on color associations alone.
+Spacing|Use a consistent spacing scale to show grouping and separation. Related controls should read as a unit, while generous spacing must still fit small screens.
+Grid Systems|Align regions through shared columns and gaps. Let the grid adapt to content and viewport width; fixed desktop columns should not force horizontal scrolling on phones.
+Hierarchy|Make the primary task and most important information visually prominent through size, position and spacing. If every element is emphasized, none provides a useful starting point.
+Heuristics (Nielsen)|Inspect visibility of status, consistency, user control, error prevention and recovery alongside the other usability heuristics. Expert inspection identifies likely issues but does not replace user testing.
+Feedback|Describe the observed issue, its effect and supporting evidence. Separate a blocking usability problem from a stylistic preference so the team can prioritize changes.
+Iteration|Revise a design in response to evidence, then test the changed assumption. Keep a record of what changed and why so earlier mistakes are not repeatedly reintroduced.
+A/B Testing|Compare variants using a defined outcome and valid allocation. Account for sample size, experiment duration and guardrail metrics; a short-term click increase may harm task completion.
+@01
+Client-Server|A client requests a resource or operation and a server responds under a protocol. Validate requests at the server even when the browser already checks the form.
+DNS|Resolve names into records such as IP addresses. Caches and TTL influence propagation, so changing a record does not instantly update every resolver.
+HTTP/HTTPS|HTTP defines message semantics; HTTPS carries them over TLS. Transport protection does not replace authorization, safe input handling or application-level validation.
+HTTP/2|Multiplex HTTP streams over a connection and compress headers. Shared transport loss can still delay streams; protocol changes do not remove database or application processing time.
+HTTP/3 (QUIC)|Carry HTTP over QUIC streams with integrated transport security. Independent streams reduce cross-stream transport blocking, but bandwidth limits and server work still affect latency.
+TCP/IP|IP routes packets; TCP provides an ordered reliable byte stream over a connection. TCP preserves byte order, not application message boundaries, so protocols still need framing.
+Request-Response|Identify the method, target, headers and optional body, then interpret status, headers and response data. A successful status does not prove that the body has the expected schema.
+Status Codes|Use 2xx for successful outcomes, 3xx for redirection or validation, 4xx for client-side conditions and 5xx for server failures. Distinguish authentication, authorization and missing resources.
+CDN basics|Serve cacheable content from distributed edge locations to reduce origin load and travel distance. Define cache keys and invalidation carefully, especially when responses vary by user.
+Browser Architecture|A browser coordinates navigation, rendering, scripting, networking and storage across implementation-specific processes. Isolate a slow task by measuring its stage rather than assuming all work runs together.
+Rendering Engine|Turn document and style information into layout, painting and composited output. Repeated layout-affecting reads and writes can cause unnecessary work; batch changes where appropriate.
+V8|V8 executes JavaScript through parsing, interpretation and optimization strategies. It does not supply browser DOM APIs or Node filesystem APIs; the host provides those capabilities.
+Browser Storage|Choose cookies, Web Storage or IndexedDB according to size, access and security needs. Browser storage is origin-scoped and can be cleared; do not treat it as a permanent backup.
+DevTools|Inspect network requests, console errors, DOM/style state and performance traces. Reproduce the issue under relevant device and network conditions before interpreting one local measurement.
+Lighthouse|Run automated audits to identify performance, accessibility and other opportunities. A score reflects the tested configuration and does not replace real-user measurement or a complete accessibility review.
+Core Web Vitals|Use LCP for loading experience, INP for interaction responsiveness and CLS for visual stability. Evaluate field distributions; one fast local run does not describe all users.
+HTTPS/TLS|TLS authenticates the endpoint under a trust model and protects transport integrity and confidentiality. Verify certificates and never disable verification to hide deployment errors.
+CORS|Browser cross-origin response access follows server-declared permissions and sometimes a preflight. CORS is not authentication and does not prevent every cross-origin request from reaching the server.
+CSP|Restrict permitted resource and script sources with a Content Security Policy. Deploy a considered nonce/hash policy where appropriate; CSP complements safe output handling rather than replacing it.
+XSS|Untrusted data becomes executable content when inserted into an unsafe context. Prefer safe text insertion and context-aware encoding; an HTML text encoder is not a JavaScript or URL sanitizer.
+CSRF|A browser may attach ambient credentials to a forged request. Use appropriate anti-CSRF protections, cookie settings and origin checks; state-changing GET endpoints make prevention harder.
+SQL Injection|Building SQL by concatenating untrusted input can change query meaning. Bind values as parameters and allowlist dynamic identifiers; escaping alone is an unreliable general design.
+Same-Origin|An origin combines scheme, host and port. Browser restrictions depend on this tuple, so two subdomains or different ports can require cross-origin handling.
+OWASP Top 10|Use the current OWASP risk categories to structure application-security review. The list is an awareness guide, not an exhaustive test plan or a certification of safety.
+REST|Model resources and representations with consistent HTTP semantics and stateless requests. Use meaningful methods and status codes; JSON endpoints alone do not establish a RESTful design.
+GraphQL|Clients request selected fields through a typed schema resolved by the server. Bound query cost and enforce authorization at data access; one endpoint can still expose many expensive operations.
+gRPC|Define RPC services and messages, commonly with Protocol Buffers, then generate clients and servers. Set deadlines and compatibility rules; a network call still fails independently of a local method.
+WebSocket|Maintain a bidirectional connection after protocol negotiation. Define message schemas, authentication, reconnect behavior and backpressure rather than assuming a persistent connection guarantees delivery.
+SSE|Stream server-to-client events over HTTP using EventSource-compatible framing. Reconnection can use event IDs; bidirectional messaging requires another request channel or protocol.
+WebRTC|Support peer communication using signaling plus ICE connectivity discovery. STUN/TURN help traverse networks, and a relay may still be necessary when direct connectivity fails.
+Git Internals|Git stores content-addressed objects and references to commits. A branch is a movable reference, not a duplicate directory; commits form a graph of history.
+Branching|Create a separate reference for a line of work and integrate it deliberately. Keep branches focused and test the merged result, not only the isolated feature.
+Merge vs Rebase|Merge combines histories while retaining their topology; rebase replays commits onto another base and changes their identities. Coordinate before rewriting history that others already use.
+Cherry-pick|Apply a selected commit's change to another branch as a new commit. Check dependencies on earlier commits; a clean application does not prove the change works independently.
+Bisect|Narrow a regression between known good and bad commits using repeated tests. The test must be reproducible; flaky outcomes can identify the wrong boundary.
+Conventional Commits|Use structured commit messages to communicate change type and breaking behavior. Tooling may derive releases from them, but message format does not replace code review.
+Domain Registrar|A registrar manages domain registration and associated administrative settings. Registration, DNS hosting, certificates and application hosting are separate responsibilities even when one provider sells them together.
+DNS Records|A/AAAA identify addresses, CNAME aliases names, MX routes mail and TXT carries textual metadata. Respect record-specific rules and TTL when planning changes.
+SSL/TLS Certificates|A certificate binds an identity to a public key under an issuer's trust chain. Automate renewal and verify hostname matching; a valid certificate does not validate application content.
+CDN|Cache eligible representations near users and protect the origin from repeated reads. Avoid sharing personalized responses under a public cache key and plan purge/version behavior.
+Reverse Proxy|Accept client traffic and forward it to upstream services, often adding TLS termination, routing or limits. Trust forwarded headers only from configured proxies.
+@02
+Document Structure|Use a doctype, language, head metadata and body with meaningful landmarks. A consistent heading hierarchy helps navigation independently of the visual font size.
+Semantic Elements|Choose elements for meaning: button for an action, anchor for navigation, main for primary content. Styling a div does not give it native keyboard behavior.
+Metadata|Describe encoding, viewport, title and page meaning in the head. Metadata complements visible content; it should accurately describe the page rather than repeat unrelated keywords.
+SEO|Provide useful crawlable content, meaningful titles, canonical URLs and valid links. Technical accessibility to crawlers supports discovery but does not guarantee rankings.
+Open Graph|Supply title, description, URL and preview image metadata for link sharing. Use absolute public image URLs and ensure the preview represents the actual page.
+Input Types|Select types such as email, number or date to request useful browser controls and validation. Preserve labels and server validation because input behavior varies across browsers.
+Validation|Combine native constraints with clear error feedback and authoritative server checks. Keep user-entered values after failure and explain how to correct each invalid field.
+ARIA|Add accessible roles, states and relationships when native semantics are insufficient. ARIA changes accessibility information; it does not implement keyboard interaction or ordinary application behavior.
+File Uploads|Use file inputs and appropriate multipart handling, then validate size, type and authorization on the server. The filename and client-reported MIME type are untrusted input.
+FormData API|Collect successful named form controls or construct multipart entries programmatically. Unchecked checkboxes are normally absent; do not manually set a multipart boundary when the browser generates it.
+Audio|Provide controls and an appropriate text alternative for meaningful audio. Avoid unexpected autoplay and account for codec support, loading behavior and user preferences.
+Video|Use accessible controls, captions and relevant transcripts or descriptions. Choose suitable encodings and dimensions so media does not cause excessive transfer or layout shifts.
+Canvas|Draw pixels through script for charts, graphics or games. Canvas pixels do not inherently expose semantic controls or text, so provide accessible alternatives where needed.
+SVG|Represent vector shapes and text that scale without raster pixelation. Use an accessible name for meaningful graphics and treat externally supplied SVG markup as untrusted content.
+iframe|Embed another browsing context with an explicit title and appropriate permissions. Use sandbox restrictions where suitable; cross-origin frames do not expose unrestricted DOM access.
+Picture|Offer alternate image sources for art direction or formats while retaining an img fallback. Select sources by actual display needs rather than sending the largest asset everywhere.
+Source|Describe alternate media resources with type or media conditions inside compatible media elements. The browser chooses a supported candidate; provide a usable fallback.
+Web Components|Combine custom elements, optional shadow DOM and templates to define reusable browser-native components. Document properties, events and lifecycle rather than assuming framework conventions apply automatically.
+Shadow DOM|Encapsulate a DOM subtree and much of its styling. It is not a security boundary; accessibility relationships and theming still require deliberate design.
+Templates|Store inert markup in a template element and clone its content when needed. Cloning markup does not automatically attach event handlers or create unique IDs.
+Custom Elements|Register a custom element class with a valid hyphenated name and lifecycle callbacks. Handle connection and disconnection cleanly so listeners and resources do not leak.
+Web Storage|Store small string values with localStorage or sessionStorage. Operations are synchronous and can fail; do not keep secrets there merely because the values are not visible on screen.
+Drag & Drop|Provide data-transfer and drop behavior for appropriate tasks, with validation of dropped content. Offer keyboard and non-drag alternatives so the task remains usable without precise pointer movement.
+WCAG 2.2|Use the applicable success criteria to evaluate perceivability, operability, understandability and robustness. Automated checks cover only part of accessibility; include manual keyboard and assistive-technology testing.
+ARIA Roles|Expose the intended widget or landmark role when native HTML cannot express it. A custom role creates interaction expectations that the implementation must fulfill.
+Keyboard Nav|Ensure actions can be reached and operated in a logical order. Avoid positive tabindex shortcuts and keyboard traps; provide an obvious way to leave dialogs and composite widgets.
+Screen Readers|Expose useful names, roles, states and reading order through semantic markup. Test actual announcements; a visually correct interface may still have missing or confusing accessible information.
+Focus Management|Move focus only for a clear interaction reason, such as opening a dialog, and restore it appropriately on close. Preserve focus during ordinary background updates.
+Manifest|Describe an installable web app's identity, icons and display preferences. A manifest alone does not make resources available offline or guarantee that every browser offers installation.
+Service Workers|Run event-driven background logic that can intercept scoped requests. Version caches carefully and never indiscriminately cache private or authenticated responses.
+Offline|Choose which public resources remain useful without a network and provide clear unavailable states for the rest. Cached assets do not make a remote save API work offline automatically.
+Install Prompt|Offer installation only when supported and appropriate, usually after a user action. Browser eligibility and UI differ; keep the ordinary website fully usable without installation.
+@03
+Selectors|Match elements by type, class, attributes or relationships. Keep selectors understandable and avoid coupling component styling to a fragile deep DOM structure.
+Specificity|Compare selector weights after higher-priority cascade rules are considered. An ID selector can outweigh classes, but specificity alone does not explain origins, importance or layers.
+Box Model|An element has content, padding, border and margin. With border-box, declared width includes padding and border; margins remain outside and still affect available space.
+Units|Use rem for root-relative sizing, em for local font-relative values and percentages relative to the relevant containing dimension. Viewport units and intrinsic sizes have different reference rules.
+Variables|CSS custom properties participate in the cascade and can inherit. Define semantic tokens such as --surface and use var() fallbacks; they are not imperative JavaScript variables.
+Cascade|Resolve competing declarations by origin, importance, layers, specificity and order as applicable. Inspect the winning rule before increasing selector complexity or adding !important.
+Inheritance|Some properties receive computed values from a parent when no local value wins. Layout properties generally do not inherit automatically; use inherit only when that behavior is intended.
+Flexbox|Lay out items along a main axis with cross-axis alignment. Understand basis, growth and shrinkage; min-width: 0 often matters when a flex child contains long content.
+Grid|Arrange rows and columns with track sizing and placement rules. minmax(0, 1fr) can prevent intrinsic content from forcing a flexible track wider than its container.
+Positioning|Static, relative, absolute, fixed and sticky positioning establish different layout relationships. An absolutely positioned element leaves normal flow; its containing block must be understood.
+Multi-column|Flow continuous content into columns using column count, width and gap. Control breaks for headings and figures, and verify reading order rather than treating columns as independent layout containers.
+Container Queries|Adapt a component to an eligible ancestor container's size or supported style conditions. Declare the intended container and avoid assuming the viewport width describes the component's space.
+Subgrid|Let a nested grid align to tracks of its parent grid. This helps related rows or columns line up without duplicating track definitions in each component.
+Mobile-First|Start with a useful narrow layout and add complexity when space permits. Preserve essential actions at every width instead of hiding them to make a screenshot fit.
+Media Queries|Apply styles under conditions such as width, pointer capability or reduced motion. Choose breakpoints where content needs another arrangement, not solely from device brand names.
+Fluid Typography|Allow type size to vary within readable limits as available space changes. Test zoom and line length; scaling every dimension with viewport width can make small-screen text unusable.
+Clamp|clamp(minimum, preferred, maximum) bounds a responsive value. For example, a rem-based minimum with a viewport-sensitive preferred value can grow text without allowing extreme sizes.
+Container Units|Use container-relative units such as cqw for dimensions based on a query container. Understand which container is selected and the fallback behavior when no eligible container exists.
+Nesting|Group related CSS rules using supported nesting syntax while preserving clear selector meaning. Deep nesting can still produce complicated specificity and strong structural coupling.
+:has()|Select an element based on a matching relative selector, such as a field wrapper containing an invalid input. Keep the condition focused and account for the specificity of its arguments.
+:is()|Group selector alternatives without repeating surrounding structure. Its specificity follows the most specific argument, which can be surprising when one alternative contains an ID.
+:where()|Group alternatives with zero specificity contributed by the function and its arguments. This is useful for defaults that component styles should easily override.
+Layers|Establish an explicit order among groups of declarations. Normal and important declarations have different layer precedence behavior, so inspect the cascade before using layers as a blanket override.
+Logical Properties|Use inline/block directions, such as margin-inline-start, to adapt spacing to writing mode and direction. They express layout intent more broadly than always choosing left and right.
+aspect-ratio|Declare a preferred width-to-height relationship. Content and other sizing constraints still matter; reserve media space without assuming the ratio can override every fixed dimension.
+accent-color|Suggest the accent color of supported native controls. Preserve contrast and test browser behavior instead of assuming it fully restyles every control state.
+BEM|Name blocks, elements and modifiers consistently, such as card__title and card--selected. Naming clarifies ownership but does not itself isolate styles or enforce architecture.
+Tailwind|Compose styles with utility classes and a shared design configuration. Keep repeated component patterns organized, and ensure the build can discover the class names actually used.
+CSS Modules|Scope generated class names to reduce accidental collisions between modules. Global styles and inherited values still exist, so scoping does not remove the need for a design system.
+CSS-in-JS|Associate styles with component code using a library's compilation or runtime model. Evaluate server rendering, style ordering and runtime cost rather than treating all implementations as equivalent.
+Atomic CSS|Build interfaces from small single-purpose classes. Reuse can reduce repeated declarations, but maintain semantic component boundaries and readable conventions for complex states.
+Transitions|Interpolate supported property changes between states. Prefer properties that avoid expensive layout work when suitable, and preserve functionality when motion is reduced or unavailable.
+Keyframes|Define intermediate animation states with timing and repetition rules. Avoid animating indefinitely without purpose, and verify that interruption or completion leaves a valid interface state.
+Transform 3D|Transform elements in three dimensions using perspective and transform origins. Visual transformation does not change normal-flow geometry, so hit areas and clipping require testing.
+Scroll-Driven|Tie supported animation progress to scrolling or element visibility timelines. Provide a usable static presentation and respect motion preferences rather than requiring animation to reveal essential content.
+View Transitions|Animate a visual transition between document or application states where supported. Treat it as enhancement; navigation, focus and data correctness must work without the animation.
+CSS Houdini|Use supported lower-level CSS extension APIs for specialized rendering or typed properties. Support varies by API; keep a standard CSS fallback for essential presentation.
+Paint API|Register a paint worklet to draw a CSS image procedurally where supported. Keep drawing deterministic and efficient, and provide fallback backgrounds for unsupported browsers.
+Scroll Snap|Define preferred stopping positions in a scroll container. Choose mandatory snapping cautiously so large content remains reachable and users retain control over ordinary scrolling.
+Custom Properties|Reuse values through --name declarations and var() references, optionally with typed registration. Their cascade and inheritance behavior can drive themes without duplicated component stylesheets.
+color-mix()|Mix colors in an explicitly chosen color space. The space affects the result; validate resulting contrast rather than assuming a percentage mix preserves accessibility.

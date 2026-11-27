@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+ <rect width="1200" height="630" fill="#f7f8f7"/>
+ <g font-family="Arial, sans-serif" fill="#29352e">
+  <rect x="64" y="62" width="58" height="58" rx="16" fill="#edf2ee" stroke="#d5e0d8"/>
+  <path d="M80 103V88a8 8 0 0 1 16 0v7a5 5 0 0 0 10 0V79M80 103l26-24" fill="none" stroke="#526e60" stroke-width="5" stroke-linecap="round"/>
+  <text x="140" y="102" font-size="34" font-weight="700">Getpath</text>
+  <text x="64" y="232" font-size="54" font-weight="700">Build your skills.</text>
+  <text x="64" y="300" font-size="54" font-weight="700" fill="#526e60">Find your path.</text>
+  <text x="66" y="357" font-size="22" fill="#627168">Your syllabus, practice, and progress.</text>
+  <text x="66" y="392" font-size="22" fill="#627168">One connected learning journey.</text>
+  <text x="66" y="553" font-size="18" fill="#627168">learning.tecresearch.me</text>
+  <circle cx="899" cy="311" r="220" fill="none" stroke="#e0e7e2"/>
+  <circle cx="899" cy="311" r="163" fill="none" stroke="#e0e7e2"/>
+  <path d="M924 172C1115 172 1115 300 990 300M780 355C625 355 637 484 824 484" fill="none" stroke="#9aafa0" stroke-width="3" stroke-dasharray="9 12"/>
+  <rect x="684" y="115" width="384" height="106" rx="23" fill="#edf2ee" stroke="#c5d3c9"/>
+  <circle cx="728" cy="167" r="22" fill="#dbe7de"/><path d="m718 167 7 7 14-15" fill="none" stroke="#526e60" stroke-width="3"/>
+  <text x="766" y="160" font-size="24" font-weight="700">Full Stack Engineering</text><text x="766" y="190" font-size="16" fill="#627168">Learn the foundations</text>
+  <rect x="742" y="275" width="394" height="106" rx="23" fill="#f0eee7" stroke="#d7d3c4"/>
+  <circle cx="786" cy="328" r="22" fill="#e7e2d3"/><path d="m782 320-8 8 8 8m8-16 8 8-8 8" fill="none" stroke="#776c4e" stroke-width="3"/>
+  <text x="824" y="320" font-size="24" font-weight="700">Problem Solving</text><text x="824" y="350" font-size="16" fill="#627168">Put it into practice</text>
+  <rect x="684" y="435" width="394" height="106" rx="23" fill="#edf2ee" stroke="#c5d3c9"/>
+  <circle cx="728" cy="488" r="22" fill="#dbe7de"/><path d="m719 497 17-17m-14 0h14v14" fill="none" stroke="#526e60" stroke-width="3"/>
+  <text x="766" y="480" font-size="24" font-weight="700">Interview Workspace</text><text x="766" y="510" font-size="16" fill="#627168">Move forward with confidence</text>
+ </g>
+</svg>

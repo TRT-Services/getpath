@@ -1,0 +1,86 @@
+@Java Programming
+Data Types & Variables|Java variables hold primitive values or object references under static types. Local variables require definite assignment before use; fields receive default values.
+Control Flow|Conditions and loops control execution using boolean expressions. Check boundaries and ensure each loop path changes the state needed for termination.
+OOP Concepts|Object-oriented design combines state and behavior behind contracts. Encapsulation protects invariants while polymorphism lets implementations vary behind a common type.
+Arrays|Java arrays have fixed length and checked indexing. A multidimensional array is an array of references to arrays, so row lengths may differ.
+Strings|String objects are immutable and compare content with equals. StringBuilder efficiently assembles mutable text before producing a String.
+Exception Handling|Exceptions propagate to matching handlers and can trigger cleanup. Catch specific failures and preserve causes when translating them into domain errors.
+Multithreading|Threads share heap objects and need synchronization for conflicting mutable access. Correctness requires visibility and atomicity, not just avoiding simultaneous writes by chance.
+File I/O|Use explicit encodings and try-with-resources for file operations. Validate user-controlled paths and handle partial failures rather than assuming every read or write succeeds.
+ArrayList|ArrayList stores references in a resizable array. Indexed access is constant time; insertion or removal in the middle shifts later elements.
+LinkedList|Java LinkedList implements a doubly linked list and deque. Accessing an arbitrary index requires traversal, so it is not a general performance upgrade over ArrayList.
+Stack (ArrayDeque)|ArrayDeque supports stack operations without the legacy Stack class's design. push/pop/peek use one end, and null elements are not permitted.
+Queue & PriorityQueue|A FIFO queue processes arrival order; PriorityQueue processes comparator order. Iterating a PriorityQueue does not produce sorted order.
+ArrayDeque|ArrayDeque is a resizable double-ended queue useful for stacks and queues. It is not thread-safe and does not accept null elements.
+HashMap|HashMap associates keys with values using hashing. Keep keys' equality and hash behavior stable after insertion and do not assume iteration order.
+HashSet|HashSet stores unique elements according to equals/hashCode. Mutating fields used by those methods can make an element difficult to find or remove.
+TreeMap & TreeSet|TreeMap and TreeSet maintain sorted order with logarithmic basic operations. Comparator equality determines key uniqueness, so align it with intended identity.
+Stream API|Streams form lazy transformation pipelines terminated by operations such as collect or sum. Avoid stateful side effects and reuse of an already consumed stream.
+Comparable & Comparator|Comparable supplies natural order; Comparator supplies a chosen external order. Use comparison helpers rather than subtraction that may overflow.
+Primitive Reference|Primitive variables hold values; reference variables hold references or null. Java passes both by value when invoking methods.
+Type Casting|Widening numeric conversions are often implicit, while narrowing casts may lose information. Reference casts can fail at runtime when the object is incompatible.
+Wrapper Classes|Wrappers such as Integer represent primitive-like values as objects. They can be null and should be compared by value rather than assumed reference identity.
+AutoBoxing|Autoboxing and unboxing convert between primitives and wrappers. Unboxing null throws NullPointerException, and wrapper identity caching must not be used for value comparison.
+if-else switch|if handles boolean conditions; switch selects cases under supported Java syntax. Traditional switch statements can fall through unless control exits the case.
+for while do-while|for and while test before the body; do-while tests afterward. An empty input may therefore require different handling in a do-while loop.
+break continue return|break exits a loop or switch, continue advances the loop and return exits the method. Their scopes differ, especially inside nested loops.
+Labeled Loops|A labeled break or continue can target an enclosing loop. Use sparingly when it makes nested control flow clearer than flags or extracted methods.
+Encapsulation Inheritance|Encapsulation hides representation behind valid operations; inheritance specializes a parent contract. Inheriting fields is not a substitute for a coherent subtype relationship.
+Polymorphism Abstraction|Abstraction exposes essential operations; polymorphism selects an implementation through a shared type. Overridden instance methods dispatch using the runtime object's class.
+Interface Abstract Class|Interfaces define capabilities and can include default methods; abstract classes can hold instance state and constructors. Java classes have one superclass but can implement several interfaces.
+1D 2D Jagged|A one-dimensional array stores one sequence; a two-dimensional Java array stores row references. Jagged rows can have different lengths or be null.
+Arrays Class|java.util.Arrays provides utilities such as sort, binarySearch, equals and copyOf. Binary search requires compatible sorted input, and nested arrays need deep operations where appropriate.
+System.arraycopy|System.arraycopy copies an array region with overlap handling and runtime checks. Copying object arrays copies references rather than cloning each object.
+Cloning|Array clone creates a new array with copied elements. For nested arrays or object references, this is a shallow copy of the referenced objects.
+Immutable StringBuilder|String is immutable, while StringBuilder is mutable. Keep a builder local or synchronize access when multiple threads could modify it.
+String Pool|String literals and interned strings can share canonical instances. Use equals for content because separately created equal strings need not share identity.
+String Methods|String methods such as substring and replace return values without modifying the original. Java char positions are UTF-16 code units, not always complete Unicode characters.
+StringBuffer|StringBuffer synchronizes its individual methods, unlike StringBuilder. A sequence of several calls is not automatically one atomic business operation.
+try catch finally|try encloses risky work, catch handles selected exceptions and finally performs cleanup. Prefer try-with-resources for AutoCloseable resources.
+throw throws|throw raises a particular exception object; throws declares checked exceptions a method may propagate. A declaration does not itself throw anything.
+Custom Exception|A custom exception names a meaningful domain failure. Preserve the original cause and choose checked versus unchecked behavior based on caller recovery needs.
+Checked Unchecked|Checked exceptions must be caught or declared; RuntimeException subclasses are unchecked. Neither category guarantees that recovery is sensible at every layer.
+Thread Runnable|Thread represents execution and Runnable describes work without a result. Prefer managed executors when coordinating multiple tasks.
+synchronized|synchronized acquires a monitor and creates visibility guarantees across matching synchronization. Protect all accesses involved in the same shared-state invariant.
+wait notify|wait releases the monitor while waiting; notify signals a waiting thread without immediately releasing the lock. Always recheck the condition in a loop.
+ExecutorService|ExecutorService manages submitted tasks and worker resources. Shut it down deliberately and bound concurrency or queues to avoid overload.
+FileReader FileWriter|Character readers/writers decode or encode text with a chosen charset in supported constructors. Avoid platform-default encoding assumptions for portable files.
+BufferedReader|BufferedReader reduces underlying read calls and supports readLine. readLine removes line terminators and returns null at end of input.
+Scanner|Scanner parses tokens and values using delimiters and locale rules. It is convenient but can be slower than buffered parsing for large coding-problem inputs.
+NIO|NIO provides buffers, channels and modern path/file APIs. Nonblocking behavior depends on the selected channel and configuration, not merely using the NIO package.
+add get remove|ArrayList add appends, get indexes and remove has index/value overloads. For Integer lists, remove(1) removes index 1, not necessarily the value 1.
+Dynamic Resizing 1.5x|Some OpenJDK ArrayList implementations commonly grow by roughly 1.5 times. This is an implementation detail, not a portable API guarantee.
+ensureCapacity|ensureCapacity requests sufficient ArrayList backing capacity before growth. It does not change size or make new indexes valid.
+Iterators|Iterators traverse collections and may support removal through their own API. Fail-fast behavior detects some concurrent modifications but is not a thread-safety guarantee.
+Doubly Linked List|LinkedList nodes connect to previous and next nodes. Removing a known iterator position avoids an additional index search, but finding the position still costs traversal.
+addFirst addLast|Deque methods addFirst and addLast insert at opposite ends. Choose a consistent end convention for stack or queue behavior.
+Deque Operations|A Deque provides both exception-throwing and sentinel-returning operation families. poll/peek are useful when emptiness is expected rather than exceptional.
+LIFO push pop peek|push adds at the stack end, pop removes it and peek observes it. Check the collection's empty-case behavior before using the result.
+ArrayDeque preferred|ArrayDeque is generally a suitable nonconcurrent stack implementation. It avoids legacy Stack's inheritance and supports efficient end operations.
+Legacy Stack|java.util.Stack extends Vector and exposes older synchronized collection behavior. Deque is usually the clearer abstraction for new stack code.
+FIFO LinkedList|LinkedList can implement FIFO using offer and poll. ArrayDeque is often a simpler alternative when nulls and linked-node behavior are unnecessary.
+MinHeap Default|Java PriorityQueue returns the least element under natural ordering by default. Its iterator order is unspecified relative to sorted priority order.
+MaxHeap Reverse|Use a reverse comparator to place the greatest element at a PriorityQueue's head. Avoid subtracting values inside a comparator because overflow can reverse ordering.
+Custom Comparator|A Comparator must provide a consistent ordering contract. Compose keys with comparing and thenComparing and handle nulls explicitly when allowed.
+Double-Ended Queue|A double-ended queue supports insertion and removal at both ends. It can model BFS queues, DFS stacks or monotonic windows.
+push pop offer poll|push/pop use stack semantics at one end; offer/poll commonly use FIFO semantics. Mixing conventions accidentally changes processing order.
+Stack+Queue Combo|ArrayDeque supports both stack and queue interfaces, but one algorithm should define its ordering clearly. Method availability does not make the two behaviors interchangeable.
+put get containsKey|put associates a value, get retrieves it and containsKey distinguishes absence from a stored null. Choose maps without nulls when that ambiguity is unnecessary.
+Load Factor 0.75|HashMap's usual default load factor is 0.75, balancing space and lookup cost. Initial capacity and resizing still depend on the implementation and constructor choices.
+Red-Black Tree Collision|Modern OpenJDK HashMap can treeify sufficiently large collision buckets under additional capacity conditions. Do not rely on exact thresholds as a public contract.
+Internal Working|HashMap hashes keys into buckets, then checks equality within the bucket. Resizing redistributes entries, and mutable keys can invalidate lookup assumptions.
+add contains remove|HashSet add reports whether a new element was inserted; contains and remove use equality and hashing. Equal objects must have equal hash codes.
+LinkedHashSet|LinkedHashSet preserves defined encounter order while providing set uniqueness. It adds ordering overhead compared with an unordered HashSet.
+Backed by HashMap|HashSet implementations commonly store elements as keys in an internal map. This explains the same equals/hashCode requirements without making internal fields part of the API.
+Sorted Key Order|TreeMap orders keys by natural order or a supplied comparator. Ordering equivalence determines whether a new put replaces an existing mapping.
+Red-Black Tree|TreeMap uses a balanced red-black tree to maintain logarithmic operations. The public behavior is sorted navigation, not access to the tree's internal nodes.
+floorKey ceilingKey|floorKey finds the greatest key ≤ a target; ceilingKey the least key ≥ it. Both can return null when no qualifying key exists.
+NavigableMap|NavigableMap supports nearest-key queries and bounded views. Range views are backed by the map, so mutations and boundary restrictions remain connected.
+filter map reduce|filter selects elements, map transforms them and reduce combines them. A parallel reduction needs an associative operation and a compatible identity.
+collect forEach|collect builds a result through a collector; forEach performs actions. Prefer collection over mutating an external list from a parallel stream.
+IntStream LongStream|Primitive streams avoid boxing for numeric pipelines and provide sum and summary operations. Choose long when int arithmetic could overflow.
+Parallel Stream|Parallel streams split suitable work across a shared execution framework. Blocking operations, small inputs and mutable side effects can make them slower or incorrect.
+Natural Ordering|Comparable defines a type's natural order. Keep compareTo consistent with equality when sorted collections must preserve ordinary uniqueness expectations.
+Custom Ordering|A Comparator supplies an alternative order without changing the class. Explicitly choose ascending, descending and null placement for each field.
+Lambda Comparator|A lambda comparator returns a negative, zero or positive result for ordering. Use Integer.compare or Comparator helpers instead of arithmetic subtraction.
+thenComparing|thenComparing adds a tie-breaker used when the earlier comparison is equal. Add a stable unique key when deterministic total ordering is required.

@@ -1,0 +1,186 @@
+@Quantitative Aptitude
+Number System & Types|Classify numbers before applying operations: integers include negatives, while rational numbers are fractions of integers. In 352, the digit 5 contributes 5×10=50.
+Divisibility Rules|Divisibility tests replace full division with equivalent remainder checks. A number is divisible by 6 only when it is divisible by both 2 and 3.
+LCM & HCF|HCF is the greatest shared divisor; LCM is the smallest positive shared multiple. For 12 and 18 they are 6 and 36, respectively.
+Simplification & BODMAS|Evaluate grouped expressions, powers, then multiplication/division and addition/subtraction left to right within each priority. Thus 12÷3×2=8, not 2.
+Surds & Indices|A surd retains an irrational root exactly, such as √2. Exponent laws simplify compatible bases: a³×a²=a⁵; watch domain restrictions for roots and negative powers.
+Unit Digit & Last Digits|Last digits depend on residues modulo 10, 100 or another power of ten. Powers often repeat; 2ⁿ has unit digits 2,4,8,6 cyclically.
+Factors & Multiples|Factors divide a number exactly; multiples are integer products of it. Prime factorization organizes divisor counts and common-factor calculations.
+Percentage|A percentage is a fraction with denominator 100. Increasing 80 by 25% gives 80×1.25=100; reversing the increase requires dividing by 1.25.
+Profit & Loss|Profit equals selling price minus cost price. Profit percentage normally uses cost price, so buying at 80 and selling at 100 gives 25% profit.
+Simple & Compound Interest|Simple interest adds interest on the original principal; compound interest also earns interest on accumulated interest. Keep rate and time periods consistent.
+Ratio & Proportion|A ratio compares quantities in the same units. If a:b=2:3 and a+b=25, one ratio unit is 5, giving a=10 and b=15.
+Partnership|When profit follows capital-time contribution, multiply each investment by its active duration. Investments of 100 for 12 months and 200 for 3 months share profit 2:1.
+Time & Work|Represent work rates as fractions of one job per unit time. Workers taking 6 and 3 days have combined rate 1/6+1/3=1/2, so together take 2 days.
+Pipes & Cisterns|Treat filling rates as positive and draining rates as negative. A 4-hour inlet and 12-hour outlet together fill at 1/4−1/12=1/6 tank per hour.
+Time Speed Distance|Distance=speed×time when speed is constant. Convert units before combining values; 36 km/h equals 10 m/s.
+Trains Boats Streams|Use relative speed for crossing and boat speed±stream speed for downstream/upstream travel. A train crossing a platform covers train length plus platform length.
+Average|Arithmetic mean is total divided by count. Adding an observation changes both; the mean of 4,6,8 is 6, but adding 14 makes it 8.
+Mixture & Alligation|Mixture concentration is a weighted average by quantity. Equal quantities at 20% and 40% concentration produce 30%, assuming compatible units and additive quantities.
+Ages Problems|Age differences remain constant as time passes, while ratios change. Translate “five years ago” into subtracting five from every person's current age.
+Permutation & Combination|Permutations count ordered selections; combinations ignore order. Choosing 2 of 5 gives 10 combinations but 20 ordered arrangements.
+Probability|For equally likely outcomes, probability is favorable outcomes divided by total outcomes. Independence must be established before multiplying unconditional probabilities.
+Mensuration 2D|Plane measurement distinguishes perimeter from area. A 3×4 rectangle has perimeter 14 units and area 12 square units.
+Mensuration 3D|Solid measurement distinguishes surface area from volume. A cube of side 3 has volume 27 cubic units and total surface area 54 square units.
+Trigonometry|In a right triangle, sine=opposite/hypotenuse, cosine=adjacent/hypotenuse and tangent=opposite/adjacent. Match the sides to the selected angle.
+Progression AP GP HP|An AP has constant difference, a GP constant ratio and an HP has reciprocals in AP. Identify the governing relationship before selecting a formula.
+Calendar|Day calculations reduce elapsed days modulo 7. Include leap-day rules and count the interval consistently to avoid an off-by-one weekday.
+Clock|The minute hand moves 6° per minute and the hour hand 0.5°. Their relative speed is 5.5° per minute, so the hour hand cannot be treated as stationary.
+Data Interpretation|Read units, totals and labels before calculating chart ratios. Distinguish a percentage-point change from a percentage change in the underlying value.
+Set Theory & Venn Diagram|Sets represent membership without duplicates. For two finite sets, |A∪B|=|A|+|B|−|A∩B| because shared elements were counted twice.
+Logarithm|log_b(x)=y means bʸ=x, with b>0, b≠1 and x>0 in real arithmetic. Logarithms convert products into sums, not sums into sums.
+Types of Numbers|Natural, integer, rational and real sets describe increasingly broad number domains. State whether the chosen convention includes zero among natural numbers.
+Natural numbers|Natural numbers count discrete quantities, commonly 1,2,3,...; some conventions include 0. Declare the convention when an endpoint matters.
+Whole numbers|Whole numbers are 0,1,2,3,... in the usual aptitude convention. They exclude negative numbers and noninteger fractions.
+Integers|Integers include negative whole values, zero and positive whole values. Division of integers need not produce an integer: 3÷2=1.5.
+Rational numbers|A rational number equals p/q for integers p and nonzero q. Its decimal expansion terminates or eventually repeats, as 1/3=0.333....
+Irrational numbers|An irrational real number cannot be expressed as an integer fraction. √2 and π have nonterminating, nonrepeating decimal expansions.
+Prime numbers|A prime is an integer greater than 1 with exactly two positive divisors. The number 1 is not prime, and 2 is the only even prime.
+Composite numbers|A composite integer greater than 1 has a positive divisor besides 1 and itself. For example, 12=2²×3 is composite.
+Even and odd numbers|Even integers are 2k and odd integers are 2k+1 for integer k. Odd+odd is even, while odd×odd is odd.
+Even numbers|An even integer is divisible by 2, including zero and negative even integers. Its decimal unit digit is 0,2,4,6 or 8.
+Odd numbers|An odd integer has form 2k+1. Adding or subtracting an even integer preserves oddness.
+Base Conversion|In base b, digits weight powers of b. The binary number 1011 equals 1×8+0×4+1×2+1=11 in decimal.
+Decimal to binary|Repeatedly divide a nonnegative integer by 2 and read remainders backward. For 13 the remainders yield 1101₂.
+Binary to decimal|Multiply each binary digit by its positional power of 2 and sum. Thus 10110₂=16+4+2=22.
+Decimal to octal|Repeated division by 8 produces octal digits in reverse order. Decimal 83 becomes 123₈ because 1×64+2×8+3=83.
+Octal to decimal|Octal digits range from 0 to 7 and weight powers of 8. Thus 157₈=64+40+7=111.
+Decimal to hexadecimal|Repeated division by 16 gives digits 0–9 and A–F. Decimal 254 becomes FE₁₆ because 15×16+14=254.
+Hexadecimal to decimal|Interpret A through F as 10 through 15 and sum positional values. Thus 2A₁₆=2×16+10=42.
+Roman Numerals|Roman numerals use symbols and controlled additive/subtractive rules rather than positional zero. Standard modern notation writes 49 as XLIX, not IL.
+Roman numeral symbols|The main symbols are I=1, V=5, X=10, L=50, C=100, D=500 and M=1000. Their order determines addition or permitted subtraction.
+Additive notation|In additive Roman notation, descending symbols contribute their values. VIII=5+1+1+1=8.
+Subtractive notation|Standard subtractive pairs include IV, IX, XL, XC, CD and CM. Subtract only permitted pairs rather than any smaller symbol before a larger one.
+Roman to decimal conversion|Add ordinary symbols and subtract the smaller value in a valid subtractive pair. MCM=1000+(1000−100)=1900.
+Decimal to Roman conversion|Choose descending standard values including subtractive pairs and emit them greedily. For 944, use CM+XL+IV to obtain CMXLIV.
+Place Value|A digit's contribution equals its face value times its positional weight. In 407, 4 contributes 400 while 0 contributes zero tens.
+Face value|Face value is the digit itself, independent of position. The digit 7 has face value 7 in both 70 and 507.
+Place value in whole numbers|Positions left of the decimal point represent units, tens, hundreds and successive powers of ten. Moving one position left multiplies weight by 10.
+Place value in decimals|Positions right of the decimal point represent tenths, hundredths and smaller powers. In 0.37, 3 contributes 0.3 and 7 contributes 0.07.
+Divisibility by 2-20|Use prime factors and small tests: 4 checks the last two digits, 8 the last three, 3 and 9 the digit sum. For coprime factors, combine their tests.
+Divisibility by 7 11 13|For 7, subtract twice the last digit from the rest; for 13, add four times it. For 11, use the alternating digit sum; repeat as needed.
+Remainder Theorem|Integer remainder problems use modular arithmetic; polynomial division uses f(a) as the remainder on division by x−a. Identify which theorem the question intends.
+Euclidean Algorithm|Repeatedly replace (a,b) with (b,a mod b) until b=0. For 48 and 18: (18,12),(12,6),(6,0), so HCF=6.
+LCM×HCF=Product|For two positive integers a,b, lcm(a,b)×gcd(a,b)=ab. This identity does not extend unchanged to three or more integers.
+Applications in Problems|Use HCF for the largest equal grouping size and LCM for the next shared repeating event. Bells every 6 and 8 minutes coincide every 24 minutes.
+BODMAS Rule|Brackets and powers precede multiplication/division, which precede addition/subtraction. Operations at the same precedence are evaluated left to right.
+VBODMAS|The V denotes a vinculum, a grouping bar in some aptitude notation. Treat its covered expression as grouped before applying ordinary operation precedence.
+Continued Fractions|A continued fraction nests reciprocals, such as 1+1/(2+1/3)=10/7. Evaluate from the deepest denominator outward.
+Decimal Fractions|A terminating decimal is a fraction over a power of ten: 0.375=375/1000=3/8. Align decimal places when adding or subtracting.
+Laws of Exponents|For compatible nonzero bases, aᵐaⁿ=aᵐ⁺ⁿ and aᵐ/aⁿ=aᵐ⁻ⁿ. Fractional powers require domain care for negative bases in real arithmetic.
+Rationalization|Multiply numerator and denominator by a suitable radical or conjugate. For example, 1/(√3+1)=(√3−1)/2.
+Square Root Cube Root|A square root squares to the input; a cube root cubes to it. The principal √9 is 3, while solutions of x²=9 are ±3.
+Square roots|The principal square root is nonnegative for nonnegative real inputs. Factor perfect squares: √72=√(36×2)=6√2.
+Cube roots|Real cube roots preserve sign, so ∛(−8)=−2. Factor perfect cubes: ∛54=3∛2.
+Cyclicity Table|Unit digits of powers repeat in cycles, often of length 1,2 or 4. For 7⁶, reduce exponent 6 modulo 4 and use the second digit, 9.
+Last Two Digits|Compute modulo 100 to retain the final two decimal digits. Repeated squaring avoids constructing enormous powers.
+Remainder Patterns|If a≡r mod m, powers and products may use r before reduction. Keep the modulus fixed and do not divide residues without a valid inverse.
+Prime Factorization|Express a positive integer as a product of prime powers. For 360=2³×3²×5, the exponents support divisor and LCM/HCF calculations.
+Number of Factors|If n=p₁ᵃ¹...pₖᵃᵏ, its positive divisor count is ∏(aᵢ+1). Thus 12=2²×3 has 3×2=6 positive divisors.
+Sum of Factors|The positive divisor sum is ∏(1+p+...+pᵃ) over prime powers. For 12, (1+2+4)(1+3)=28.
+Product of Factors|Pair each positive divisor d with n/d. If there are τ(n) divisors, their product is n raised to τ(n)/2, with a square-root middle divisor when needed.
+% Change Formula|Percentage change=(new−old)/old×100 for nonzero old value. A change from 40 to 50 is 25%, not 10%.
+Successive Percentage|Successive changes multiply factors. A 20% increase followed by 20% decrease gives 1.2×0.8=0.96, a net 4% decrease.
+Population Growth|With a constant per-period growth rate r, population after n periods is P(1+r)ⁿ. Use r as a fraction and match the period to the rate.
+Election Based|Translate votes into fractions of the relevant total, accounting for turnout and invalid ballots. A majority margin is the difference between candidates' vote totals.
+CP SP MP Discount|Cost price determines profit, marked price determines a stated discount and selling price is the actual sale amount. Keep their percentage bases distinct.
+Cost price|Cost price is the acquisition or production amount used as the usual profit-percentage base. Include stated expenses when the problem defines them as part of cost.
+Selling price|Selling price is the amount received for the item. SP=CP×(1+profit rate) or CP×(1−loss rate).
+Marked price|Marked price is the advertised amount before discount. A 20% discount on 250 gives a selling price of 200.
+Discount|Discount percentage normally uses marked price as its base. Discount=(MP−SP)/MP×100 when MP is nonzero.
+Dishonest Shopkeeper|Compare money charged with the actual quantity delivered and actual cost. Charging for 1 kg while giving 800 g at cost-rate pricing yields 25% profit.
+False Weight|A false-weight problem changes effective quantity per payment. Compute revenue and cost for the same actual quantity instead of subtracting weight percentages blindly.
+Successive Discount|Discounts of a and b combine as 1−(1−a)(1−b). Two 10% discounts produce a 19% total discount.
+SI Formula|Simple interest I=Prt when r is a decimal annual rate and t is years. For P=1000,r=0.05,t=2, interest is 100.
+CI Half-Yearly Quarterly|For m equal compoundings per year at nominal annual rate r, amount=P(1+r/m)^(mt). Divide the rate and multiply the number of periods together.
+Annual compounding|Annual compounding applies the yearly rate once per year. At 10%, 100 grows to 121 after two years.
+Half-yearly compounding|Half-yearly compounding uses two periods per year. A nominal 10% annual rate becomes 5% per half-year, giving 110.25 from 100 in one year.
+Quarterly compounding|Quarterly compounding uses four periods per year. Apply one quarter of the nominal annual rate each quarter, not the full yearly rate.
+Difference SI-CI|For two years at annual decimal rate r, compound interest exceeds simple interest by Pr². The shortcut changes for other periods or compounding conventions.
+Installments|Value each installment at a common time using the stated interest convention. Under compound discounting, present value of payment A after n periods is A/(1+r)ⁿ.
+Duplicate Triplicate Ratio|The duplicate ratio of a:b is a²:b² and the triplicate ratio is a³:b³. These terms refer to powers, not adding or multiplying both terms by 2 or 3.
+Third Fourth Proportional|A third proportional satisfies a:b=b:c; a fourth satisfies a:b=c:d. Cross-multiply to solve instead of memorizing an ambiguous ordering.
+Third proportional|From a:b=b:c, c=b²/a for nonzero a. For 4 and 6, the third proportional is 9.
+Fourth proportional|From a:b=c:d, d=bc/a for nonzero a. For 2,3,8, the fourth proportional is 12.
+Coins Based Problems|Multiply each coin count by its denomination to obtain value. A ratio of coin counts is not automatically the same ratio as their monetary values.
+Income Expenditure|Savings equal income minus expenditure. Express each quantity on a common base before combining ratios or percentage changes.
+Active Sleeping Partner|An active partner may receive an agreed salary before residual profit sharing; a sleeping partner contributes capital without active work. Follow the stated agreement.
+Active partner|An active partner works in the business. If compensation is specified, deduct it as directed before dividing remaining profit by the agreed capital-time ratio.
+Sleeping partner|A sleeping partner supplies capital without active management in the problem model. Profit share still depends on the stated agreement, not an assumed penalty for inactivity.
+Investment Time Ratio|Under proportional partnership sharing, contribution is capital×duration. Convert all durations to the same unit before forming the ratio.
+Profit Sharing|Divide distributable profit by total ratio units and multiply by each partner's units. For ratio 2:3 and profit 1000, shares are 400 and 600.
+Work Efficiency|Efficiency is work completed per unit time. If A is twice as efficient as B, A takes half as long for the same job.
+Chain Rule|Combined proportion problems multiply direct factors and invert inverse factors. More workers reduce time only when their productivity and work conditions remain unchanged.
+Alternate Days|For alternating workers, compute complete cycles first and then the remaining fractional day. The final worker may finish before the full cycle ends.
+Men Women Children|Convert worker types into a common productivity unit using given equivalences. Do not assume equal rates or stereotypes about productivity without supplied ratios.
+Inlet Outlet Pipe|Add filling rates and subtract emptying rates under a constant-rate model. A nonpositive net rate cannot fill an initially nonfull tank.
+Inlet pipe rates|An inlet filling one tank in t hours contributes +1/t tank per hour. Two independent inlets add their rates.
+Outlet pipe rates|An outlet emptying one full tank in t hours contributes −1/t tank per hour under the model. It cannot remove water from an empty tank.
+Tank Filling Emptying|Track net rate separately for intervals when different pipes are open. Capacity bounds stop filling at full and draining at empty.
+Leakage Problems|Subtract the observed net fill rate from the inlet's rate to find leakage. If filling changes from 4 to 6 hours, leak rate is 1/4−1/6=1/12.
+Relative Speed|For opposite directions add speeds; for the same direction use their difference. This describes separation change along the same line.
+Average Speed|Average speed is total distance divided by total time. Equal distances at 30 and 60 km/h average 40 km/h, not 45.
+Meeting Time|For initial separation d and positive closing speed v, meeting time is d/v. Account for different start times before applying the formula.
+Overtaking|Overtaking uses speed difference and the distance needed to clear the object. Two trains require covering the sum of their lengths relative to one another.
+Train Crossing Platform|A train fully crossing a platform travels its own length plus platform length. Divide that distance by speed after matching units.
+Boat Upstream Downstream|For still-water speed b and stream speed s, downstream=b+s and upstream=b−s. Upstream progress requires b>s.
+Upstream speed|Upstream speed equals boat speed in still water minus current speed. Use this lower speed when converting upstream distance to time.
+Downstream speed|Downstream speed equals still-water boat speed plus current speed. From upstream u and downstream d, boat speed=(d+u)/2.
+Races Games|Translate head starts into distance or time advantages before comparing finish times. A lead measured at one runner's finish does not imply equal remaining times.
+Weighted Average|Weighted mean=Σ(weight×value)/Σweight. Class averages must be weighted by class sizes, not averaged equally unless sizes match.
+Mean Median Mode|Mean uses every value, median is the middle ordered value and mode is the most frequent. They answer different questions and react differently to outliers.
+Mean|Arithmetic mean equals sum/count. If n observations have mean a, their total is na, which simplifies replacement and combined-average problems.
+Median|Sort values and select the middle; for an even count, average the two middle values. Median is less affected by extreme values than the mean.
+Mode|Mode is a most frequent value. A dataset can have several modes or no uniquely most frequent value.
+Cricket Batting Average|The conventional batting average divides runs by dismissals, not simply innings. Aptitude questions may specify a simplified model, so read the denominator carefully.
+Replacement|Replacing one of n values changes the mean by (new−old)/n. Thus replacing 10 by 25 among 5 observations raises the mean by 3.
+Alligation Rule|For concentrations low<Ltarget<high, low-quantity:high-quantity=(high−target):(target−low). It follows from the weighted-average equation.
+Replacement Formula|Replacing fraction x of a well-mixed container with pure diluent leaves fraction (1−x)ⁿ of the original after n identical operations. Mixing and constant volume are required assumptions.
+Milk Water Problems|Track the amount of milk and total volume separately. Adding water lowers concentration but does not change milk quantity; withdrawing a mixed portion removes both proportionally.
+Profit on Mixture|Compute the mixture's weighted unit cost before comparing its selling price. Selling price based on one ingredient's price can create misleading shortcuts.
+Present Past Future Age|If current age is x, age t years ago is x−t and after t years is x+t. Apply the same time shift to every person.
+Ratio Based|Age ratios at different times produce equations with a shared time shift. The difference in ages remains fixed even when the ratio changes.
+Equation Method|Assign variables to present ages and translate each statement exactly. Solve the equations and check ages are physically possible at the stated times.
+nPr nCr Formula|For distinct objects without replacement, nPr=n!/(n−r)! and nCr=n!/[r!(n−r)!]. The difference is whether selection order matters.
+Circular Permutations|For n distinct objects around an unlabeled circle, rotations are equivalent, giving (n−1)!. Reflections are equivalent only when the problem explicitly says so.
+Combinations with Repetition|Choosing r indistinguishable selections among n categories with repetition gives C(n+r−1,r). This assumes no upper bounds on category counts.
+Rank of Word|Lexicographic rank counts valid arrangements beginning with smaller available letters at each position. Divide by repeated-letter factorials when letters repeat.
+Coin Dice Cards|Build the sample space from the stated fair or biased objects. Two fair dice have 36 ordered outcomes; sums are not equally likely.
+Conditional Probability|P(A given B)=P(A∩B)/P(B) when P(B)>0. Restrict the sample space to B before counting favorable outcomes.
+Bayes Theorem|Bayes' rule reverses conditioning using P(A given B)=P(B given A)P(A)/P(B). Include base rates; a high test accuracy alone does not determine posterior probability.
+Addition Multiplication Rules|P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B given A). Independence permits replacing the conditional probability with P(B).
+Triangle Circle Square|Triangle area=bh/2, circle area=πr² and square area=s². Circle circumference is 2πr, which has length units rather than area units.
+Rectangle Parallelogram|Rectangle area=length×width; parallelogram area=base×perpendicular height. A slanted side is not necessarily the height.
+Rhombus Trapezium|Rhombus area=half the product of diagonals. A trapezium with parallel sides a,b and height h has area (a+b)h/2 under that naming convention.
+Polygon Area|Split a polygon into nonoverlapping triangles or use the shoelace formula for ordered coordinates. Self-intersecting vertices require additional interpretation.
+Cube Cuboid Sphere|Volumes are s³ for a cube, lwh for a cuboid and 4πr³/3 for a sphere. Keep dimensions in one unit before multiplying.
+Cylinder Cone Frustum|Cylinder volume=πr²h; cone volume=πr²h/3; circular frustum volume=πh(R²+Rr+r²)/3. Height is perpendicular, not slant length.
+Prism Pyramid|A prism has volume base area×height; a pyramid has one third of that. The height is measured perpendicular to the base.
+Hemisphere|A hemisphere has volume 2πr³/3, curved area 2πr² and total area 3πr² including its circular base.
+Sin Cos Tan Table|For 0°,30°,45°,60°,90°, sine is 0,1/2,√2/2,√3/2,1. Cosine reverses that sequence, and tangent=sin/cos where cosine is nonzero.
+Angle Elevation Depression|Angles of elevation and depression are measured from a horizontal line. In a right-triangle model, tan(angle)=vertical difference/horizontal distance.
+Trigonometric Identities|The fundamental identity sin²θ+cos²θ=1 gives 1+tan²θ=sec²θ when division is valid. Check domains before canceling trigonometric factors.
+Applications|Translate the stated problem into quantities and units before choosing a formula. Logarithms solve unknown exponents; trigonometric ratios solve right-triangle distances and angles.
+AP Sum Formula|For first term a, common difference d and n terms, Sₙ=n[2a+(n−1)d]/2. The nth term is a+(n−1)d.
+GP Infinite Sum|An infinite geometric series with first term a converges to a/(1−r) only when |r|<1. Otherwise that finite sum formula is not a valid limit.
+HP Harmonic Mean|An HP has reciprocals in AP. The harmonic mean of positive a,b is 2ab/(a+b), useful for equal-distance average speeds.
+Special Series|Useful sums include 1+...+n=n(n+1)/2 and 1²+...+n²=n(n+1)(2n+1)/6. Check the starting index before substitution.
+Odd Days Method|Odd days are elapsed days modulo 7. Ordinary years contribute 1 and leap years 2, with century rules applied before summing.
+Leap Year Rule|In the Gregorian calendar, years divisible by 4 are leap years except centuries not divisible by 400. Thus 1900 was not leap, while 2000 was.
+Century Code|Century codes are shortcuts tied to a specific calendar algorithm. Do not mix tables from different weekday formulas; verify against a known date.
+Day Calculation|Count complete years, complete months and the remaining days from a known weekday, then reduce modulo 7. Specify whether endpoints are included.
+Angle Between Hands|At h hours and m minutes, the raw angle is |30h−5.5m| degrees. Reduce to the smaller angle when the question asks for it.
+Minute Hour Coincidence|The minute hand gains 5.5° per minute on the hour hand. Successive coincidences are 360/5.5=720/11 minutes apart.
+Mirror Time|A vertical mirror reverses angular position. For an ordinary 12-hour analog display, subtract the shown time from 12:00 using clock arithmetic and handle 12:00 as zero.
+Water Image Time|A horizontal reflection maps each hand's vertical coordinate to its opposite. Reflect hand angles directly; memorized clock shortcuts depend on the diagram convention.
+Bar Pie Line Charts|Bars compare magnitudes, pie sectors show proportions and lines show ordered change. Pie value=sector angle/360×total when the whole is represented.
+Tabulation|Tables organize categories and measures in rows and columns. Check totals, units and whether percentages use row, column or overall denominators.
+Caselet DI|A caselet expresses data in prose. Build a small table of variables and constraints before solving the requested comparisons.
+Missing DI|Missing-data questions use totals, ratios or differences to infer absent entries. Verify that the available equations uniquely determine the requested value.
+Union Intersection|Union contains members in either set; intersection contains members in both. Do not add set sizes without subtracting overlap.
+Venn Diagram 2-3 Sets|For three sets, add individual sizes, subtract pairwise intersections and add the triple intersection once. Pairwise intersections normally include the triple unless stated otherwise.
+De Morgan Laws|The complement of A∪B is A-complement∩B-complement; the complement of A∩B is the union of complements. Negation reverses both membership and the connector.
+Cardinality|Cardinality counts distinct members of a finite set. Repeated occurrences do not increase a set's size.
+Laws of Log|For positive x,y, log_b(xy)=log_b x+log_b y and log_b(xᵏ)=k log_b x. There is no corresponding sum-splitting law for log_b(x+y).
+Common Log Natural Log|Common logarithms use base 10; natural logarithms use base e. Change base using log_b x=ln x/ln b.
+Characteristic Mantissa|In traditional common-log notation, characteristic is the integer part with a chosen mantissa convention. For values below 1, handle negative characteristics carefully rather than truncating blindly.

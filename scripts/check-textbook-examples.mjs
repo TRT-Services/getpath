@@ -1,0 +1,11 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),folder=resolve(root,'docs/textbook-verification');
+const manuscript=await readFile(resolve(root,'content/textbooks/binary-search-invariants.md'),'utf8'),source=manuscript.match(/```java\n([\s\S]*?)\n```/)[1];
+await mkdir(folder,{recursive:true});await writeFile(resolve(folder,'BinarySearchChapter.java'),source);
+const compile=spawnSync('javac',['-d',folder,resolve(folder,'BinarySearchChapter.java'),resolve(root,'tests/java/BinarySearchChapterTest.java')],{encoding:'utf8',windowsHide:true});if(compile.error)throw compile.error;if(compile.status!==0)throw new Error(compile.stderr);
+const run=spawnSync('java',['-cp',folder,'BinarySearchChapterTest'],{encoding:'utf8',windowsHide:true});if(run.error)throw run.error;if(run.status!==0)throw new Error(run.stderr);
+const result={chapter:'binary-search-invariants',manuscriptSHA256:createHash('sha256').update(manuscript).digest('hex'),status:'passed',assertions:Number(run.stdout.match(/PASS (\d+)/)?.[1]),checkedAt:new Date().toISOString(),scope:'Java boundary, duplicate, extreme integer, stable-input, monotone predicate and capacity checks. Not an editorial quality score.'};await writeFile(resolve(root,'docs/textbook-example-verification.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

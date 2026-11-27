@@ -1,0 +1,167 @@
+@58
+Chromatic|Visual snapshots of component stories detect unintended appearance changes. Stable fixtures and reviewed baselines prevent noisy tests from hiding real regressions.
+Percy|Percy compares rendered snapshots across selected views. Pair visual checks with behavioral and accessibility assertions because identical pixels do not prove usable interaction.
+BackstopJS|BackstopJS captures browser screenshots and compares reference images. Pin viewport, fonts and data so differences represent application changes.
+Loki|Loki checks component-story appearance in supported renderers. Keep baseline updates reviewable and investigate rather than automatically accepting differences.
+AFL|AFL-style fuzzing mutates inputs and uses execution feedback to discover failures. Run targets in isolated authorized environments with reproducible crash inputs.
+libFuzzer|libFuzzer repeatedly invokes an in-process target with generated inputs. A useful harness isolates a deterministic parser or function and resets state between cases.
+Jazzer|Jazzer applies coverage-guided fuzzing to supported JVM targets. Seed meaningful inputs and preserve minimized failures as regression tests.
+Property-Based (jqwik, fast-check)|Property-based tests generate many inputs and check invariants. A good property describes behavior independently of the implementation and shrinking makes failures understandable.
+Long-Running Tests|Soak tests sustain representative load to reveal gradual degradation. Observe memory, queues, resource handles and recovery rather than only final request throughput.
+Memory Leaks|Leak tests look for retained resources after repeated work and cleanup. Distinguish temporary allocation peaks from a persistently growing live set.
+Sudden Load|Spike tests increase demand abruptly to evaluate admission control and recovery. Check whether overload causes bounded rejection or an unrecoverable backlog.
+Stubs|HTTP stubs return controlled responses for expected requests. Match meaningful request details so incorrect clients do not receive a false-success response.
+Record-Playback|Recorded interactions provide realistic fixtures but can contain secrets and stale contracts. Sanitize them and verify important behavior against the real provider separately.
+Fault Injection|Fault injection introduces delays, disconnects or malformed responses to test recovery. Define expected behavior and stop conditions before the experiment.
+Faker|Synthetic data generators create varied inputs without using real personal data. Seed randomness and add deliberate boundary cases the generator might never choose.
+Fixtures|Fixtures establish a known test state. Keep them small and explicit enough that a failure's relevant inputs remain understandable.
+Factories|Test factories build valid domain objects with focused overrides. Avoid defaults that silently create unrelated records or obscure required invariants.
+Anonymization|Removing names alone may not anonymize data because combinations can reidentify people. Prefer synthetic fixtures and review any production-derived dataset's privacy risk.
+axe|axe detects many automated accessibility issues in rendered pages. Test meaningful states and complement it with keyboard and assistive-technology checks.
+Pa11y|Pa11y automates accessibility inspection over configured URLs. Include navigation, authentication and dynamic content needed to reach representative states.
+WAVE|WAVE highlights accessibility-related page structure and potential issues. Human judgment is still needed for meaningful labels, content order and interaction quality.
+Screen Readers|Screen-reader testing checks announced names, roles, states and focus transitions. Use realistic tasks instead of only reading the initial page aloud.
+WCAG Audits|A WCAG audit evaluates applicable success criteria across representative pages and complete processes. Document version, level, scope and unresolved findings.
+BrowserStack|Cloud browser testing services provide device and browser combinations. Select combinations from actual user needs and protect credentials used in remote sessions.
+Sauce Labs|Sauce Labs runs supported automated browser and device tests remotely. Capture traces and network evidence so environment-specific failures can be diagnosed.
+LambdaTest|LambdaTest provides supported cross-browser execution environments. Keep tests portable and verify product capabilities before depending on a particular device offering.
+Playwright Matrix|A Playwright project matrix runs tests across configured browser engines and viewports. Add real-device checks where emulation does not cover platform behavior.
+ZAP|OWASP ZAP scans and intercepts web traffic for authorized security testing. Configure authentication and scope and review findings before asserting exploitability.
+Burp Suite|Burp Suite supports interactive and automated web security assessment. Use it only within authorized scope and handle captured credentials and personal data carefully.
+Dependency-Check|OWASP Dependency-Check identifies known vulnerabilities in supported dependencies. Review component matching and false positives against the resolved artifact versions.
+Snyk|Snyk analyzes supported code, dependencies and infrastructure for security issues. Prioritize reachable risk and verify fixes rather than relying solely on severity labels.
+Litmus|Litmus orchestrates controlled chaos experiments. Define steady-state observations and automatic abort conditions before disrupting workloads.
+Chaos Mesh|Chaos Mesh injects supported faults into Kubernetes environments. Restrict experiment permissions and target selectors to prevent unintended cluster-wide impact.
+Gremlin|Gremlin provides controlled failure experiments. A useful experiment tests a specific resilience hypothesis and includes a clear recovery observation.
+ToxiProxy|Toxiproxy inserts network faults between a client and dependency. Use latency and connection failures to verify deadlines, retries and resource cleanup.
+Unit|Unit tests exercise a small behavior with controlled dependencies. They should remain fast and diagnose a specific broken rule.
+Integration|Integration tests verify real component boundaries such as database mappings or HTTP clients. Choose realistic dependencies where substitutes would hide important semantics.
+Contract|Contract tests verify compatible expectations between independently changed consumers and providers. They do not prove every end-to-end workflow succeeds.
+E2E|End-to-end tests exercise complete user journeys through deployed components. Keep a focused set of critical paths to control execution cost and fragility.
+Manual|Manual exploratory testing investigates unexpected behavior and usability. Record reproducible findings and automate stable regressions where that adds value.
+Pre-Commit|Pre-commit checks provide quick feedback before sharing changes. Keep them fast and repeat essential checks in CI because local hooks can be bypassed.
+CI Gates|CI gates block progression when required evidence fails. Choose checks tied to release risk and avoid unreliable gates that teams learn to ignore.
+Canary|Canary validation observes a new version under limited real traffic. Define representative metrics and rollback thresholds before increasing exposure.
+Synthetic Monitoring|Synthetic checks continuously exercise selected workflows from controlled clients. They reveal availability gaps but should be compared with real-user measurements.
+@59
+AWS SQS|SQS queues decouple producers and consumers under queue-type-specific guarantees. Visibility timeouts and duplicate handling must match processing duration and side effects.
+SNS|SNS publishes to multiple subscribers through supported protocols. Monitor each subscription's failures rather than treating successful publication as universal delivery.
+EventBridge|EventBridge routes events to matching targets. Define schema ownership and replay or dead-letter handling for targets that cannot process an event.
+GCP Pub/Sub|Pub/Sub uses topics and subscriptions to distribute messages. Acknowledgment deadlines and configured delivery semantics determine redelivery behavior.
+Azure Service Bus|Service Bus offers queues and topics with message settlement and other enterprise features. Handle lock expiry and retries without duplicating business effects.
+Topics|Pulsar topics organize persistent or nonpersistent streams under a tenant and namespace. Subscription type determines how consumers share or receive messages.
+Subscriptions|Pulsar subscriptions track consumption independently and support different dispatch modes. Select ordering and parallelism semantics deliberately.
+Multi-Tenancy|Pulsar tenant and namespace boundaries organize policy and resources. Apply authentication, authorization and quotas rather than relying on naming alone.
+Tiered Storage|Tiered storage moves older retained data to another storage tier. Account for retrieval latency and retention policy when planning replay.
+JMS|Jakarta Messaging, historically JMS, standardizes Java messaging APIs. Provider-specific persistence and delivery behavior still need configuration and testing.
+Queues|Artemis queues hold messages for competing consumers under configured routing. Acknowledge only after the intended processing boundary completes.
+Persistence|Persistent messaging survives supported broker restarts through durable storage. It does not guarantee an external database or API operation completed exactly once.
+Stream Processing|Stream processing incrementally computes results from continuing events. Define event time, state and late-data behavior before choosing operators.
+Windows|Windows group stream events by time or count for aggregation. Event-time windows need watermarks and a policy for late arrivals.
+State|Stateful processors retain information between events. Partition state consistently and configure durable recovery for node failures.
+Checkpointing|Flink checkpoints capture recoverable operator state and source progress. End-to-end guarantees also depend on the sink's transaction or idempotency behavior.
+Micro-Batch|Micro-batch processing handles bounded groups of newly arrived data repeatedly. Batch interval trades latency against scheduling and processing overhead.
+Structured Streaming|Spark Structured Streaming expresses incremental computations using structured APIs. Watermarks, output mode and checkpoint location shape correctness and recovery.
+Kafka Integration|Streaming integration with Kafka must coordinate source offsets, state and sink writes. Reprocessing after failure is normal unless the whole boundary supports stronger guarantees.
+Change Data Capture|CDC emits database changes from logs or supported capture mechanisms. Preserve ordering and schema context and distinguish row changes from domain events.
+Connectors|Debezium connectors translate supported database logs into change events. Monitor log retention and connector lag so required history is not removed before consumption.
+Outbox|An outbox records business data and an outgoing event in one local transaction. CDC or a relay publishes it, and downstream consumers deduplicate repeats.
+Snapshot|A CDC snapshot establishes an initial dataset before ongoing changes. Coordinate snapshot and log positions to avoid gaps or duplicate effects.
+Source/Sink Connectors|Source connectors import data into Kafka and sink connectors export it. Delivery guarantees vary by connector and external destination.
+Transformations|Kafka Connect single-message transformations make bounded per-record changes. Complex stateful business processing belongs in a suitable processor rather than a growing transform chain.
+Schema Registry|A registry manages message schemas and compatibility policy. Test schema evolution against the actual reader/writer combinations in deployment.
+Multi-Cluster Kafka|Multiple clusters isolate regions or workloads but require explicit replication and failover design. Replicated topics and consumer positions may not switch atomically.
+MirrorMaker|MirrorMaker replicates Kafka data between clusters with configured policies. Validate naming, offset translation and failover behavior before relying on it for recovery.
+Confluent Replicator|Replicator moves data across supported Kafka environments. Review current licensing, compatibility and operational guarantees for the selected deployment.
+Reactive Streams|Demand signaling lets a subscriber control production within a compliant stream. External brokers and adapters must translate that demand into bounded consumption.
+Credit-Based|Credit-based flow control permits sending only while receiver-granted capacity remains. Credits must reflect actual buffer availability and recover correctly after failures.
+Buffering|Buffers absorb temporary rate differences at a memory and latency cost. Set a bound and overflow policy rather than allowing indefinite queue growth.
+DLQ Design|A dead-letter queue needs original payload context, failure reason and replay ownership. Protect sensitive data and prevent replay from recreating the same poison loop.
+Retry Topics|Retry topics delay failed records outside the main processing path. They can change per-key ordering, so choose them only when that trade-off is acceptable.
+Poison Pills|A poison message repeatedly fails for a permanent reason. Detect and isolate it after bounded attempts so it cannot block healthy work indefinitely.
+@59-03
+Topics|Messaging topics distribute publications to independent subscriptions. Durable subscriptions retain eligible messages while consumers are offline under provider configuration.
+@60
+Stripe|A Stripe integration should create payment operations server-side and reconcile signed webhook outcomes. Use idempotency and the provider's current supported checkout contract.
+Razorpay|Razorpay integrations connect server-created payment intent or order state with verified provider outcomes. Never accept a browser success callback as the sole payment proof.
+PayPal|PayPal payment flows require server-side verification of the intended amount, currency and transaction identity. Handle pending, canceled and completed states distinctly.
+Adyen|Adyen integrations use documented payment and notification contracts for the selected method. Reconcile asynchronous outcomes and protect sensitive payment data.
+Square|Square payment integrations need authorized server calls and idempotent operations. Track provider status changes rather than assuming request acceptance means final settlement.
+One-Time|A one-time payment moves through creation, authorization/capture and final outcome states. Record an idempotent business operation and reconcile uncertain responses.
+Subscriptions|Subscriptions add billing cycles, proration, retries and entitlement changes. Separate payment status from the policy deciding continued service access.
+Invoices|An invoice records amounts due and payment state under applicable business rules. Preserve line-item and currency consistency and avoid silently editing finalized records.
+Refunds|A refund is a separate tracked operation against a payment. It can be partial or asynchronous, so reconcile provider results and prevent duplicate requests.
+Disputes|Disputes challenge a payment and follow provider deadlines and evidence rules. Track state and responsibilities without treating a dispute as an automatic refund.
+SAQ A|SAQ A is a PCI self-assessment option for eligible outsourced payment arrangements. Eligibility depends on the actual integration and current requirements, not merely using a payment provider.
+Tokenization|Tokenization replaces sensitive card details with a provider-managed reference. Tokens still need access controls and do not automatically remove every compliance obligation.
+Vaulting|Payment vaulting stores reusable payment credentials with a suitable provider. Obtain appropriate consent and avoid storing raw card data in application logs or databases.
+3DS|3-D Secure adds an issuer-mediated authentication flow for supported card payments. Authentication results and payment authorization are related but distinct outcomes.
+SendGrid|Email-provider integration needs verified sending identities, templates and delivery-event handling. API acceptance does not prove the recipient received or read the message.
+SES|Amazon SES sends email under configured identities and account limits. Monitor bounces and complaints and maintain a suppression policy.
+Mailgun|Mailgun provides email sending and event APIs. Verify webhook signatures and keep template data escaped for the intended email format.
+Postmark|Postmark supports transactional email workflows with delivery feedback. Separate transactional and promotional policy and handle recipient suppression correctly.
+Templates|Email templates combine reusable layout with validated variables. Test plain-text output, links and long content across common clients.
+DKIM/SPF/DMARC|SPF authorizes senders, DKIM signs messages and DMARC checks alignment with policy/reporting. Configure them together and monitor legitimate delivery before tightening policy.
+Twilio|Twilio messaging integrations need verified destination handling and delivery-status reconciliation. Respect consent and provider/jurisdiction rules for the intended message category.
+SNS|SNS can deliver SMS in supported regions under applicable settings and limits. Track delivery feedback and avoid assuming all countries or sender identities behave identically.
+MSG91|MSG91 integrations depend on current sender, template and regional delivery requirements. Keep provider credentials server-side and reconcile delivery callbacks.
+OTP Flows|One-time-code flows need short expiry, attempt limits and replay prevention. Avoid revealing account existence and protect enrollment and recovery paths.
+Delivery Receipts|Delivery receipts report provider or carrier status with varying semantics. They do not necessarily prove a person read or acted on the message.
+FCM|Firebase Cloud Messaging delivers messages to registered app or web tokens. Handle token rotation and distinguish notification display from application data processing.
+APNs|Apple Push Notification service delivers notifications to app-device tokens under platform rules. Expired tokens and background-delivery limits need explicit handling.
+OneSignal|OneSignal coordinates notification delivery across supported channels. Align audience targeting with user consent and keep provider identity mappings current.
+Topics|Notification topics group subscribers by an interest or category. Do not use guessable topic names as an authorization mechanism for private data.
+Segments|Segments select recipients from defined attributes or behavior. Review sensitive targeting and update membership when users change preferences.
+Design|A webhook contract defines event identity, payload version and delivery behavior. Acknowledge quickly after durable acceptance and process heavier work asynchronously.
+Signing|Webhook signatures authenticate the exact received payload under the provider's scheme. Verify raw bytes and freshness before parsing into trusted application actions.
+Retries|Webhook retries are expected after timeouts or failures. Return appropriate status codes and make processing safe when the same event arrives repeatedly.
+Idempotency|Persist a unique provider event or operation key with the resulting state change. A separate non-atomic duplicate check can race under concurrent delivery.
+Verification|Verify webhook signature, expected account and relevant object state. Reject replayed or unrelated events even if their JSON structure looks valid.
+OAuth Integration|Third-party OAuth integration needs exact redirect URIs, state protection and secure token storage. Request only required scopes and handle revocation.
+Rate Limits|Respect provider quotas using bounded concurrency and retry guidance. Queue or degrade work rather than triggering synchronized retry storms.
+Circuit Breakers|A circuit breaker limits repeated calls to an unhealthy provider. Combine it with deadlines and a clear user-visible pending or degraded state.
+S3|Object storage separates file bytes from application metadata. Authorize access and keep upload size, content type and retention policies explicit.
+Cloudinary|Cloudinary manages media upload, transformation and delivery. Restrict transformation and upload capabilities to prevent abuse or unexpected processing cost.
+UploadThing|Managed upload tooling simplifies client/server upload coordination. Verify current access controls and validate file constraints at the authoritative boundary.
+Presigned URLs|A presigned URL grants time-limited access to a specific storage operation. Keep expiry and permissions narrow and treat the URL itself as a sensitive capability.
+PDF (iText, PDFBox)|PDF libraries generate or manipulate documents under different APIs and licenses. Embed suitable fonts and verify layout, accessibility and licensing before distribution.
+Excel (POI)|Apache POI reads and writes Office formats in Java. Stream large sheets where appropriate and neutralize untrusted formula-like values in exported data.
+JasperReports|JasperReports renders reports from templates and data sources. Treat templates and query expressions as trusted code and bound report size and execution time.
+@61
+Layers|Onion Architecture places domain policy at the center with outer technical layers. Dependencies point inward rather than making domain rules depend on persistence frameworks.
+Dependencies|Inner policy declares the interfaces it needs and outer layers implement them. Dependency injection connects implementations without reversing source-code ownership.
+Domain-Centric|A domain-centric architecture protects business language and invariants from delivery details. Keep the core model useful without a web server or database session.
+Feature Folders|Vertical slices group code by a complete feature or use case. Shared code should represent real common knowledge rather than force every slice through a giant service.
+CQRS-Aligned|Vertical slices can separate command and query handling with different models. This does not require separate databases or event sourcing.
+MediatR Pattern|A mediator dispatches requests to handlers and optional pipeline behaviors. Avoid hiding essential control flow behind excessive indirection or service-location patterns.
+Modules|A modular monolith packages cohesive capabilities within one deployment. Each module owns its data and public contract even when calls remain in-process.
+Boundaries|Module boundaries restrict imports and data access between capabilities. Automated dependency checks make the intended architecture enforceable.
+In-Process Events|In-process events decouple module notification without network transport. They are not automatically durable and may share the publisher's failure or transaction boundary.
+Future Split|A future service extraction is easier when modules already own data and contracts. Do not pay distributed-system costs before independent deployment is actually needed.
+Command/Query Separation|Commands request state changes and queries return information. Separating their models can simplify validation and read performance without requiring every operation to be asynchronous.
+Read Models|Read models are shaped for query needs rather than aggregate mutation. If updated asynchronously, expose lag and rebuild procedures.
+Projections|A projection derives a queryable view from source changes or events. Make updates idempotent and track progress so rebuilding can resume safely.
+Event Store|An event store persists ordered events for identified streams. Expected-version checks prevent concurrent writers from silently overwriting aggregate history.
+Snapshots|Event-sourcing snapshots cache reconstructed state at a known stream position. They accelerate loading but do not replace the authoritative event history.
+Replay|Replay rebuilds state by applying historical events. Keep external effects disabled or separately controlled so replay does not resend payments or notifications.
+Backend for Frontend|A BFF adapts backend capabilities to one client's needs. Keep authoritative business rules shared rather than diverging across web and mobile BFFs.
+GraphQL Gateway|A GraphQL gateway composes client-facing data from downstream capabilities. Bound query cost and propagate authorization and deadlines across the fan-out.
+Aggregation|API aggregation combines several upstream results into one response. Define partial-failure behavior and avoid multiplying tail latency through serial calls.
+Incremental Migration|Incremental migration replaces one capability at a time while preserving usable behavior. Track data ownership transitions and verify old/new coexistence.
+Routing|Migration routing selects the legacy or replacement path by a controlled rule. Preserve observability and a reversible switch where data compatibility permits it.
+Coexistence|Coexisting systems need clear authority for writes and synchronization. Dual writes without atomic coordination can create divergence that requires reconciliation.
+Service Mesh Sidecars|Sidecar proxies apply transport policy near workloads. Their lifecycle and resource failures can affect the application even when business code is healthy.
+Cross-Cutting Concerns|Tracing, transport security and retries can be centralized at suitable boundaries. Business authorization and idempotency still require domain-aware implementation.
+Cells|A cell contains a bounded slice of users or workload with its own capacity. Route users consistently and minimize shared dependencies that could fail every cell.
+Bulkheads|Bulkheads isolate resources between failure domains. Isolation is ineffective if all domains still depend on one saturated queue or database connection pool.
+Blast Radius|Blast radius is the scope affected by a failure or change. Reduce it with partitioned rollout, quotas and independently recoverable units.
+Isolation|Architectural isolation limits shared state, permissions and resource contention. Test failure propagation rather than inferring isolation from separate deployments alone.
+When to Use|Use an ADR for consequential decisions with alternatives and lasting trade-offs. Routine implementation details usually do not need a formal decision record.
+Format|A compact ADR records context, decision, status and consequences. Link evidence and replacements so future readers can reconstruct why the choice changed.
+Examples|An ADR for choosing cursor pagination should record data growth, ordering requirements and client navigation needs. The reasoning matters more than the chosen library name.
+ArchUnit|ArchUnit tests Java package and dependency rules. Express meaningful boundaries such as domain independence and cycle prevention.
+dependency-cruiser|dependency-cruiser analyzes JavaScript module relationships and validates rules. Run it in CI so forbidden imports are caught before architecture drifts.
+Automated Guards|Fitness functions continuously check architectural constraints such as dependencies or latency budgets. Keep them tied to desired qualities rather than arbitrary structure.
+ATAM|The Architecture Tradeoff Analysis Method evaluates architecture against quality-attribute scenarios. It exposes risks and sensitivity points rather than producing one universally best design.
+Quality Attributes|Quality attributes include availability, performance, security and modifiability. Turn broad labels into measurable scenarios to compare alternatives.
+Scenarios|A quality scenario names a stimulus, environment, affected component and expected response. For example, define recovery behavior when one node fails during peak load.

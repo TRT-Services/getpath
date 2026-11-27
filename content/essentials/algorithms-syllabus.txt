@@ -1,0 +1,143 @@
+@Algorithms
+Linear Search|Inspect elements sequentially until the target is found or input ends. It needs no sorted order and takes O(n) worst-case comparisons.
+Binary Search|Maintain a candidate interval in sorted data or a monotonic predicate. Each decision discards a proven impossible half, giving O(log n) iterations.
+Ternary Search|Ternary search narrows a unimodal function's optimum using two interior points. Discrete intervals need careful termination and final candidate checking.
+Exponential Search|Double an upper probe until it bounds the target, then binary-search the range. This is useful when the relevant position is small or length is not directly known.
+Interpolation Search|Estimate a target's position from its value within sorted numeric data. Near-uniform distributions can help, but skewed data can degrade to O(n).
+Bubble Sort|Bubble sort swaps adjacent inversions repeatedly. A pass with no swaps permits early termination; the general worst case remains O(n²).
+Selection Sort|Selection sort repeatedly selects the smallest remaining item and places it next. It performs O(n²) comparisons even on sorted input and is usually unstable.
+Insertion Sort|Insertion sort extends a sorted prefix by shifting larger elements. It is stable with careful comparisons and efficient for small or nearly sorted inputs.
+Merge Sort|Merge sort recursively sorts halves and merges them in linear work per level. Standard array implementations use O(n) auxiliary space and can preserve stability.
+Quick Sort|Quicksort partitions around a pivot and recursively sorts partitions. Expected O(n log n) performance needs suitable pivot behavior; worst-case time is O(n²).
+Heap Sort|Heap sort builds a heap and repeatedly extracts the extreme into its final position. It is O(n log n), in-place for arrays and generally unstable.
+Counting Sort|Counting sort counts bounded integer keys and places values by cumulative counts. It costs O(n+k) for key range k, which can be too large for sparse keys.
+Radix Sort|Radix sort orders keys by successive digits using suitable stable passes. With d digits and radix k, a typical bound is O(d(n+k)).
+Bucket Sort|Bucket sort distributes values among buckets, sorts each and concatenates them. Expected linear behavior depends on a distribution that keeps buckets small.
+BFS|BFS uses a queue to explore unweighted graph distance layers. Mark vertices when enqueuing so each is queued once.
+DFS|DFS explores one branch before backtracking. Use visited state for cycles and an explicit stack when recursion depth can be large.
+Dijkstra|Dijkstra computes shortest paths with nonnegative edge weights using repeated minimum-distance selection. Ignore stale priority-queue entries and guard infinity arithmetic.
+Bellman-Ford|Bellman-Ford relaxes all edges up to V−1 rounds and detects reachable negative cycles with another round. Its standard worst-case cost is O(VE).
+Floyd-Warshall|Floyd-Warshall adds allowed intermediate vertices to an all-pairs distance table. The intermediate-vertex loop must be outermost for the standard recurrence.
+Kruskal MST|Kruskal sorts edges and uses DSU to avoid cycles while connecting components. It solves undirected minimum spanning trees, not shortest paths from one source.
+Prim MST|Prim grows one connected tree by repeatedly choosing the cheapest crossing edge. A priority queue supports efficient sparse-graph implementations.
+Topological Sort|A topological order places each directed prerequisite before its dependents. It exists only for a DAG; failure to process all vertices detects a cycle.
+DP 1D (Memoization)|Top-down DP caches a result for each one-dimensional state. Define the state completely and cache only results whose dependencies are unchanged.
+DP 2D (Tabulation)|Bottom-up DP fills a two-dimensional table in dependency order. State meaning and base cases determine whether row/column traversal is valid.
+LIS (Longest Increasing Subsequence)|LIS preserves order while allowing gaps. Minimal-tail binary-search tracking finds the length in O(n log n), but reconstructing the sequence needs additional predecessor data.
+LCS (Longest Common Subsequence)|LCS matches ordered elements across two sequences without requiring adjacency. Matching characters extend the diagonal; otherwise skip one side and take the better result.
+0/1 Knapsack|Each item may be chosen at most once. In a one-dimensional capacity DP, iterate capacity downward to avoid reusing the current item.
+Unbounded Knapsack|Items may be chosen repeatedly. A one-dimensional capacity transition commonly iterates upward so the same item can contribute again.
+Kadane Algorithm|Track the maximum subarray sum ending at each position and the best overall. Initialize from a real element to handle all-negative arrays.
+Bitmask DP|A bitmask encodes a small subset in the DP state. State count grows as 2ⁿ, so feasibility depends on transitions and memory, not a universal n cutoff.
+Digit DP|Digit DP counts numbers satisfying digit constraints while respecting an upper bound. Track position, tightness, leading-zero status and any property-specific state.
+O(n) Sequential|Sequential search may inspect every one of n elements. An early match improves that case but does not change worst-case linear complexity.
+Sentinel Search|A sentinel guarantees a match at a controlled boundary to reduce loop checks. Preserve the original data and distinguish a real match from the sentinel position.
+On Unordered Data|Linear search works without ordering assumptions. Binary search cannot safely discard half of an arbitrary unsorted collection.
+left+(right-left)/2|This midpoint formula avoids overflowing left+right for nonnegative bounded indices when the difference fits. Use index types and interval invariants appropriate to the implementation.
+Lower Upper Bound|Lower bound finds the first value ≥ target; upper bound the first > target. Their difference counts equal values in sorted data.
+Search Space Concept|The search space contains candidates not yet disproved. Every boundary update must preserve all possible answers while strictly reducing the interval.
+Rotated Array|A rotated sorted array contains ordered regions that guide binary search. Duplicate values can make the sorted side ambiguous and degrade worst-case behavior.
+Divide into 3 Parts|Ternary search compares two interior points to discard one region of a unimodal function. It is not automatically better than binary search on a sorted array.
+Unimodal Functions|A unimodal function increases then decreases, or the reverse, over the relevant domain. Ternary-search correctness depends on this shape assumption.
+Peak Finding|A peak is locally no smaller than its neighbors under the problem definition. Comparing the midpoint with a neighbor identifies a side containing a peak under suitable boundaries.
+Unbounded Array|An “unbounded” search interface still needs safe out-of-range handling. Exponential probing first discovers a finite interval containing the possible answer.
+Find Range then Binary|Probe positions 1,2,4,8,... until the target is bounded or input ends. Binary-search that bracket with valid endpoint access.
+O(log n)|Repeatedly shrinking a candidate interval by a constant factor yields logarithmic iterations. The work performed inside each iteration must also be accounted for.
+Uniform Distribution|Interpolation and bucket-search assumptions depend on values being spread reasonably evenly. Sorted order alone does not imply uniform distribution.
+Probe Position Formula|Interpolation probes near low+(target−a[low])×(high−low)/(a[high]−a[low]). Handle equal endpoints, overflow and out-of-range targets before using the estimate.
+O(log log n) Avg|Interpolation search can achieve expected O(log log n) comparisons under suitable uniform-distribution assumptions. This is not a general guarantee for arbitrary sorted data.
+O(n²) Worst|Quadratic worst-case work grows roughly fourfold when input doubles. For insertion or bubble sort it arises from many inversions; other algorithms require their own proof.
+O(n) Best Sorted|An optimized bubble sort detects sorted input after one no-swap pass. Without that early-exit check, sorted input may still incur quadratic passes.
+Stable In-Place|Stability preserves equal-key order; in-place behavior uses bounded auxiliary storage under a stated definition. Bubble sort can satisfy both with adjacent strict-inversion swaps.
+Educational Only|Simple quadratic sorts are valuable for learning invariants but usually unsuitable for large general inputs. They can still help in small or specialized cases.
+O(n²) Always|Selection sort performs a quadratic number of comparisons regardless of initial order. Its number of swaps is smaller, but comparisons dominate the asymptotic bound.
+Minimum Element|Selection sort scans the unsorted suffix to find its minimum. Place it at the boundary, then advance the sorted prefix.
+In-Place|An in-place algorithm modifies its input using limited auxiliary storage. Recursion stacks may still count as extra space and should be reported separately.
+Not Stable|An unstable sort may reorder records with equal keys. Add a tie-breaker or choose a stable method when original relative order matters.
+O(n) Best|Insertion sort performs linear work when each new item is already correctly placed. Its worst-case shifts remain quadratic.
+Stable Adaptive|Insertion sort preserves equal-key order when shifting only strictly larger values. Its work adapts to the number of inversions in the input.
+Used in Timsort|Timsort combines run detection and merging with insertion-based work on short runs. Details vary by implementation, so it is not simply insertion sort on the whole input.
+Divide Conquer|Divide-and-conquer splits independent subproblems and combines results. Merge sort's linear merge across logarithmic levels yields O(n log n).
+O(n log n) Always|Standard merge sort and heap sort have O(n log n) worst-case time. This does not imply identical constants, memory use or stability.
+Stable O(n) Space|Array merge sort commonly uses O(n) auxiliary storage. Choosing the left element first on equal keys preserves stability during merging.
+External Sorting|External sorting handles data larger than memory by creating sorted runs and merging them. Minimize disk passes and buffer I/O rather than counting comparisons alone.
+Pivot Partition|Partitioning places values on the appropriate side of a pivot under a defined scheme. Keep recursion bounds consistent with whether the returned position is a final pivot or a split.
+O(n log n) Avg|Quicksort has O(n log n) expected work under suitable randomized or balanced-pivot assumptions. An average-case claim needs an input or randomness model.
+Worst O(n²)|Repeatedly choosing extreme pivots creates partitions of sizes 0 and n−1. Randomization reduces the probability but does not remove the theoretical worst case.
+Randomized Pivot|Random pivot choice makes performance less dependent on input order. Use three-way partitioning when many equal keys would otherwise cause poor splits.
+Max-Heap Build|Build a max-heap bottom-up before ascending heap sort. Swap the root to the end, reduce the active heap and restore heap order.
+O(n+k) Time|Counting sort's cost includes n input items and k possible key values. A huge key range can make it impractical despite small n.
+Integer Keys Only|Counting sort needs keys mapped into a bounded discrete index range. Original records need not be integers if they carry a suitable integer key.
+Stable|A stable counting-sort placement preserves equal-key order using cumulative positions and appropriate traversal. Stability is essential for ordinary LSD radix composition.
+Prefix Sum Technique|Cumulative key counts identify each key's output interval. Convert counts into positions carefully to avoid overwriting equal-key records.
+O(d×n) Time|Radix sorting is often written O(dn) when radix size is treated as fixed. More explicitly, counting-based passes cost O(d(n+k)).
+Digit by Digit|Radix sort compares one digit position per pass. Signed values and variable-length strings require an explicit encoding and ordering convention.
+Stable Counting Sort|A stable counting pass preserves ordering established by earlier less-significant digits. Without stability, LSD radix sorting can lose prior work.
+LSD MSD|LSD processes least-significant digits first with stable passes; MSD partitions by the most significant digit first. Their recursion and termination needs differ.
+O(n) Average|Bucket sort can have expected linear time when distribution and bucket count keep local sorting cheap. Adversarial concentration can make it much slower.
+Scatter Gather|Bucket sorting scatters values into ordered ranges, sorts within each and gathers them. Bucket boundaries must cover every input exactly once.
+External Sort|Large-data sorting creates memory-sized runs and performs buffered multiway merging. The number of storage passes often dominates runtime.
+Queue Level Order|BFS queues discovered vertices so earlier distance layers are processed first. Capture a level's queue size when output must be grouped by level.
+Shortest Path Unweighted|BFS finds minimum edge-count paths in an unweighted graph. Different positive edge weights invalidate ordinary FIFO shortest-path ordering.
+Multi-Source BFS|Initialize all source vertices at distance zero in one queue. The traversal computes distance to the nearest source under unweighted edges.
+0-1 BFS|For edge weights 0 or 1, push zero-cost relaxations to the deque front and unit-cost ones to the back. This yields O(V+E) shortest-path processing.
+Recursion Stack|DFS recursion stores active path frames. The active stack distinguishes directed back edges from edges to already completed vertices.
+Cycle Detection|Directed cycles can be detected through active DFS colors or incomplete Kahn processing. Undirected traversal must exclude the parent edge carefully, especially with parallel edges.
+Tarjan SCC|Tarjan's algorithm uses discovery indices, low-link values and an active stack to extract strongly connected components. Update low links only under the correct stack conditions.
+PriorityQueue min-heap|Dijkstra's queue selects the smallest tentative distance. Multiple entries for one vertex are acceptable if stale entries are ignored.
+Non-negative Weights|Dijkstra's settled-distance argument requires nonnegative edge weights. A negative edge can invalidate an earlier settled choice.
+Relaxation|Relax edge u→v when dist[u]+weight improves dist[v]. Check reachability before arithmetic on an infinity sentinel.
+O((V+E)logV)|A heap-based graph algorithm often performs vertex/edge work with logarithmic queue operations. Precise bounds depend on heap type and duplicate-entry strategy.
+Negative Edges Allowed|Bellman-Ford supports negative edge weights. Shortest paths are not finite for destinations affected by a reachable negative cycle.
+Detect Negative Cycle|If an edge can still relax after V−1 Bellman-Ford rounds, a reachable negative cycle exists. Propagate its influence when identifying affected destinations.
+O(VE) Time|Bellman-Ford may scan E edges in each of V−1 rounds plus a check round. Early termination helps when a round makes no changes.
+V-1 Relaxations|Without a relevant negative cycle, a shortest simple path uses at most V−1 edges. Bellman-Ford rounds progressively allow paths with more edges.
+All-Pairs Shortest|All-pairs algorithms compute distances between every ordered vertex pair. Choose Floyd-Warshall or repeated single-source methods based on density and edge assumptions.
+O(V³) Time|Floyd-Warshall considers every intermediate vertex for every source-destination pair. Its O(V²) table can become the limiting resource before runtime.
+DP Approach|Floyd-Warshall's state permits intermediate vertices from a growing prefix. Update dist[i][j] using dist[i][k]+dist[k][j] with k outermost.
+Negative Edges OK|Floyd-Warshall permits negative edges but not finite shortest paths through negative cycles. A negative diagonal after processing signals such a cycle.
+Sort Edges by Weight|Kruskal sorts all edges in nondecreasing weight and accepts safe component connections. Equal weights may yield several different minimum spanning trees.
+Union Find|DSU tells Kruskal whether an edge joins separate components. Accepting an edge within one component would create a cycle.
+O(E log E)|Sorting E edges dominates a standard Kruskal implementation. DSU operations add near-linear amortized work.
+Sparse Graphs|Sparse graphs have relatively few edges compared with V². Adjacency lists avoid scanning nonexistent edges and suit heap-based traversal.
+PriorityQueue|Prim's queue stores candidate crossing edges or best connection costs. Unlike Dijkstra, its priority is not total distance from the source.
+Dense Graphs|Dense graphs approach V² edges. Matrix-based O(V²) Prim can be competitive with heap variants because nearly every edge is already present.
+Similar to Dijkstra|Prim and Dijkstra both repeatedly select a minimum candidate, but optimize different quantities. Prim chooses a crossing edge; Dijkstra minimizes source distance.
+DFS Postorder|Reverse DFS finishing order gives a topological order only when the directed graph is acyclic. Detect active-stack cycles rather than returning an invalid order.
+Kahn BFS Indegree|Kahn's algorithm queues zero-indegree vertices and removes their outgoing edges. If fewer than V vertices are processed, a directed cycle remains.
+Only DAG|A directed acyclic graph admits a topological order. Cyclic prerequisites cannot all be satisfied in a linear dependency sequence.
+Dependency Resolution|Model each prerequisite as an edge from required task to dependent task. Topological processing schedules ready work and exposes cycles in the specification.
+Top-Down Memoization|Memoization computes requested states recursively and caches completed results. Distinguish unseen from legitimate zero or false results.
+Overlapping Subproblems|Repeated subproblems make caching useful. If every recursive state is unique, memoization may add overhead without reducing work.
+Optimal Substructure|Optimal substructure means an optimal answer can be composed from suitable optimal subanswers. The state must retain all information affecting future choices.
+State Definition|A DP state is a precise statement of what its value represents. Missing a dimension can merge situations that have different valid transitions.
+Bottom-Up Tabulation|Tabulation fills states after their dependencies are available. Initialize impossible states separately from valid zero-valued answers.
+Grid DP String DP|Grid DP often depends on neighboring cells, while string DP depends on prefixes or intervals. Derive transitions from allowed operations, not table shape alone.
+Knapsack 0/1|A 0/1 transition compares skipping an item with taking it once. Descending capacity iteration preserves the previous-item dependency in one-dimensional storage.
+Space Optimization|Discard old DP states only after proving no future transition needs them. Loop direction becomes part of correctness when storage is reused.
+O(n²) DP|The elementary LIS DP checks earlier smaller values for each position. It is simple and reconstructable but quadratic in sequence length.
+O(n log n) Patience Sorting|Maintain the smallest possible tail for each increasing-subsequence length and update by binary search. The tails array is not necessarily a valid subsequence itself.
+LIS Variants|Strictly increasing and nondecreasing subsequences use different binary-search bounds. Weighted or multidimensional variants require additional state or ordering rules.
+2D DP Table|A two-sequence table commonly indexes prefix lengths, including empty prefixes. Extra zero rows and columns simplify boundary transitions.
+Edit Distance|Edit-distance DP minimizes insertion, deletion and replacement costs over prefixes. It is related to, but not identical with, longest common subsequence.
+Distinct Subsequences|Count ways a source prefix forms a target prefix by choosing or skipping matching characters. One-dimensional updates run backward to avoid reusing a source character.
+Space O(min(m,n))|Length-only LCS can retain two rows over the shorter sequence. Reconstructing an actual sequence requires additional information or a separate divide-and-conquer method.
+Pick or Skip|A pick/skip transition partitions choices into taking the current item or leaving it. Ensure the take branch advances or reduces capacity according to reuse rules.
+2D DP|For knapsack, dimensions often represent processed items and capacity. State whether capacity means “at most” or “exactly” because initialization differs.
+1D Space Optimized|A capacity-only knapsack array reuses the prior row implicitly. Descending capacity gives 0/1 behavior; ascending capacity permits reuse in appropriate unbounded formulations.
+Subset Sum|Subset sum asks whether selected values reach a target. For nonnegative values, a boolean capacity DP updates backward to use each item once.
+Coin Change|Coin-change problems may ask minimum coins, combinations or ordered sequences. These objectives require different initialization and loop ordering.
+Rod Cutting|Rod cutting is an unbounded-choice optimization over remaining length and piece prices. Include every allowed piece and define whether the full length must be used.
+Forward Iteration|Ascending capacity allows a transition to reuse a state updated by the same item. This is intentional for unbounded knapsack and wrong for ordinary 0/1 selection.
+Min Coins|Minimum-coin DP initializes zero amount to zero and other amounts to infinity. Add one only from reachable predecessor amounts.
+Max Subarray Sum|Kadane's recurrence chooses between starting at the current value and extending the previous best-ending segment. Track a separate global maximum.
+Max Product Subarray|A negative value can turn a minimum product into a maximum. Track both maximum and minimum products ending at each position.
+Circular Array|A circular maximum subarray may wrap around the end. Compare ordinary maximum with total minus minimum subarray, handling the all-negative case separately.
+O(n) O(1)|Kadane scans n values while retaining only current and global summaries. Reporting the segment also needs boundary indices but still constant extra storage.
+State Compression|Compress a small collection of boolean choices into bit positions. Set, clear and test bits while keeping the mask width within the chosen integer type.
+TSP|Subset DP for traveling salesperson tracks visited set and last vertex. A standard exact approach uses O(2ⁿn²) time and O(2ⁿn) space.
+n≤20|A small n around 20 often suggests subset enumeration because 2²⁰ is about one million. Actual feasibility depends on states per subset, transitions and memory limits.
+Assignment Problem|Subset DP can assign the next worker to an unused task using a mask. Polynomial algorithms also exist for standard weighted bipartite assignment, so inspect constraints.
+Count Numbers|Digit DP counts bounded integers without enumerating each number. Compute count(R)−count(L−1) when the counting function and domain handle the lower boundary correctly.
+Digit Constraints|Digit constraints may track sum, remainder, adjacent digits or used digits. Add only the state needed to distinguish future possibilities.
+Memoization on Position Tight|Tightness records whether the current prefix equals the bound. Leading-zero and property states may also be needed; position and tight alone are often insufficient.

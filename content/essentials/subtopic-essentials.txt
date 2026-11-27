@@ -1,0 +1,258 @@
+@shared
+Base case|A base case returns a result without another recursive call. Every valid recursive path must eventually reach one.
+Recursive step|A recursive step solves a smaller state and combines its result. Identify a measure that strictly decreases toward termination.
+Call stack|The call stack stores active function frames and return locations. Recursive depth consumes stack space even if the algorithm creates no explicit collection.
+Recursion depth|Recursion depth is the greatest number of active nested calls. Deep linear recursion can exceed runtime limits and may need an explicit stack.
+Recursion|Recursion expresses a problem through smaller instances of itself. Correctness requires a valid base case and progress in every recursive branch.
+Divide|The divide step separates a problem into smaller subproblems. Choose boundaries that cover the required work without gaps or unintended overlap.
+Conquer|The conquer step solves subproblems recursively, then a combine step forms the whole answer. Base cases stop further subdivision.
+Fast|In fast/slow traversal, the fast pointer advances more steps per iteration. Its relative motion reveals cycle meetings or helps locate a midpoint.
+Promise states|A JavaScript promise is pending, fulfilled or rejected. Once settled it cannot change outcome, though resolving with another promise can leave it pending until adoption completes.
+Promise resolution|Resolving a promise with a value fulfills it unless that value is a promise or thenable whose outcome must be adopted. Resolution is not always immediate fulfillment.
+then handlers|then registers fulfillment and optional rejection handlers and returns a new promise. Returning a value or promise determines the next stage's outcome.
+catch handlers|catch handles rejection and returns a new promise. Returning normally recovers the chain; throwing or returning a rejected promise keeps it rejected.
+finally handlers|finally runs cleanup after settlement and usually preserves the original outcome. A thrown error or rejected returned promise can replace that outcome.
+Promise.all|Promise.all fulfills with results in input order when all inputs fulfill and rejects on a rejection. It does not automatically cancel remaining operations.
+Promise.allSettled|Promise.allSettled waits for every input to settle and reports each status. It suits independent operations where one failure should not hide other outcomes.
+Promise.race|Promise.race adopts the first settled input, whether fulfilled or rejected. Losing operations continue unless separately canceled.
+async functions|A JavaScript async function always returns a promise. A returned value fulfills it and an uncaught exception rejects it.
+await expressions|await pauses the current async function until the awaited value is adopted. It does not block the whole JavaScript thread or make CPU work parallel.
+Error handling with try/catch|Use try/catch around awaited promises to handle their rejection. A promise started without awaiting or returning it can escape that error boundary.
+Sequential and concurrent awaits|Sequential awaits start dependent work in order; independent work can start together and be awaited as a group. Bound concurrency when resources are limited.
+Sequential|Sequential asynchronous execution starts the next dependent operation after the prior result is available. It preserves dependencies but adds their latencies.
+concurrent awaits|Start independent promises before awaiting Promise.all to overlap waiting. Concurrent I/O does not mean synchronous JavaScript computation runs on multiple cores.
+JWT header|A JWT header describes token metadata such as algorithm and key identifier. Treat it as untrusted until verification and enforce an allowed algorithm policy.
+JWT payload|The payload contains claims such as subject, issuer, audience and expiry. Encoding is not encryption, so avoid storing secrets in readable claims.
+JWT signature|The signature authenticates the signed token bytes under a trusted key and allowed algorithm. It does not encrypt the payload or prove every claim is authorized for this API.
+Token validation|Validate signature, issuer, audience and time claims before trusting a token. Decoding JSON alone is not authentication.
+Token expiry|An expiry claim limits token lifetime under the verifier's policy. Handle clock tolerance narrowly and plan refresh or reauthentication without accepting expired tokens indefinitely.
+Enqueue|Enqueue adds work to a queue's accepted backlog. A broker may reject or block admission when capacity is exhausted, so producers need a defined response.
+Dequeue|Dequeue selects work for consumption under the queue's ordering policy. In brokers, delivery and final acknowledgment can be separate stages.
+Front and rear|The front identifies the next ordinary FIFO item and the rear the insertion end. Broker priority or redelivery policies can alter simple FIFO expectations.
+Front|The front of a FIFO queue contains its oldest pending item. Peek observes it without removing it; empty queues need explicit handling.
+rear|The rear is the insertion end of a FIFO queue. Circular array implementations wrap its index and distinguish full from empty state.
+Empty-queue handling|An empty queue may return an absence marker, block or signal an error depending on its API. Choose behavior appropriate to polling, workers and shutdown.
+@Getting Started
+LeetCode|LeetCode supplies original problem statements and an online judge. Getpath preserves the problem's original URL and tracks completion separately from judge acceptance.
+GFG|GeeksforGeeks provides programming articles and practice resources. Check the exact problem contract and source quality rather than assuming similar titles have identical requirements.
+DSArchive|DSArchive is the legacy name retained in the imported material. Getpath organizes that source syllabus with shared progress, library reading and direct learning links.
+DSA Fundamentals|Data structures organize information and algorithms operate on it. Choose representations from required operations, input size and correctness constraints.
+Big-O Notation|Big O describes an asymptotic upper bound on resource growth. For 100,000 inputs, n log₂n is about 1.66 million, but operation counts do not guarantee a particular runtime.
+@Introduction to C++
+C++ Pointers|A pointer refers to storage whose lifetime and type access rules must remain valid. nullptr represents absence; dangling pointers are not safe merely because they are non-null.
+Memory Management|Use containers and RAII ownership to release C++ resources automatically. Manual allocation requires matching destruction and deallocation on every path.
+@Introduction to Java
+Java Control Flow — Conditionals|Java conditions choose branches using boolean expressions. Place specific overlapping cases before general ones and test exact boundary values.
+Loops for DSA|Loops express traversal and repeated state updates. Write an invariant and account for total pointer movement rather than assuming every nested loop is quadratic.
+@Data Structure
+Java Data Types — Primitive|Java primitives include boolean, char and fixed-width numeric types. char stores a UTF-16 code unit, while integer arithmetic can overflow silently.
+Non-Primitive|Java reference types include classes, interfaces and arrays. A reference can be null and multiple references can share the same mutable object.
+Complexity Analysis (Time|Time complexity counts how work grows with input size under stated assumptions. Include sorting, preprocessing and repeated helper calls in the total.
+Space)|Space complexity measures memory growth, including recursion and auxiliary structures. State whether output and input storage are excluded from the reported extra space.
+Stack Types|Stacks may be implemented with arrays or linked nodes while retaining LIFO behavior. Specialized stacks can additionally maintain minima or monotonic candidates.
+Queue Types|FIFO queues, deques and priority queues use different removal policies. Choose the policy required by the algorithm rather than treating every queue as interchangeable.
+Graph Representation|Adjacency lists suit sparse graphs and neighbor traversal; matrices support direct edge lookup at quadratic space. Store direction and weight explicitly.
+Types|Graphs can be directed or undirected, weighted or unweighted, cyclic or acyclic. These properties determine which traversal and shortest-path algorithms are valid.
+@concept:it-stack-types-variants
+Variants|A min-stack tracks minima alongside values; a monotonic stack keeps only ordered candidates. Each variant preserves a different invariant beyond ordinary LIFO access.
+@concept:yes-queue-types-variants
+Variants|A deque permits both-end operations, a circular queue reuses array slots and a priority queue selects by rank. Their processing orders differ.
+@Core Recursive Patterns
+Recursion Types|Direct recursion calls itself, indirect recursion cycles through functions and tree recursion creates several child calls. Analyze depth and total calls separately.
+Patterns|Recursive patterns include divide-and-conquer, traversal and choice enumeration. The returned state and combination rule determine correctness, not the mere presence of recursion.
+Backtracking Deep Dive|Backtracking explores a choice, checks constraints and restores state before the next choice. Prune only when the partial state cannot lead to a valid completion.
+@Core Pointer Patterns
+Conquer Analysis (Master Theorem)|The Master Theorem applies to recurrences T(n)=aT(n/b)+f(n) under its conditions. Compare f(n) with n^(log_b a); not every irregular recurrence qualifies.
+Conquer — Classic Applications|Merge sort combines sorted halves, while binary search retains only one relevant half. The number of recursive branches and combine cost produce different complexities.
+Two Pointers — Fast|The fast pointer commonly advances two links while the slow pointer advances one. Check both fast and fast.next before taking two steps.
+Slow Variants|The slow pointer identifies a midpoint or participates in Floyd cycle detection. Initial positions determine which middle node is returned for even-length lists.
+Slow Pointers|A slow pointer advances at the smaller rate in paired traversal. It must follow the same next relation for the standard cycle-detection proof to apply.
+Sliding Window — Fixed|A fixed-size window updates its summary by one entering and one leaving value. Handle k=0 or k>n according to the stated contract.
+Variable Decision Guide|Use a variable window when expanding and shrinking can maintain a monotonic validity rule. Negative numbers can invalidate simple sum-threshold shrinking logic.
+@Core Prefix Patterns
+Prefix Sum|A padded prefix array stores the sum before each index. Range [l,r) equals prefix[r]−prefix[l] after linear preprocessing.
+Sliding Window — Decision Guide|Sliding windows suit sequential contiguous-range processing with reversible summaries. Prefix sums suit static range sums and combine with maps for nonmonotonic sum conditions.
+@Core Search Patterns
+Search boundaries|Choose an inclusive [left,right] or half-open [left,right) interval and state what it contains. Mixing conventions causes skipped answers or out-of-bounds access.
+Midpoint calculation|Compute a midpoint without overflowing the index sum. For nonnegative bounded indices, left+(right−left)/2 is a common safe form.
+Search interval update|Discard only the half proved impossible by the predicate. Ensure the next interval is strictly smaller, including when only one or two candidates remain.
+Termination conditions|Stop when the candidate interval is empty or its boundary has converged under the chosen invariant. Validate whether the final position is a found value or an insertion point.
+@Core Graph Tree Patterns
+DFS|DFS explores a branch before backtracking and suits subtree aggregation or cycle analysis. Use an explicit stack when recursive depth is unsafe.
+BFS — Complete Decision Guide|Choose BFS for shortest edge-count distance and level-order exploration in unweighted graphs. Use weighted alternatives when edge costs differ.
+@Core DP Patterns
+DP oneD Subarray|Subarray DP tracks a contiguous segment ending at the current position, as in Kadane's algorithm. Starting fresh and extending are distinct transitions.
+Subsequence Problems|A subsequence preserves order while allowing gaps. LIS and LCS therefore need different state from contiguous-subarray problems.
+DP twoD  Grid|Grid DP combines reachable predecessor cells in an acyclic movement order. Obstacles and unreachable states must not be initialized as valid zero-cost paths.
+Matrix Problems|Matrix DP is valid when transitions form a dependency order. Cyclic movement may instead require graph search or relaxation.
+@Core Greedy Patterns
+Greedy — Advanced Applications|Greedy scheduling and selection need an exchange or dominance argument. Weighted objectives can invalidate rules that are correct for unweighted counts.
+Proofs|A greedy proof shows an optimal solution can adopt the chosen step without worsening its objective. Then the remaining problem must retain the same structure.
+@Core Matrix Patterns
+Matrix — Advanced Search|A row-and-column sorted matrix supports staircase elimination from a suitable corner. Flattened binary search requires the stronger globally ordered-row condition.
+In-Place Operations|In-place matrix transformations reuse storage while preserving unread values. Square-matrix rotation can transpose then reverse rows, but rectangular shapes require different handling.
+@DSA Patterns Mastery
+Slow Pointer|The slow pointer moves one step while a fast pointer moves more. Its position can reveal a midpoint or a cycle meeting under the chosen initialization.
+Conquer DP|Divide-and-conquer DP optimization narrows candidate split ranges recursively. It requires monotonic optimal split indices, which must be proved for the recurrence.
+@00
+Variable declaration|In Figma, create a named variable in a collection with a supported value type. Use semantic names such as surface/background rather than a raw color label.
+Variable initialization|Set a Figma variable's initial value for each required mode. Check aliases resolve to compatible types and do not create circular references.
+Variable assignment|Bind a Figma variable to a supported design property or alias it to another variable. Updating the variable then changes all linked uses under the active mode.
+Variable scope|Figma variable scoping controls where a variable is offered or usable in design properties. It is a design-system constraint, not programming-language lexical scope.
+@01
+Merge|Git merge combines branch histories, usually preserving their separate commits. Resolve conflicts by understanding both changes and test the resulting combined behavior.
+Rebase|Git rebase replays commits onto a new base and changes their identities. Avoid rewriting shared history without coordination.
+@02
+Drag|A drag operation begins with a source and transferable data. Provide keyboard and touch alternatives because native desktop drag behavior is not universally accessible.
+Drop|A drop target accepts only intended data types and validates the resulting payload. A drag-and-drop interface must not trust filenames or external text automatically.
+@03
+Content box|The content box contains an element's content before padding, borders and margins. Under content-box sizing, declared width refers to this inner box.
+Padding|Padding creates space between content and border and is part of the element's background area. It differs from external margin.
+Border|A border surrounds content and padding and contributes to box dimensions. box-sizing determines whether declared width already includes it.
+Margin|Margin creates external spacing between boxes. Vertical margins can collapse in certain block-layout situations, unlike padding.
+box-sizing|border-box includes padding and border in the declared width/height. Margin remains outside that size.
+Variable declaration|Declare a CSS custom property with a --name inside a selector. It participates in the cascade rather than acting like a JavaScript local variable.
+Variable initialization|A CSS custom property's declared token value becomes available where the cascade selects it. var(--name,fallback) supplies a fallback when the referenced value is unavailable or invalid as a custom property.
+Variable assignment|Override a custom property in a more specific scope or through style.setProperty. Consumers using var() update through normal style computation.
+Variable scope|CSS custom properties ordinarily inherit through the element tree and follow cascade rules. A declaration on :root provides broad defaults that descendants can override.
+Flex containers|display:flex establishes a flex formatting context for direct children. Nested descendants do not become flex items unless their own parent establishes a context.
+Flex items|Direct children of a flex container participate in flex sizing. Their default minimum size can prevent shrinking, so min-width:0 may be needed for long content.
+Main and cross axes|The main axis follows flex-direction and the cross axis is perpendicular. Alignment properties refer to these axes, not permanently to horizontal and vertical directions.
+Main|The main flex axis runs along row or column according to flex-direction. justify-content distributes available space along that axis.
+cross axes|The cross axis is perpendicular to the main axis. align-items positions items across it, while wrapping can create multiple flex lines.
+flex-direction|flex-direction selects row, column and their reversed variants. Visual reversal does not necessarily change DOM reading or keyboard focus order.
+justify-content|justify-content distributes leftover space along the main axis after sizing. It cannot create free space when items already consume the full available size.
+align-items|align-items sets cross-axis alignment for flex items. stretch affects eligible auto-sized items, while baseline aligns text baselines.
+flex-wrap|flex-wrap permits items to move onto additional lines when needed. Each line performs its own flex layout, so columns do not automatically align like a grid.
+flex-grow|flex-grow shares positive free space in proportion to growth factors. It does not directly specify final percentage widths.
+flex-shrink|flex-shrink distributes negative free space with scaling based on base sizes. Minimum-size constraints can still prevent an item from shrinking enough.
+flex-basis|flex-basis supplies the initial main-axis size used by flex sizing. It interacts with width/height, content size and growth/shrink factors.
+@04
+Variable declaration|Declare JavaScript bindings with let or const for block scope. var has function scope and different hoisting behavior.
+Variable initialization|Initialization supplies a binding's first value. let/const bindings are inaccessible in their temporal dead zone before initialization.
+Variable assignment|Assignment changes a mutable binding's value. const prevents rebinding but does not freeze an object referenced by that binding.
+Variable scope|Lexical scope determines which binding a name refers to from source structure. Closures retain access to enclosing bindings after the outer call returns.
+Boolean values|JavaScript booleans are true and false, while conditions can coerce other values. Nonempty strings such as "false" are truthy.
+Numbers|JavaScript Number uses IEEE-754 floating point and has a limited exact-integer range. Use BigInt for suitable larger integer arithmetic without mixing it blindly with Number.
+Strings|JavaScript strings are immutable UTF-16 sequences. String length counts code units, which can differ from Unicode code points and visible characters.
+Null values|null explicitly represents an absent value, while undefined commonly represents a missing or uninitialized result. typeof null is historically "object" and should not guide null checks.
+Type conversion|Explicit conversion with Number or String is clearer than relying on coercion. Equality and arithmetic operators have different coercion rules.
+@05
+Interfaces|A TypeScript interface describes an object's shape and can participate in declaration merging. It has no runtime validation behavior by itself.
+Types|Type aliases name object shapes, unions and other type expressions. Unlike interfaces, they do not reopen through ordinary declaration merging.
+any|any disables much of TypeScript's checking for a value and propagates unchecked assumptions. Restrict it at boundaries and replace it with validated types where possible.
+unknown|unknown accepts any value but requires narrowing before specific operations. It is safer than any for unvalidated external data.
+@07
+Server|React Server Components execute in the server/build environment supported by the framework. Keep secrets there and pass only supported serializable data across client boundaries.
+Client Components|Client Components support browser interaction and client-side hooks in the framework's model. The client boundary determines shipped JavaScript and must not expose server secrets.
+@10
+Create operations|MongoDB inserts create documents subject to validation and index constraints. Use a stable identifier or deduplication policy for retried creation requests.
+Read operations|MongoDB reads filter and project documents, with consistency depending on configured read behavior. Index the actual predicates and bound returned results.
+Update operations|MongoDB updates should use atomic operators or conditional filters for concurrent changes. A read-modify-write sequence can lose updates without coordination.
+Delete operations|MongoDB deletes remove documents matching a filter. Use precise predicates and check affected counts before treating a destructive operation as successful.
+Embedded|Embedding stores related data inside one MongoDB document. It supports local atomic changes but must respect document size and update-growth patterns.
+Referenced|References connect separate MongoDB documents by identifiers. They avoid unbounded embedded growth but require additional retrieval and consistency handling.
+@11
+Variable declaration|A Java declaration fixes a variable's static type, explicitly or through local var inference. A local variable must be definitely assigned before it is read.
+Variable initialization|Java fields receive default values, but local variables require definite assignment. Constructors should establish valid object state before the instance is used.
+Variable assignment|Java assignment copies a primitive value or an object reference. It does not clone the referenced object.
+Variable scope|A Java local variable is visible within its lexical declaration scope. Scope and object lifetime differ because referenced objects can outlive the declaring block.
+Array indexing|Java arrays use zero-based indices from 0 to length−1. Access outside that range throws ArrayIndexOutOfBoundsException.
+Array traversal|Traverse a Java array by index when positions matter or enhanced for when only values are needed. Reassigning the loop variable does not replace the array element.
+Array insertion|A Java array cannot grow in place. Insert by shifting within available logical capacity or allocate a larger array/use ArrayList.
+Array deletion|Deletion from a fixed Java array usually shifts elements and reduces a separate logical size. Clear unused reference slots when retaining them would keep objects alive unnecessarily.
+Array bounds|Check both lower and upper bounds before access. A zero-length array is valid but has no accessible element.
+G1|G1 is a region-based JVM garbage collector designed to balance throughput and pause goals. Pause targets are goals, not hard real-time guarantees.
+ZGC|ZGC performs much garbage-collection work concurrently to reduce pause times. Evaluate its supported JDK version, memory overhead and workload behavior before choosing it.
+@14
+Atomicity|Transaction atomicity means its database changes commit together or are rolled back. External HTTP calls are not automatically included in that database transaction.
+Consistency|ACID consistency means transactions preserve enforced database invariants. It is distinct from distributed consistency models such as linearizability.
+Isolation|Isolation controls interactions between concurrent transactions. Weaker levels allow specific anomalies, so select a level matching the business invariant.
+Durability|Durability means acknowledged commits survive failures within the configured storage guarantees. Replication and flush settings affect the actual failure protection.
+Array indexing|PostgreSQL arrays commonly use one-based lower bounds but can store other bounds. Inspect array_lower/array_upper rather than assuming Java-style indexing.
+Array traversal|PostgreSQL unnest expands array elements into rows. Use ordinality when element position must remain visible.
+Array insertion|Array append/prepend or concatenation produces an updated array value. Updating an array column rewrites the relevant stored value rather than mutating a Java-like object.
+Array deletion|Array removal functions remove matching values under documented semantics. Use a normalized child table when individual elements need independent identity or constraints.
+Array bounds|PostgreSQL arrays have dimension bounds that can differ from 1..length. Null and empty arrays also need distinct handling in queries.
+@19
+Lazy|Lazy association loading defers retrieval until needed under provider rules. Access outside the persistence context can fail or require an explicit fetch plan.
+Eager|Eager loading requests association availability with the owning load but may still use multiple SQL queries. It does not guarantee one efficient join.
+@20
+AuthN|Authentication establishes the caller's identity through verified credentials. A decoded token or supplied username alone does not authenticate the caller.
+AuthZ|Authorization decides whether an authenticated or anonymous caller may perform a particular action. Check resource ownership and tenant boundaries as well as broad roles.
+@23
+HTTP|HTTP normally models requests and responses, with streaming possible within responses. It is suitable for ordinary resource access and server-sent event streams.
+WS|WebSocket maintains a bidirectional connection after an initial handshake. Applications must define message validation, authorization, heartbeat and reconnect behavior.
+SSE|Server-Sent Events stream server-to-client text over HTTP. They suit notifications where the client can send ordinary HTTP requests separately.
+@31
+Ports|A port defines an application-facing or application-required capability. Its contract belongs to the core's needs rather than a vendor SDK's entire interface.
+Adapters|An adapter translates a technology-specific interface into a port. Keep protocol, persistence and provider error handling at this boundary.
+Repos|Repository output ports describe how aggregates are retrieved and persisted. Avoid leaking database sessions or query-builder internals into the domain.
+Messaging|A messaging output port expresses publication intent. Its adapter must define delivery, retry and transaction coordination rather than pretending every send is infallible.
+@33
+Latency|Latency is elapsed time for one operation, including queueing and network delay. Tail percentiles reveal slow experiences hidden by the average.
+Throughput|Throughput is completed work per unit time. Raising concurrency can increase throughput until a bottleneck saturates and waiting time grows.
+Vertical|Vertical scaling increases resources on one node. It simplifies some coordination but has machine limits and does not alone remove a single failure point.
+Horizontal Scaling|Horizontal scaling adds nodes and distributes work. Shared state, partitioning and load balancing determine whether added nodes provide useful capacity.
+L4|Layer-4 load balancing routes transport connections without full HTTP awareness. It suits protocols or performance needs that do not require path-based routing.
+L7|Layer-7 load balancing interprets application requests such as HTTP paths and headers. This enables richer routing but adds protocol-aware processing.
+Round Robin|Round robin rotates requests or connections through eligible backends. It assumes reasonably comparable capacity unless weights adjust the distribution.
+Least Conn|Least-connections routing favors a backend with fewer active connections. Connection count may not reflect actual work when requests have very different costs.
+IP Hash|IP hashing creates affinity by mapping a client address to a backend. Shared NAT addresses and address changes can produce imbalance or broken affinity.
+Consistent Hash|Consistent hashing reduces key remapping when nodes change. Virtual nodes or weights help balance uneven placement and capacity.
+LRU|Least-recently-used eviction removes the entry not accessed for the longest time. A scan larger than the cache can displace otherwise useful entries.
+LFU|Least-frequently-used eviction favors frequently accessed entries. Aging or decay helps prevent old popular entries from occupying the cache forever.
+FIFO|First-in-first-out eviction removes the oldest inserted entry regardless of later access. It is simple but may evict frequently used data.
+SQL|Relational SQL systems model structured relations and support rich joins and constraints. Specific engines differ in transactions, scaling and operational behavior.
+NoSQL|NoSQL covers several models, including documents, key-value and wide-column stores. Choose a specific engine's guarantees rather than inferring them from this broad label.
+Raft|Raft coordinates a replicated log through leader election and quorum acknowledgment. It distinguishes safety from progress during communication failures.
+Paxos|Paxos uses intersecting quorums to agree on values under a defined fault model. Practical replicated-log systems add substantial machinery beyond the basic consensus step.
+At-Least-Once|At-least-once delivery retries until acknowledgment under its service assumptions, so duplicates are possible. Consumers need idempotent effects or deduplication.
+Exactly-Once|Exactly-once guarantees apply to a precisely defined processing boundary. A broker transaction does not automatically make an external payment or database update exactly once.
+@34
+Monolith|A monolith packages application capabilities into one deployment. It can still be well modularized and may simplify transactions and operations.
+Modular|A modular monolith enforces capability boundaries within one process. Separate public interfaces and data ownership make changes easier without immediate network distribution.
+Microservices|Microservices provide independent deployment and ownership through networked boundaries. They introduce distributed failures, contract evolution and data consistency costs.
+@37
+Containers|Containers isolate processes using host-kernel facilities and packaged filesystems. They share the kernel and need least-privilege runtime configuration.
+VMs|Virtual machines run guest operating systems on virtualized hardware. They provide a different isolation and resource-overhead trade-off from containers.
+@45
+Scrum|Scrum organizes product work through goals, timeboxed sprints and inspection/adaptation events. It does not prescribe every engineering practice needed for quality.
+Kanban|Kanban visualizes work and limits work in progress to improve flow. Explicit policies and measured cycle time help identify bottlenecks.
+XP|Extreme Programming emphasizes practices such as test-driven development, pairing and continuous integration. Its technical practices support frequent safe change.
+SAFe|SAFe is a framework for coordinating work across larger organizations. Evaluate its practices against actual coordination needs rather than adopting every ceremony automatically.
+PO|The Product Owner is accountable for maximizing product value and ordering the Product Backlog. Clear decisions matter more than acting as a request forwarding role.
+SM|The Scrum Master supports understanding and effectiveness of Scrum and helps remove impediments. The role is not simply assigning tasks or running status meetings.
+Dev|Developers are accountable for creating a usable increment and managing their plan toward the Sprint Goal. Quality is part of delivery, not a separate later phase.
+Standup|The Daily Scrum inspects progress toward the Sprint Goal and adapts the plan. It should enable coordination rather than become a manager-directed activity report.
+Planning|Sprint Planning connects a valuable goal with selected work and an actionable plan. Capacity and uncertainty limit what can responsibly be forecast.
+Review|The Sprint Review inspects the increment with stakeholders and adapts future direction. It is more than a presentation of completed tickets.
+Retro|A retrospective selects improvements to the team's way of working. Choose a small actionable change and check its effect later.
+@46
+Nit|A nit is an optional minor suggestion that should not block an otherwise correct change. Label it clearly so the author does not infer a mandatory requirement.
+Blocking|A blocking review comment identifies an issue that must be resolved before approval. Explain the concrete correctness, security or contract impact.
+@48
+Runtime|Runtime composition loads independently delivered frontend parts while the application runs. Handle unavailable remotes and incompatible shared dependencies.
+Build-Time Composition|Build-time composition assembles frontend modules into a release before deployment. It improves consistency but couples the assembly to a coordinated build.
+Server State|Server state is authoritative remote data with fetching, freshness and invalidation concerns. A local cache should not silently become a competing source of truth.
+Client State|Client state describes local interaction such as an open dialog or selected tool. Keep derived values computed rather than duplicated in separate stores.
+URL State|URL state captures shareable navigation, filters and search queries. Validate parsed values and avoid placing private data in a public URL.
+Form State|Form state tracks drafts, validation, touched fields and submission. Preserve edits across recoverable failures and reconcile server validation explicitly.
+@52
+Application|Application-level sharding makes the application responsible for locating the correct shard. Routing metadata, migrations and cross-shard operations become explicit engineering duties.
+DB-Level|Database-managed sharding delegates placement and routing to the engine. Query and transaction limitations still depend on the selected product and shard key.
+@54
+IC|The Incident Commander coordinates priorities, ownership and the response plan. Delegating investigation prevents the coordinator from becoming the sole debugger.
+Comms|The communications role maintains accurate incident updates for users and stakeholders. Separate confirmed impact from hypotheses and publish the next update time.
+@55
+Unleash|Unleash manages feature flags and targeting under configured environments. Secure administrative changes and define fallback values when the flag service is unavailable.
+LaunchDarkly|LaunchDarkly provides managed feature targeting and rollout controls. Keep sensitive targeting data minimal and remove flags once their lifecycle ends.
+@58
+jqwik|jqwik provides property-based testing on the JVM. Define invariants and generators that include meaningful boundaries, then retain minimized counterexamples.
+fast-check|fast-check generates JavaScript/TypeScript test inputs and shrinks failures. Use independent properties rather than reproducing the implementation inside the assertion.
+@60
+iText|iText creates and processes PDFs with features and licensing that vary by edition. Review distribution obligations and embed fonts needed by the document's text.
+PDFBox|Apache PDFBox reads and writes PDF documents in Java. Verify layout, font coverage and memory behavior for the actual document sizes.
+@66
+Groovy|Gradle's Groovy DSL offers dynamic build scripting with Groovy syntax. Declare task inputs and outputs explicitly regardless of language flexibility.
+Kotlin DSL|Gradle's Kotlin DSL provides statically typed build scripts and editor support. Type-safe syntax does not automatically make build actions hermetic or cache-correct.

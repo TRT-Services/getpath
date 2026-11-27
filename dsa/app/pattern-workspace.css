@@ -1,0 +1,11 @@
+.pattern-summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-top:12px;color:var(--soft-ink);font-size:13px;line-height:1.6}
+.pattern-navigation{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pattern-navigation button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:10px 14px;font:inherit;font-size:12px;cursor:pointer}
+.pattern-navigation button:hover:not(:disabled){border-color:var(--green);color:var(--green)}
+.pattern-navigation button:disabled{opacity:.45;cursor:default}
+#catalog-table .pattern-name-link{display:block;border:0;background:none;padding:4px 0;text-align:left;font-size:15px;cursor:pointer;color:var(--ink)}
+#catalog-table .pattern-name-link:hover{text-decoration:underline;color:var(--green)}
+.pattern-practice-link{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:4px;border:0;background:none;padding:5px 0;color:var(--green);font:inherit;font-size:12px;line-height:1.5;text-align:left;cursor:pointer}
+.pattern-practice-link:hover{text-decoration:underline}
+.pattern-navigation button:focus-visible,.pattern-name-link:focus-visible,.pattern-practice-link:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:600px){.pattern-summary{flex-direction:column}.pattern-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pattern-navigation button:first-child{grid-column:1/-1}.pattern-navigation button{padding:10px 8px}.pattern-practice-link{max-width:100%;white-space:normal}}

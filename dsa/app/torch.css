@@ -1,0 +1,72 @@
+/* Quiet reading light; does not intercept interaction or change the chosen theme. */
+[data-torch-toggle].torch-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  white-space: nowrap;
+}
+[data-torch-toggle][aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+html[data-reading-torch] body { padding-bottom: 180px; }
+#reading-torch {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: radial-gradient(circle var(--torch-size, 240px) at var(--torch-x, 50vw) var(--torch-y, 42vh), transparent 45%, rgb(12 16 14 / var(--torch-dim, .65)) 100%);
+}
+.torch-controls {
+  position: fixed;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 101;
+  width: min(370px, calc(100% - 24px));
+  padding: 12px 16px 8px;
+  border: 1px solid #526158;
+  border-radius: 14px;
+  background: #222925;
+  color: #e3e9e5;
+  box-shadow: 0 6px 24px #0003;
+  font-size: 12px;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+.torch-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.torch-heading strong { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.torch-heading button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #62796a;
+  border-radius: 8px;
+  background: #303e34;
+  color: #e3e9e5;
+  font: inherit;
+}
+.torch-controls p { color: #b6c3ba; margin: 2px 0 8px; font-size: 11px; }
+.torch-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.torch-sliders label { min-width: 0; font-size: 11px; color: #d0dfd5; }
+.torch-sliders output { margin-left: 4px; color: #b6c3ba; white-space: nowrap; }
+.torch-sliders input { display: block; width: 100%; min-width: 0; height: 44px; margin: 0; accent-color: #b0c4b7; cursor: pointer; }
+.torch-controls :focus-visible { outline: 2px solid #d0dfd5; outline-offset: 3px; }
+/* Native dialogs and certificates keep their own focus and brightness. */
+body:has(dialog[open]) :is(#reading-torch, .torch-controls) { visibility: hidden; }
+@media (max-width: 600px) {
+  [data-torch-toggle] .torch-label { display: none; }
+  .torch-controls { right: 12px; }
+}
+@media print {
+  html[data-reading-torch] body { padding-bottom: 0; }
+  #reading-torch, .torch-controls, [data-torch-toggle] { display: none !important; }
+}

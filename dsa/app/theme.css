@@ -1,0 +1,64 @@
+html[data-theme=dark]{--bg:#101a15;--ink:#dae8df;--muted:#a2b3a8;--line:#2c4033;--green:#81cba7;--mint:#203b2b;background:var(--bg);color:var(--ink)}
+html[data-theme=dark] body{background:var(--bg);color:var(--ink)}
+html[data-theme=dark] :is(.sidebar,.topbar,.panel,.modal,.detail-dialog,.path-card,.stat-card,.certificate-dialog,.search-field,.form-input,select){background:#19271f;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] :is(.brand,.profile-copy strong,.breadcrumb strong,.problem-title,.workspace-heading h2,.section-heading h2,.aside-heading h2,.path-card strong,.leader-name,.detail-dialog h2,.modal h2){color:#e1ede6}
+html[data-theme=dark] :is(.page-heading p,.page-heading h1 span,.workspace-heading p,.problem-subtitle,.profile-copy>span,.sidebar-note p,.path-card-copy>span,.stat-label,.stat-foot,.stat-value>span,.save-state,.muted,.small,.detail-description,.detail-section p,.detail-section li,.detail-check,.detail-note-caption,.modal>p,.help-steps span,.form-label,.privacy-note p,.activity-caption,.certificate-intro,.certificate-legacy,.leaderboard-labels,.difficulty-row,.difficulty-row>span:last-child,.progress-caption,.table-footer,.pagination>span,.progress-ring span){color:#a7bbb0}
+html[data-theme=dark] .nav-item{color:#b1c1b7}
+html[data-theme=dark] .nav-item.active{background:#243f30;color:#a4e1c0}
+html[data-theme=dark] .nav-item:hover{background:#22372a;color:#b4e7ce}
+html[data-theme=dark] .button-white{background:#24392c;border-color:#3a5042;color:#d8e9df}
+html[data-theme=dark] .button-white:hover{background:#2c4435}
+html[data-theme=dark] .button-green{background:#81cba7;color:#113b25}
+html[data-theme=dark] .button-green:hover{background:#9adda7}
+html[data-theme=dark] :is(.nav-count,.count-badge,.catalog-tab>span,.topic-tag,.filter-chip,.resource-label){background:#2a3c30;color:#b8d3c3}
+html[data-theme=dark] :is(.catalog-tab,.text-link,.detail-resource,.detail-section summary){color:#9bd9b7}
+html[data-theme=dark] .catalog-tab.active{color:#c4f0d7}
+html[data-theme=dark] :is(thead,.leaderboard-labels){background:#1e3025;color:#b1c8bb;border-color:var(--line)}
+html[data-theme=dark] th{color:#b2c7bb}
+html[data-theme=dark] td{border-color:#293d30}
+html[data-theme=dark] :is(tbody tr:hover,tbody tr.completed){background:#1d3125}
+html[data-theme=dark] tbody tr.completed .problem-title{color:#a8d1b8}
+html[data-theme=dark] .solve-checkbox{background:#15271c;border-color:#54735d}
+html[data-theme=dark] .solve-checkbox:checked{background:#398d64;border-color:#5da77e}
+html[data-theme=dark] .difficulty.easy,html[data-theme=dark] .difficulty.beginner{background:#254331;color:#b0dfc2}
+html[data-theme=dark] .difficulty.medium,html[data-theme=dark] .difficulty.intermediate{background:#493d22;color:#efd294}
+html[data-theme=dark] .difficulty.hard,html[data-theme=dark] .difficulty.advanced{background:#4e2b2d;color:#edafb4}
+html[data-theme=dark] :is(.row-action,.icon-button,.inline-icon){color:#a4bcad}
+html[data-theme=dark] .row-action.saved{color:#a0dfb8}
+html[data-theme=dark] .row-action.saved .icon{fill:#2e573c}
+html[data-theme=dark] :is(.icon-button:hover,.row-action:hover,.topic-tag:hover){background:#2c4635;color:#b3edca}
+html[data-theme=dark] .welcome-banner{background:linear-gradient(110deg,#213b2a,#283e28);border-color:#37533b}
+html[data-theme=dark] .banner-copy h2{color:#c3e4cf}
+html[data-theme=dark] :is(.banner-copy p,.banner-kicker){color:#b3cbb7}
+html[data-theme=dark] .banner-illustration{background:#2d5138;border-color:#416745;color:#b8dfc4;box-shadow:none}
+html[data-theme=dark] .sidebar-note{background:#203528;border-color:#37513d}
+html[data-theme=dark] :is(.sidebar-note strong,.note-icon){color:#c2dfcc}
+html[data-theme=dark] .progress-ring>div{background:#19271f}
+html[data-theme=dark] :is(.difficulty-track,.mini-progress){background:#304437}
+html[data-theme=dark] .activity-block{background:#283d2f;border-color:#3a5242;color:#bad9c6}
+html[data-theme=dark] .activity-day.future .activity-block{background:#1b2d21}
+html[data-theme=dark] .activity-day.active .activity-block{background:#3e7653;border-color:#508c63;color:#d5f1df}
+html[data-theme=dark] .daily-card{background:#342f20;border-color:#50452d}
+html[data-theme=dark] :is(.daily-label,.daily-card h2,.daily-meta){color:#e4d2aa}
+html[data-theme=dark] .daily-card>.button{background:#443c27;border-color:#665b3c;color:#f0dfbb}
+html[data-theme=dark] .detail-section pre{background:#0e1d14;color:#c7dfcf}
+html[data-theme=dark] .detail-section textarea{background:#15231a;border-color:#3d5a45;color:#daeade}
+html[data-theme=dark] :is(.detail-top,.detail-section,.detail-resource,.detail-section details,.leader-row,.profile-button){border-color:var(--line)}
+html[data-theme=dark] .help-steps li:before{background:#2c4935;border-color:#44694e;color:#c0e9cc}
+html[data-theme=dark] .migration-notice{background:#403a25;color:#e6d2a1}
+html[data-theme=dark] :is(.account-error,.empty-state strong){color:#dec7a1}
+html[data-theme=dark] .empty-state p{color:#adbdaf}
+html[data-theme=dark] .avatar{background:#494030;color:#e7d4ad}
+html[data-theme=dark] .certificate-sheet{background:#fff;color:#244c37;outline-color:#edf3ea}
+html[data-theme=dark] :is(.journey-card,.journey-stage,.journey-panel,.journey-step){background:#192b20;border-color:#385141;color:#d3e6d9}
+html[data-theme=dark] :is(.tools-panel,.tools-dialog,.notebook-window,.tools-card){background:#192b20;color:var(--ink);border-color:var(--line)}
+@media print{html[data-theme=dark]{--ink:#26323d;--green:#15735b;--line:#e7ecef;background:#fff;color:#26323d}}
+
+html[data-theme=dark]{--surface:#19271f}
+html[data-theme=dark] .tools-launcher{color:#123b25}
+html[data-theme=dark] .tools-launcher:hover{color:#e1ede6;background:#28593e}
+html[data-theme=dark] .community-day{background:#304838}
+html[data-theme=dark] .community-day[data-level="1"]{background:#426d4b}
+html[data-theme=dark] .community-day[data-level="2"]{background:#579364}
+html[data-theme=dark] .community-day[data-level="3"]{background:#73b681}
+html[data-theme=dark] .community-day[data-level="4"]{background:#a3dbae}

@@ -1,0 +1,173 @@
+/* Readable text and touch controls over the compact dashboard layout. */
+:root{font-size:14px}
+.sidebar{overflow-y:auto;overscroll-behavior:contain}
+.brand-sub{font-size:8px}
+.workspace-label{font-size:10px;letter-spacing:1.4px}
+.nav-item{font-size:13px}
+.nav-count{font-size:10px}
+.sidebar-note strong,.profile-copy strong{font-size:12px}
+.sidebar-note p,.profile-copy>span{font-size:11px;line-height:1.7}
+.breadcrumb{font-size:12px}
+.save-state{font-size:11px}
+.button{font-size:12px}
+.button-small{font-size:11px}
+.text-link{font-size:11px}
+.eyebrow{font-size:9px}
+.page-heading p{font-size:12px}
+.banner-kicker{font-size:9px}
+.banner-copy p{font-size:12px;line-height:1.7}
+.stat-label{font-size:12px}
+.stat-value>span{font-size:11px}
+.stat-foot{font-size:10px}
+.section-heading h2{font-size:15px}
+.path-card{display:grid;grid-template-columns:31px minmax(0,1fr);align-items:start;min-height:120px;padding:16px 12px;gap:10px}
+.path-card-copy{padding-right:7px;gap:7px}
+.path-card strong{font-size:12px;line-height:1.5}
+.path-card-copy>span{font-size:11px;line-height:1.65}
+.path-card-copy>.path-meta{font-size:10px;line-height:1.5}
+.path-card>span:last-child{top:19px;right:7px}
+.workspace-heading h2{font-size:16px}
+.workspace-heading p{font-size:11px;line-height:1.7}
+.count-badge{font-size:11px}
+.catalog-tab{font-size:12px}
+.catalog-tab>span{font-size:10px}
+.filters{flex-wrap:wrap}
+.search-field{height:38px;min-width:170px}
+.search-field input{font-size:12px}
+.search-field>span .icon{width:16px;height:16px}
+select{font-size:12px;min-height:38px}
+.select-wrap select{max-width:150px}
+.filter-more{height:38px;width:38px}
+.extra-filters label{font-size:11px}
+.filter-chip,.clear-filters{font-size:11px}
+.active-filters{gap:7px}
+th{font-size:10px;letter-spacing:.1px;height:40px}
+td{font-size:12px;padding:13px 8px}
+.problem-title{font-size:13px;line-height:1.6}
+.problem-subtitle{font-size:10px;line-height:1.5}
+.solve-checkbox{width:18px;height:18px}
+.solve-checkbox:checked:after{left:5px;top:2px;width:5px;height:9px}
+.difficulty{font-size:10px;padding:5px 7px}
+.topic-tag,.tag-overflow{font-size:10px}
+.row-action{min-width:30px;min-height:32px;padding:6px}
+.row-action .icon{width:15px;height:15px}
+.table-footer,.pagination>span{font-size:10px}
+.pagination select{font-size:10px}
+.empty-state strong{font-size:14px}
+.empty-state p{font-size:12px}
+.aside-heading h2{font-size:13px}
+.aside-heading .small{font-size:10px}
+.progress-ring span{font-size:10px}
+.difficulty-row{font-size:11px;grid-template-columns:43px 1fr 49px}
+.difficulty-row>span:last-child{font-size:10px}
+.progress-caption,.activity-caption{font-size:10px;line-height:1.7}
+.activity-day{font-size:10px}
+.daily-label{font-size:9px;letter-spacing:.9px;line-height:1.6}
+.daily-meta{font-size:11px}
+.daily-card h2{font-size:17px;line-height:1.5}
+.privacy-note p{font-size:10px;line-height:1.8}
+.page-footer,.page-footer button{font-size:10px;line-height:1.8}
+.page-footer strong{font-size:11px}
+.detail-description,.detail-section p,.detail-section li,.detail-check,.detail-resource,.detail-section textarea{font-size:13px;line-height:1.8}
+.detail-section h3{font-size:14px}
+.detail-note-caption,.detail-section .small,.detail-dialog .muted{font-size:11px}
+.modal p,.help-steps span,.form-label{font-size:13px;line-height:1.8}
+.modal .small{font-size:11px}
+@media(max-width:1100px) and (min-width:651px){
+  .path-card{display:flex;min-height:160px}
+  .path-card strong{font-size:12px}
+  .path-card-copy>span{font-size:10px}
+  .stat-label{font-size:11px}
+  .select-wrap select{max-width:135px}
+}
+@media(max-width:650px){
+  .nav-item{font-size:13px}
+  .workspace-label{font-size:10px}
+  .topbar{gap:8px}
+  .breadcrumb{font-size:11px}
+  .save-state{font-size:10px;max-width:115px}
+  .topbar .button{font-size:10px}
+  .page-heading h1{font-size:26px}
+  .page-heading p{font-size:12px;max-width:290px}
+  .eyebrow{font-size:8px;letter-spacing:1.2px}
+  .banner-kicker{font-size:8px;letter-spacing:1px}
+  .banner-copy h2{font-size:16px}
+  .banner-copy p{font-size:11px}
+  .welcome-banner>.button{font-size:12px}
+  .stat-card{min-height:138px;padding-bottom:38px}
+  .stat-label{font-size:10px;line-height:1.5;min-height:30px}
+  .stat-value>span{font-size:9px}
+  .stat-foot{font-size:9px;line-height:1.5;bottom:10px}
+  .section-heading h2{font-size:13px;max-width:180px}
+  .section-heading .text-link{font-size:10px;max-width:115px}
+  .path-card{display:flex;min-height:137px;padding:13px 10px;gap:11px}
+  .path-card-copy{padding-right:0;gap:7px}
+  .path-card strong{font-size:11px;line-height:1.5;min-height:32px}
+  .path-card-copy>span:not(.path-meta){display:none}
+  .path-card-copy>.path-meta{font-size:9px;line-height:1.5;margin-top:0}
+  .workspace-heading h2{font-size:14px}
+  .workspace-heading p{font-size:10px}
+  .workspace-heading>.button{font-size:10px}
+  .count-badge{font-size:10px}
+  .catalog-tabs{gap:21px}
+  .catalog-tab{font-size:11px}
+  .catalog-tab>span{font-size:9px}
+  .search-field{height:39px}
+  .search-field input{font-size:12px}
+  .select-wrap select{font-size:11px;max-width:none}
+  .extra-filters{grid-template-columns:1fr 1fr}
+  .extra-filters select{font-size:11px}
+  th{font-size:9px}
+  th:nth-child(2){width:auto}
+  th:nth-child(3){width:76px}
+  .topics-column,.topics-cell{display:none}
+  .check-column{width:32px}
+  .actions-column{width:69px}
+  td{padding:13px 5px}
+  .problem-title{font-size:12px}
+  .problem-subtitle{font-size:9px}
+  .difficulty{font-size:10px;padding:5px}
+  .row-action{min-width:29px;padding:6px}
+  .row-action .icon{width:14px;height:14px}
+  .table-footer{font-size:9px;align-items:flex-start;line-height:1.7}
+  .table-footer>span{max-width:105px}
+  .pagination{gap:3px}
+  .pagination>span{font-size:9px}
+  .pagination select{font-size:9px}
+  .aside-heading h2{font-size:12px}
+  .aside-heading .small{font-size:9px}
+  .progress-ring span{font-size:9px}
+  .difficulty-row{font-size:10px;grid-template-columns:37px 1fr 35px}
+  .difficulty-row>span:last-child{font-size:9px}
+  .progress-caption,.activity-caption{font-size:9px}
+  .activity-day{font-size:9px}
+  .daily-label{font-size:8px;letter-spacing:.5px}
+  .daily-meta{font-size:10px}
+  .daily-card h2{font-size:14px}
+  .daily-card>.button{font-size:10px}
+  .privacy-note p{font-size:10px}
+  .page-footer{font-size:9px;flex-wrap:wrap}
+  .page-footer strong{font-size:10px}
+  .page-footer>span,.page-footer>div{max-width:none}
+  .page-footer button{font-size:9px}
+}
+/* Keep the working table close to the first screen without shrinking text. */
+.brand-sub{font-size:7px;letter-spacing:1.2px;white-space:nowrap}
+main{padding-top:29px}
+.page-heading{margin-bottom:20px}
+.welcome-banner{min-height:104px;padding:17px 23px;margin-bottom:19px}
+.banner-illustration{width:66px;height:66px;border-radius:18px}
+.stat-card{min-height:108px;padding-top:17px;padding-bottom:31px}
+.stats-grid{margin-bottom:24px}
+@media(max-width:650px){
+  main{padding-top:22px}
+  .page-heading p{line-height:1.65}
+  .welcome-banner{padding:16px;gap:10px}
+  .banner-illustration{width:44px;height:44px;border-radius:12px}
+  .banner-illustration .icon{width:25px;height:25px}
+  .banner-copy{flex-basis:calc(100% - 59px)}
+  .banner-copy h2{font-size:15px;line-height:1.4}
+  .banner-copy p{line-height:1.5}
+  .welcome-banner>.button{margin-left:54px}
+  .stat-card{min-height:124px;padding-top:12px;padding-bottom:35px}
+}

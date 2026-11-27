@@ -1,0 +1,247 @@
+@13
+Architecture|JDBC connects Java code to database drivers through standard interfaces. The application owns transaction boundaries, while a driver translates calls into database protocol operations.
+DriverManager|DriverManager obtains a connection from an installed JDBC driver. Production applications normally use a configured DataSource and pool rather than opening a new physical connection per query.
+Connection Pooling|A pool reuses a bounded number of physical connections. Close each borrowed connection promptly; increasing the pool beyond database capacity can worsen latency.
+PreparedStatement|A prepared statement separates SQL structure from bound values. Bind user values to prevent injection; table names and sort directions still require allowlisted construction.
+ResultSet|A ResultSet is a cursor over query output. Call next before reading, use matching column types and close the result alongside its statement.
+Batch|Batch execution groups repeated statements to reduce round trips. Choose transaction boundaries explicitly and inspect partial-failure information before retrying a failed batch.
+Transactions|Disable auto-commit when several JDBC operations must succeed together. Commit on success, roll back on failure and restore connection settings before returning it to a pool.
+Lifecycle|A servlet container initializes a servlet, dispatches requests and eventually destroys it. Concurrent requests may share the same instance, so request-specific data must not live in mutable fields.
+Request/Response|The request carries method, headers and body; the response carries status, headers and output. Set status and headers before committing response bytes.
+Sessions|An HTTP session associates server-side state with a client identifier. Rotate the identifier after authentication and expire it after logout or an appropriate inactivity period.
+Cookies|Cookies attach small name-value pairs to matching requests. Use Secure, HttpOnly and an appropriate SameSite policy for session cookies; never trust cookie values without validation.
+Filters|A servlet filter wraps request processing before or after the downstream chain. Filters suit cross-cutting concerns, but ordering affects authentication, logging and response behavior.
+Listeners|Servlet listeners observe lifecycle events such as application startup or session creation. Keep listener work bounded and clean up resources when the owning context stops.
+ServletContext|ServletContext represents shared application-level resources and attributes. Multiple requests can access it concurrently, so mutable attributes require safe coordination.
+Scriptlets|JSP scriptlets embed Java directly in a view. They make presentation harder to test; keep business logic in services and prefer expression/tag-based rendering for maintained JSP applications.
+EL|JSP Expression Language reads model properties and performs simple expressions. Output still requires context-appropriate escaping; expression evaluation is not itself an XSS defense.
+JSTL|The JSP Standard Tag Library supplies iteration, conditionals and other view helpers. Use tags to present prepared model data rather than performing database work inside templates.
+Custom Tags|Custom JSP tags encapsulate reusable presentation behavior. Define clear inputs and escape output according to its HTML, attribute or script context.
+Model|The MVC model contains domain data or a presentation-ready view model. Avoid passing persistence internals and sensitive fields directly to the rendered view.
+View|The view formats model data for the user. Keep it focused on presentation, with consistent escaping and accessible markup rather than business decisions.
+Controller|A controller translates an incoming request into service calls and a response or view. Validation and authorization must occur before executing protected state changes.
+Request Flow|A request passes through filters, routing, controller logic and rendering before producing a response. Following this order helps locate failures at the correct boundary.
+@13-03
+Lifecycle|A JSP is translated into a servlet, compiled, initialized and invoked for requests. Its generated servlet can process concurrent requests, so embedded mutable instance state is unsafe.
+@14
+Concepts|A relational database represents facts as tables and connects them through keys. Model constraints in the database so every writer obeys the same integrity rules.
+Tables|A table defines columns and constraints for a relation's rows. SQL query output has no guaranteed order unless an ORDER BY clause specifies it.
+Rows|A row represents one record under the table's schema. Choose a stable key; physical storage position is not a dependable record identifier.
+Columns|Columns define named attributes with types and nullability. Select types that express the domain, such as exact numeric values for decimal monetary calculations.
+Keys|A primary key identifies a row and a foreign key references a candidate key. Unique constraints express additional identities without replacing referential integrity.
+Constraints|NOT NULL, CHECK, UNIQUE and foreign keys reject invalid writes. Application validation improves feedback, but database constraints protect against concurrent and alternative writers.
+SELECT|SELECT retrieves expressions from a relation or joined relations. Request only needed columns and use explicit ordering when consumers rely on result order.
+INSERT|INSERT creates rows and must satisfy table constraints. Specify column names so a later schema change does not silently alter positional value mapping.
+UPDATE|UPDATE changes rows matching its predicate. Check the affected-row count and include an expected version when detecting concurrent edits is necessary.
+DELETE|DELETE removes matching rows and can trigger referential actions. Preview the predicate and use a transaction for related deletions that must remain consistent.
+UPSERT|An upsert inserts a missing key or updates an existing one using database-specific conflict rules. A unique constraint is needed to arbitrate concurrent attempts safely.
+MERGE|MERGE conditionally changes a target using a source relation. Match behavior and concurrency guarantees vary by database; do not assume it is interchangeable with every upsert syntax.
+WHERE|WHERE filters individual input rows before grouping. SQL null comparisons use three-valued logic; use IS NULL rather than equality with NULL.
+ORDER BY|ORDER BY defines result order using one or more expressions. Add a unique tie-breaker for deterministic pagination or reproducible exports.
+GROUP BY|GROUP BY forms groups for aggregate calculations. Every selected nonaggregated value must be valid under the database's grouping rules.
+HAVING|HAVING filters aggregated groups, whereas WHERE filters input rows. For example, HAVING COUNT(*) > 3 retains customers with more than three matching records.
+DISTINCT|DISTINCT removes duplicate selected rows. It can hide a mistaken join, so first verify why duplicates exist and whether deduplication matches the intended result.
+LIMIT/OFFSET|LIMIT/OFFSET retrieves a window of ordered results. Large offsets require skipping earlier rows; keyset pagination is often better for deep sequential browsing.
+INNER|An inner join returns row combinations satisfying its join condition. A one-to-many relationship can multiply rows, which affects subsequent counts and sums.
+LEFT/RIGHT|An outer join preserves unmatched rows from its designated side with nulls on the other. Filtering those null-extended rows in WHERE can accidentally turn it into an inner join.
+FULL OUTER|A full outer join preserves unmatched rows from both inputs. Use it for reconciliation, and distinguish missing matches from actual null-valued attributes.
+CROSS|A cross join produces every combination of input rows. Its output size is the product of input sizes, so use it deliberately for combinations or small dimension grids.
+Self|A self join compares rows from the same table using different aliases. Employee-manager relationships are a common example; aliases keep each role unambiguous.
+Subqueries|A subquery supplies a scalar, relation or existence test to another query. Prefer EXISTS for presence checks when duplicate matching rows should not multiply output.
+CTEs|A common table expression names a query component within one statement. It improves composition; materialization and optimization behavior depend on the database and version.
+Window Functions|Window functions calculate over related rows while retaining each input row. Specify partition, ordering and frame explicitly when defaults would change a running total or last value.
+Views|A view stores a query definition rather than necessarily storing its output. It can simplify access, but permissions and underlying query cost still require review.
+Materialized Views|A materialized view stores query results for faster reads. Define refresh timing and acceptable staleness; concurrent refresh support and requirements depend on the database.
+Stored Procedures|Stored procedures execute named database-side routines. They can reduce round trips, but need versioning, least-privilege permissions and transaction behavior understood by callers.
+Triggers|A trigger runs in response to database events such as writes. Hidden side effects complicate debugging, so keep triggers narrow and account for recursion and bulk operations.
+Normalization (1NF-BCNF)|Normalization separates facts according to dependencies to reduce update anomalies. Identify candidate keys and functional dependencies before decomposing tables.
+ER Diagrams|An entity-relationship diagram records entities, attributes and relationship cardinalities. Translate optionality into nullability and enforce multiplicities with appropriate keys and constraints.
+Relationships|One-to-one, one-to-many and many-to-many relationships describe cardinality. A join table normally represents many-to-many links and can hold attributes of the relationship itself.
+Denormalization|Denormalization duplicates or precomputes data to improve measured reads. Specify the authoritative source and repair/update mechanism before introducing redundant state.
+ACID|Transactions aim for atomicity, consistency of enforced rules, isolation and durability. Isolation levels still permit different anomalies; ACID does not mean every transaction is serializable.
+COMMIT/ROLLBACK|COMMIT makes a successful transaction durable under the database configuration; ROLLBACK abandons its uncommitted work. External side effects need separate coordination or compensation.
+Isolation Levels|Isolation controls which concurrent effects a transaction can observe. Compare actual database guarantees for dirty reads, nonrepeatable reads, phantoms and serialization failures.
+Deadlocks|A deadlock forms when transactions wait cyclically for locks. Keep transactions short, acquire resources consistently and retry the entire aborted transaction within a bounded policy.
+Indexes|An index accelerates selected access patterns at a write and storage cost. Composite column order and query predicates determine whether the index is useful.
+Query Optimization|Optimize the measured bottleneck using plans, row counts and realistic data. A faster-looking query can regress when selectivity, statistics or parameter values change.
+EXPLAIN|EXPLAIN reveals a planned access strategy; execution-analysis variants can actually run the statement. Compare estimated and actual rows, and treat analysis of writes with care.
+Partitioning|Partitioning splits one logical table into physical subsets. Pruning helps when predicates match the partition key; excessive partitions increase planning and operational overhead.
+Connection Pooling|A database connection pool bounds concurrent sessions and reuses them. Tune it against database capacity and request deadlines rather than the number of application users.
+JSON/JSONB|PostgreSQL JSON preserves input text while JSONB stores a decomposed representation with indexing options. Keep strongly constrained relational attributes as typed columns when appropriate.
+Arrays|PostgreSQL arrays store multiple same-type values in one column. They suit bounded attributes, but a separate relation is usually clearer for independently queried entities and foreign keys.
+Full-Text Search|PostgreSQL text search normalizes documents into searchable lexemes and evaluates text queries. Language configuration, ranking and indexing affect results beyond simple substring matching.
+Extensions|Extensions add packaged PostgreSQL capabilities. Check compatibility, required privileges and upgrade procedures before making an application depend on an extension.
+Logical Replication|Logical replication transfers selected data changes using a replication identity and subscription. Monitor lag and handle schema changes explicitly; it is not automatic full-cluster failover.
+@15
+Concepts|Object-relational mapping connects object state to relational rows. It reduces mapping code but does not remove the need to understand SQL, transactions or query cost.
+Architecture|Hibernate sits between mapped entities and JDBC, coordinating a persistence context and SQL execution. Flush timing determines when in-memory changes become database statements.
+Session/SessionFactory|A SessionFactory is a costly, shared configuration/runtime object; a Session is a short-lived persistence context. Do not share one Session across concurrent request threads.
+Entity Lifecycle|An entity moves through transient, managed, detached and removed states. Dirty checking applies to managed objects; detached changes require an explicit persistence strategy.
+@Entity|@Entity marks a persistent class managed by the ORM. Provide a valid identifier mapping and follow the constructor and proxy requirements of the chosen persistence provider.
+@Table|@Table customizes the mapped table, schema and related metadata. Mapping annotations describe expectations; production schema evolution should use reviewed migrations.
+@Id|@Id identifies an entity's persistent identity. Keep identity stable and design equals/hashCode carefully so generated IDs do not break collection membership.
+@GeneratedValue|@GeneratedValue delegates identifier generation to a configured strategy. Sequence, identity and other strategies differ in allocation behavior and batching implications.
+@Column|@Column customizes a basic property's column mapping. Database constraints remain authoritative; mapping nullable=false is not a substitute for applying the actual schema constraint.
+@Transient|@Transient excludes a field or property from persistence mapping. It does not automatically exclude that value from JSON serialization or logging.
+@Embeddable|@Embeddable groups value attributes that are stored as part of an owning entity. Model it as a value object rather than an independently identified row.
+@OneToOne|A one-to-one association links at most one counterpart per entity. Enforce uniqueness in the schema and identify which side owns the foreign-key mapping.
+@OneToMany|A one-to-many association models a collection of child entities. Keep both object sides consistent and avoid loading an unbounded collection merely to count it.
+@ManyToOne|A many-to-one association maps many child rows to one parent. Specify fetch behavior deliberately and remember that the foreign key normally belongs to the child table.
+@ManyToMany|A many-to-many association uses a join table. When the relationship has fields or its own lifecycle, model the join as an explicit entity instead.
+Cascade|Cascades propagate selected persistence operations across associations. Cascading removal to shared entities can delete data that other records still need.
+Fetch|Fetch settings determine when associated data is requested, subject to provider rules. Prefer query-specific fetch plans over globally making every association eager.
+HQL|Hibernate Query Language queries mapped entity types and properties. Generated SQL still needs inspection for joins, pagination and parameter handling.
+JPQL|JPQL queries the persistence model rather than physical table names. Bind values as parameters and use projections when full managed entities are unnecessary.
+Criteria API|The Criteria API builds queries programmatically as an expression tree. It helps dynamic predicates but can become verbose; preserve readable composition and test generated SQL.
+Native|Native queries execute database-specific SQL directly. They unlock vendor features but require explicit result mapping and reduce portability across database engines.
+Named Queries|Named queries define reusable query text under a stable identifier. Parameterize values and keep query names aligned with the domain operation they implement.
+Caching (1st/2nd)|The first-level cache belongs to a persistence context; the optional second-level cache spans contexts. Invalidation, concurrency strategy and external writes determine correctness.
+Lazy Loading|A lazy association loads when accessed while the necessary persistence context is available. Access after detachment may fail; design fetch boundaries before rendering or serialization.
+Fetch Strategies|Choose joins, batches or separate queries from the actual access pattern. Fetching several large collections in one join can create a Cartesian explosion.
+Batch|Batch fetching groups associated loads to reduce round trips. It differs from JDBC write batching and must be measured with realistic collection sizes.
+Interceptors|Interceptors observe or customize ORM lifecycle operations. Avoid surprising database work inside callbacks and document assumptions about flush ordering and transactions.
+Auditing|Auditing records who changed data and when, or retains historical revisions. Distinguish operational timestamps from a complete, tamper-resistant audit trail.
+N+1|N+1 occurs when one result query triggers an additional query for each returned item. Detect it through query counts and fix the specific association access pattern.
+Fetch Joins|A fetch join retrieves an association with its owner in one query. Collection joins can duplicate rows and interact poorly with pagination, so verify generated SQL and results.
+Entity Graphs|Entity graphs describe associations to load for a particular operation. They make fetch intent explicit without permanently changing every entity's default strategy.
+Projections|A projection selects only required fields into an interface, tuple or DTO. It reduces transfer and hydration costs while avoiding unnecessary managed entity state.
+Batching|JDBC batching groups compatible write statements. Identifier strategy, statement ordering and driver settings affect whether configured batching actually occurs.
+@16
+IoC|Inversion of control delegates object creation and wiring to a container. Application code describes dependencies instead of locating or constructing them throughout business logic.
+DI|Dependency injection supplies collaborators from outside a class. Constructor injection makes required dependencies explicit and allows ordinary unit tests without starting Spring.
+Beans|A bean is an object registered and managed by the Spring container. Container management enables configured lifecycle, dependency injection and applicable proxy-based behavior.
+Scopes|A scope controls a bean instance's lifetime and sharing. A singleton is shared within its container and must be safe for concurrent use when requests access it.
+ApplicationContext|ApplicationContext manages beans plus resources, events and configuration facilities. Start it at the application boundary rather than creating nested contexts inside routine business operations.
+Bean Lifecycle|Spring constructs a bean, supplies dependencies, invokes initialization and eventually destruction callbacks. Proxying and post-processors add behavior around this lifecycle.
+XML|XML configuration declares beans and wiring outside Java source. It remains useful for maintaining existing systems, but mixing configuration styles needs clear ownership to avoid duplicate beans.
+Java Config|A @Configuration class declares factory methods using @Bean. Keep object creation explicit and understand whether configuration method calls are container-intercepted in the selected mode.
+Annotations|Annotations such as @Component describe container participation. They are metadata, not magic execution: scanning, configuration and relevant infrastructure must also be active.
+Component Scanning|Component scanning discovers annotated classes in configured packages. Restrict the scan root so unrelated configurations and test components do not enter production unexpectedly.
+Profiles|Profiles activate conditional configuration sets for environments or capabilities. Keep secrets outside profile files and test the actual combination used in deployment.
+Aspect|An aspect groups a cross-cutting concern such as tracing or transaction behavior. Keep business rules explicit rather than hiding domain decisions in broad interception.
+Advice|Advice defines behavior before, after or around a matched operation. Around advice must deliberately invoke or bypass the underlying operation and preserve failure semantics.
+Pointcuts|A pointcut selects which join points receive advice. Narrow expressions reduce unexpected interception and make the effect of refactoring easier to review.
+Join Points|A join point is an execution location where advice may apply. Spring's proxy-based AOP primarily works at method execution boundaries on managed beans.
+Proxies|Spring proxies wrap a target to add behavior such as transactions. Calls made from one target method directly to another usually bypass the proxy interception boundary.
+Spring JDBC|JdbcTemplate manages repetitive JDBC resource handling and exception translation. SQL and transaction design remain explicit, making it useful when ORM adds unnecessary complexity.
+Transaction Management|Spring coordinates transaction boundaries through a transaction manager. Select the correct manager when multiple stores exist; one annotation does not make unrelated systems atomic.
+@Transactional|@Transactional applies transaction rules through configured interception. Default rollback rules and self-invocation behavior matter; explicitly define exceptions requiring rollback.
+ORM Integration|Spring integrates entity managers or sessions with transactions and resource lifecycles. Keep persistence access inside well-defined service operations and avoid leaking managed entities into long-lived UI state.
+ApplicationEvent|Application events communicate occurrences between components in one application. They are not automatically durable messages and can be lost on process failure.
+@EventListener|@EventListener invokes a bean method for matching events. Decide whether processing belongs within the publisher's transaction or should run after a successful commit.
+Async Events|Asynchronous event handling moves work to an executor and changes error propagation. Configure bounded capacity and durable messaging when work must survive application crashes.
+@Scheduled|@Scheduled triggers recurring method execution. In a multi-instance deployment, each instance may run the schedule unless explicit coordination prevents duplicates.
+TaskScheduler|TaskScheduler abstracts timed task execution. Size and monitor its executor so long-running work does not delay unrelated scheduled tasks.
+Quartz|Quartz provides richer scheduling with optional persistent jobs and clustering. Define misfire handling and idempotent job behavior for restarts and delayed executions.
+@17
+DispatcherServlet|DispatcherServlet is Spring MVC's front controller. It coordinates handler selection, invocation, exception resolution and rendering for mapped web requests.
+Handler Mapping|Handler mappings choose a controller method from the request path, method and other conditions. Ambiguous mappings should be caught at startup or in routing tests.
+View Resolver|A view resolver translates a logical view name into a rendering implementation. REST controllers usually write response bodies instead of resolving templates.
+Request Flow|A request reaches DispatcherServlet, a matching handler and then response rendering or serialization. Filters and interceptors run at distinct stages, which matters for security and diagnostics.
+@Controller|@Controller registers an MVC controller whose methods may return view names. Add @ResponseBody when a method should serialize its return value directly.
+@RestController|@RestController combines controller registration with response-body semantics. Return dedicated DTOs so persistence details and private fields do not accidentally become public API fields.
+@RequestMapping|@RequestMapping describes routing conditions at class or method level. Use specific HTTP-method mappings when an endpoint should accept only one operation type.
+@GetMapping|@GetMapping handles GET requests intended for safe retrieval. Do not hide state-changing business actions behind GET links that crawlers or prefetchers may invoke.
+@PostMapping|@PostMapping handles POST requests such as creating resources or commands. Validate input and design idempotency for operations that clients may retry.
+@PathVariable|@PathVariable binds a route segment to a method parameter. Treat the value as untrusted input and authorize access to the identified object.
+@RequestParam|@RequestParam binds query or form parameters. Define required status, defaults and bounds explicitly, especially for pagination and search limits.
+@RequestBody|@RequestBody deserializes request content using a message converter. Apply size limits and validation; successful JSON parsing does not imply a valid business operation.
+Bean Validation|Bean Validation expresses constraints on objects using annotations and validators. Domain invariants spanning records or concurrent changes still need service and database enforcement.
+@Valid|@Valid requests validation and cascades into annotated nested objects where supported. Make nested constraints and error responses explicit rather than assuming every field is checked automatically.
+BindingResult|BindingResult exposes binding and validation errors to a controller. Place it correctly after the associated validated parameter and avoid executing the operation when errors remain.
+Custom Validators|A custom validator implements a constraint not covered by built-ins. Keep it deterministic and avoid expensive or race-prone database checks as the sole integrity protection.
+@ExceptionHandler|@ExceptionHandler maps selected exceptions into controlled web responses. Preserve server diagnostics while omitting stack traces and internal details from client-facing errors.
+@ControllerAdvice|@ControllerAdvice centralizes controller concerns such as exception responses. Narrow its scope where applications contain controllers with different response contracts.
+ResponseEntity|ResponseEntity carries an explicit status, headers and body. Use it when the response contract requires more control than simply returning a serialized object.
+Principles|REST models resources through a uniform interface and stateless interactions. Clear resource boundaries and HTTP semantics matter more than naming every URL with a noun.
+Methods|HTTP methods communicate operation semantics such as retrieval, replacement and deletion. Idempotency concerns repeated intended effects, not whether every response status is identical.
+Status Codes|Choose response codes that describe the outcome, such as 201 for creation or 404 for absence. Keep error payloads consistent and distinguish authentication from authorization failures.
+Content Negotiation|Content negotiation selects a representation from request preferences and server capabilities. Validate Content-Type for incoming bodies and use Accept for response-format preferences.
+HATEOAS|Hypermedia includes links or actions that clients can follow from a resource representation. It is useful when transitions matter, but requires a consistent documented link model.
+@18
+Auto-Configuration|Spring Boot configures common components when classpath and conditional requirements match. Inspect condition reports when a custom bean disables or changes an expected default.
+Starters|Starters group compatible dependencies for a capability such as web or persistence. Review transitive dependencies and rely on the selected Boot release's managed versions.
+Embedded Server|An embedded server runs inside the application process and simplifies packaging. Configure limits, timeouts, TLS termination and graceful shutdown for the actual deployment environment.
+CLI|Command-line tooling can create or run supported Spring applications. Available commands vary by distribution and version; the project wrapper remains the reproducible build entry point.
+application.properties/yml|Boot reads externalized configuration from ordered property sources. Know precedence rules so a deployment override does not silently replace a validated local setting.
+Profiles|Boot profiles select environment-specific configuration and beans. Avoid placing credentials in committed profile files; inject them through an appropriate secret source.
+@ConfigurationProperties|@ConfigurationProperties binds related settings into a typed object. Validate required fields and ranges at startup so misconfiguration fails before serving traffic.
+Env Vars|Environment variables provide deployment-time configuration with relaxed binding rules. Keep names unambiguous and avoid exposing their values in logs or diagnostic pages.
+Controllers|Controllers translate HTTP requests into application operations. Keep them thin by delegating business rules and transaction boundaries to services.
+DTOs|Data transfer objects define the public input and output shape. Separate write DTOs from entities to prevent clients from assigning protected fields such as roles or ownership.
+Validation|Validate structure at the API boundary and invariants inside the domain operation. Database constraints remain necessary for concurrent uniqueness and referential integrity.
+Exception Handling|Map expected domain failures to stable error contracts and unexpected failures to generic server errors. Include a correlation identifier for support without disclosing internals.
+HATEOAS|Spring hypermedia support builds representations containing links to related resources or actions. Use stable relation names and test links when routes change.
+Actuator|Actuator exposes operational endpoints such as health and metrics. Expose only required endpoints and protect sensitive diagnostics from public access.
+Logging (Logback)|Structured logging records events with consistent fields and severity. Redact tokens and personal data, and propagate correlation IDs without treating logs as an unlimited data store.
+Health|Health checks describe whether an instance can start, remain alive or receive traffic. Separate readiness from liveness so a downstream outage does not cause endless restarts.
+Metrics|Metrics aggregate measurements such as request duration, error rate and queue depth. Avoid unbounded labels like user IDs or raw request paths.
+Graceful Shutdown|Graceful shutdown stops accepting new work and allows bounded in-flight work to finish. Coordinate server draining, background workers and the platform's termination deadline.
+OpenAPI 3|OpenAPI describes HTTP operations, schemas and responses in a machine-readable contract. Keep examples and security requirements aligned with actual endpoint behavior.
+Swagger|Swagger tools visualize and work with OpenAPI contracts. A convenient documentation UI does not replace authorization or guarantee that the implementation matches the specification.
+SpringDoc|SpringDoc generates OpenAPI descriptions from compatible Spring applications. Pin a version compatible with the chosen Boot release and review generated schemas for accidental internal fields.
+@SpringBootTest|@SpringBootTest loads a broad application context for integration testing. Use it where wiring matters; excessive full-context tests slow feedback unnecessarily.
+@WebMvcTest|@WebMvcTest focuses on MVC behavior such as routing, validation and serialization. Supply required collaborators explicitly and test security configuration relevant to the endpoint.
+@DataJpaTest|@DataJpaTest focuses on persistence mappings and repositories. Run database-specific behavior against the actual database engine rather than assuming an in-memory substitute is equivalent.
+MockMvc|MockMvc exercises Spring MVC request processing without a real network server. It verifies controller contracts but does not test proxy, TLS or socket behavior.
+DevTools|DevTools supports development conveniences such as restart. Keep development-only tooling out of production artifacts and avoid relying on its class-loading behavior in application logic.
+Native Image (GraalVM)|Native image compiles an application ahead of time for fast startup and a different memory profile. Reflection and dynamic resource use may require explicit reachability metadata.
+Virtual Threads|Boot can integrate virtual threads for supported execution paths. Benchmark the workload and retain resource limits for database connections, outbound calls and CPU-heavy tasks.
+AOT|Ahead-of-time processing prepares application metadata and generated code before runtime. Dynamic configuration assumptions may need adjustment and should be tested in the final artifact mode.
+@19
+EntityManager|EntityManager manages entities and persistence operations within a persistence context. It is not a shared thread-safe application cache; scope its use to managed units of work.
+Persistence Context|A persistence context tracks one managed object per entity identity and detects changes. Flush synchronizes changes to SQL, while commit determines the transaction outcome.
+Entity States|Entities are new, managed, detached or removed. Changing a detached object does not automatically update the database; understand merge's returned managed instance.
+JpaRepository|JpaRepository supplies JPA-specific repository operations in addition to common persistence methods. Avoid loading all rows when a bounded projection or paginated query answers the need.
+CrudRepository|CrudRepository provides basic create, read, update and delete abstractions. A convenient save method does not remove the need for explicit transactional business boundaries.
+PagingAndSorting|Paging and sorting interfaces expose ordered slices of data. Interface inheritance varies across Spring Data generations, so declare the capabilities your chosen version requires.
+Derived Queries|Spring Data derives queries from repository method names. Keep names readable and switch to explicit queries or specifications when conditions become difficult to understand.
+@Query|@Query declares JPQL or a supported native query on a repository method. Bind parameters and verify pagination/count behavior for complex joins.
+All Mappings|Map relationships according to foreign-key ownership and domain lifecycle. Keep both object sides consistent and enforce cardinality with database constraints.
+Cascade|Cascade settings propagate chosen entity operations through relationships. Use them for owned lifecycle relationships, not as a blanket setting on every association.
+Orphan Removal|Orphan removal deletes a child removed from an owning relationship under the mapping's rules. It differs from cascading parent deletion and is unsuitable for shared children.
+Specifications|Specifications compose Criteria predicates for dynamic filtering. Reuse small predicates and inspect joins and count queries to prevent accidental duplicates or expensive pagination.
+Query by Example|Query by Example builds matching predicates from a probe object and matcher. It suits simple filters but cannot express every grouped condition or complex relationship query.
+Projections|Repository projections return selected fields rather than entire entity graphs. Verify whether the projection is closed or computed, since query optimization behavior can differ.
+Pagination|A Page includes total-count information; a Slice can indicate whether more data exists without a full count. Always use stable ordering with a unique tie-breaker.
+Sorting|Sorting adds a deterministic order to repository results. Allowlist client-selectable sort fields and align common sort patterns with suitable indexes.
+Lazy vs Eager|Lazy loading defers association access; eager loading requests it with the owning load under provider rules. Neither setting alone guarantees an efficient query plan.
+Fetch Joins|A fetch join loads selected associations as part of a query. Collection fetch joins and pagination need special care to avoid duplicate rows or in-memory limiting.
+N+1|N+1 queries arise when traversing associations after a list query. Assert query counts for representative use cases and use projections or deliberate fetch plans.
+Entity Graphs|An entity graph selects associations for a repository operation. It provides per-use-case loading intent while leaving unrelated operations free to choose smaller fetch plans.
+Batch|Batch fetch settings reduce repeated association round trips; write batching groups updates. Measure them separately because they solve different persistence costs.
+@CreatedDate|@CreatedDate records creation time when auditing infrastructure is configured. Use a consistent time representation and do not treat this field alone as an immutable audit log.
+@LastModifiedDate|@LastModifiedDate records the most recent audited update. Bulk SQL and external writers may bypass entity auditing, so define how those paths maintain timestamps.
+@CreatedBy|@CreatedBy records an auditor resolved from the current security context or service identity. Handle scheduled and anonymous operations explicitly instead of assuming a logged-in user always exists.
+@SQLDelete|Hibernate @SQLDelete customizes deletion SQL, commonly for a deleted flag. Ensure version checks and affected-row expectations match the mapping; all read paths still need correct filtering.
+@Where|Legacy Hibernate @Where applies a static SQL restriction to mapped reads. Availability and recommended replacements vary by Hibernate version; review newer restriction or soft-delete support before adopting it.
+@20
+AuthN vs AuthZ|Authentication establishes identity; authorization decides permitted actions. A valid login never proves ownership of every resource named in a request.
+Filter Chain|Spring Security processes requests through ordered security filters. Match chains deliberately and test both protected and public routes to avoid gaps caused by ordering.
+SecurityContext|SecurityContext holds the current Authentication for the configured execution scope. Propagate it deliberately into asynchronous work and clear it correctly between unrelated requests.
+UserDetailsService|UserDetailsService loads identity information used by applicable authentication providers. It does not itself validate a password or replace authorization checks.
+PasswordEncoder|PasswordEncoder verifies passwords using a suitable adaptive one-way hash. Store encoded hashes, tune cost to the environment and support future hash upgrades.
+AuthenticationManager|AuthenticationManager accepts an authentication request and delegates validation. Successful authentication produces an authenticated result; failures must not leak whether a particular account exists.
+Provider|An AuthenticationProvider supports particular credential types and verifies them. Keep provider responsibilities explicit so token, password and external identity flows are not accidentally mixed.
+Structure|A common signed JWT contains encoded header, payload and signature segments. Encoding is not encryption; do not place secrets or unnecessary personal data in readable claims.
+Generation|Issue tokens only after successful authentication using controlled keys and explicit expiry, issuer and audience. Select the algorithm on the server rather than from untrusted input.
+Validation|Validate JWT signature, allowed algorithm, issuer, audience and time claims. Decoding a token without verifying these properties does not establish its authenticity.
+Filter|Prefer framework resource-server support for bearer-token validation where applicable. A custom filter must handle malformed tokens, context cleanup and consistent authentication failures safely.
+Refresh Tokens|Refresh tokens obtain new short-lived access tokens and require stronger storage and lifecycle controls. Rotation and reuse detection help contain theft; revoke them on relevant account changes.
+Stateless|A stateless resource server validates each request without relying on a local login session. Revocation, rate limiting and refresh-token lifecycle may still require shared server-side state.
+Roles|Roles group permissions into recognizable responsibilities such as support or administrator. Spring role-prefix conventions must match how authorities are stored and checked.
+Authorities|Authorities represent granted permissions used by authorization rules. Prefer precise permissions for sensitive operations rather than checking only a broad authenticated status.
+Method Security|Method security enforces authorization at service-call boundaries when enabled and intercepted. It complements request routing rules and must include object-level ownership checks.
+@PreAuthorize|@PreAuthorize evaluates an authorization expression before an intercepted method executes. Keep complex policy in testable components and remember proxy self-invocation limitations.
+RBAC|Role-based access control grants permissions through roles. Keep role assignment controlled and review privilege growth as users accumulate responsibilities.
+ABAC|Attribute-based access control evaluates subject, resource, action and environment attributes. Policies need trustworthy inputs and tests for conflicting or missing attributes.
+Flows|OAuth authorization-code flow with PKCE suits many interactive clients. OAuth delegates access; use OpenID Connect when the application needs a standardized identity layer.
+Resource Server|A resource server accepts access tokens intended for its API. Verify audience and scopes and never substitute an identity token for an API access token without the proper contract.
+Social Login|Social login delegates identity to an external OpenID Connect or supported provider. Validate state and nonce where applicable and link accounts using stable verified identities, not display names.
+Keycloak|Keycloak provides identity, federation and authorization capabilities. Configure clients, redirect URIs, token audiences and administrative access narrowly, then test logout and key rotation behavior.
+Hashing|Password storage requires a salted adaptive password hash, not a fast general-purpose digest. Choose supported algorithms and work factors from current security guidance and measured capacity.
+CORS|CORS controls which browser origins may read cross-origin responses. It is not authentication, and permissive credentialed origins can expose protected browser-based data.
+CSRF|CSRF exploits automatically attached credentials to trigger unwanted actions. Protect cookie-authenticated state changes with suitable CSRF defenses; token placement and browser behavior determine exposure.
+Headers|Security headers constrain browser behavior, including script sources, framing and transport. Deploy a tested Content Security Policy and avoid policies that silently break required functionality.
+Rate Limiting|Rate limits bound abusive or accidental request volume by an appropriate key and window. Combine account and network signals without allowing attackers to lock out arbitrary victims easily.
+mTLS|Mutual TLS authenticates both ends with certificates at the transport layer. Manage issuance, trust, rotation and revocation; service identity still needs application-level authorization.

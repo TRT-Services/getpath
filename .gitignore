@@ -1,0 +1,34 @@
+# Rebuilt locally or inside the Docker image.
+/dist/
+/getpath-static*.zip
+/sitemap.xml
+/llms.txt
+/robots.txt
+/learn/*
+!/learn/sw.js
+!/learn/manifest.webmanifest
+/dsa/data/search-documents.json
+/dsa/data/search-manifest.json
+/dsa/data/ecosystem/library.json
+/docs/seo-pages.json
+/docs/library-coverage.json
+/docs/essentials-coverage.json
+/docs/textbook-coverage.json
+/docs/textbook-quality-audit.json
+/docs/release-package.json
+
+# Local build and download caches; retained source manuscripts are not ignored.
+/.tmp/
+/.cache/
+/artifacts/
+/coverage/
+/node_modules/
+/docs/source-cache/
+/docs/java-check/
+/docs/java-reference-check/
+/docs/textbook-verification/
+/docs/final-unit-tests.log
+
+# Local tooling and credentials.
+/.codex/
+/.aws/

@@ -1,0 +1,231 @@
+@28
+Singleton|A Singleton restricts instance creation to one controlled instance. Shared mutable state and hidden dependencies often make dependency-injected lifecycle management easier to test.
+Factory Method|A Factory Method lets subclasses or implementations choose which product to create. Callers depend on the product interface rather than a concrete constructor.
+Abstract Factory|An Abstract Factory creates a compatible family of related objects. Use it when products must vary together, such as a consistent set of platform widgets.
+Builder|A Builder assembles an object through explicit construction steps. Validate required fields before returning the finished object, especially for immutable configurations.
+Prototype|Prototype creates objects by copying a configured instance. Specify shallow versus deep copying so mutable children are not accidentally shared.
+Object Pool|An Object Pool reuses expensive bounded resources such as connections. Reset borrowed state and ensure every successful checkout has a reliable return path.
+Adapter|An Adapter translates one interface into another expected by a client. It isolates compatibility code without changing either underlying component's business meaning.
+Bridge|Bridge separates an abstraction from its implementation so both can vary independently. It prevents multiplying subclasses for every combination of features and platforms.
+Composite|Composite represents individual objects and groups through one interface. It suits trees, but operations that only make sense for groups should remain explicit.
+Decorator|A Decorator wraps an object to add behavior while preserving its interface. Wrapper order matters when combining caching, authorization or logging.
+Facade|A Facade offers a simpler entry point to a complex subsystem. Keep it focused on coordination rather than letting it absorb every business responsibility.
+Flyweight|Flyweight shares immutable common state across many logical objects. Store instance-specific state separately and measure whether sharing actually reduces memory.
+Proxy|A Proxy controls access to another object, perhaps lazily or remotely. Preserve the interface while making latency, failures and identity differences understandable to callers.
+Chain of Responsibility|A chain passes a request through ordered handlers until handled or exhausted. Define whether handlers stop, transform or forward the request.
+Command|A Command packages an operation and its inputs as an object. Queuing and undo become possible, but reversal must be designed for each command's effects.
+Interpreter|Interpreter models a small language as grammar elements that evaluate expressions. It works for simple grammars; complex languages usually need dedicated parsing tools.
+Iterator|An Iterator traverses a collection without exposing its storage. Mutation during traversal needs defined behavior, such as snapshots or fail-fast checks.
+Mediator|A Mediator coordinates interactions among collaborating objects. It reduces pairwise coupling but can become a new central bottleneck if responsibilities remain unbounded.
+Memento|A Memento captures state for later restoration without exposing its representation. Bound history size and avoid persisting sensitive snapshots unnecessarily.
+Observer|Observers subscribe to changes emitted by a subject. Manage subscription cleanup and delivery order so stale listeners do not leak or process obsolete state.
+State|The State pattern delegates behavior to the current state object. Define valid transitions explicitly so impossible combinations cannot be represented accidentally.
+Strategy|A Strategy encapsulates an interchangeable algorithm behind a common contract. Choose it when behavior varies independently from the object that uses it.
+Template Method|A Template Method fixes an algorithm's overall sequence while allowing selected steps to vary. Keep extension points narrow to preserve the sequence's invariants.
+Visitor|Visitor adds operations over a stable object structure using dispatch. Adding operations is convenient, but adding new element types requires updating visitors.
+MVC|Model-View-Controller separates domain data, presentation and input coordination. Keep business rules out of views and avoid controllers becoming oversized service layers.
+MVP|Model-View-Presenter puts presentation coordination in a presenter interacting with a view interface. This supports isolated presentation tests without rendering a real UI.
+MVVM|Model-View-ViewModel exposes presentation state and commands for a bound view. Avoid storing the same derived state independently in both view and view model.
+Layered|Layered architecture groups responsibilities such as presentation, application and persistence. Enforce dependency rules rather than relying only on folder names.
+Microkernel|A microkernel keeps a small stable core and adds capabilities through plugins. Version plugin contracts and isolate failures or untrusted extensions.
+SOA|Service-oriented architecture exposes reusable business capabilities through explicit contracts. Governance and interoperability matter more than merely splitting code into network endpoints.
+Event-Driven|Event-driven components react to published facts asynchronously. Plan schema evolution, duplicate handling and eventual consistency before replacing direct calls.
+CQRS|CQRS separates command handling from query models. It can simplify divergent workloads but adds synchronization and operational complexity when models are stored separately.
+Event Sourcing|Event sourcing retains domain events as the source of truth. Rebuilding state requires version-compatible replay and side effects that do not repeat unintentionally.
+Saga|A saga coordinates distributed business steps with compensations. Track progress durably and define what happens when a compensation itself fails.
+Sidecar|A sidecar runs alongside an application to provide a supporting capability. It shares operational fate and resource limits, so configure startup and shutdown coordination.
+Strangler Fig|The strangler pattern replaces a legacy system incrementally behind a routing boundary. Migrate one capability at a time while controlling shared-data transitions.
+BFF|A Backend for Frontend adapts APIs for a particular client experience. Keep shared business rules in authoritative services rather than duplicating them in each BFF.
+Repository|A Repository exposes collection-like access to domain objects. Keep persistence mechanics behind it while allowing query shapes that avoid inefficient whole-entity loading.
+Unit of Work|A Unit of Work tracks changes that must be committed together. Its boundary should match a business transaction rather than an arbitrarily long user session.
+Data Mapper|A Data Mapper transfers data between domain objects and storage without requiring domain objects to persist themselves. It preserves separation at the cost of mapping complexity.
+Active Record|Active Record combines row data with persistence operations in one object. It suits simple CRUD domains but can couple rich business logic tightly to storage.
+Identity Map|An Identity Map ensures one in-memory object per persistent identity within a scope. A bounded scope avoids stale objects and uncontrolled memory growth.
+Lazy Load|Lazy loading postpones retrieving data until needed. Make its I/O boundary visible so ordinary property access does not unexpectedly trigger many remote calls.
+DTO|A Data Transfer Object carries an explicit boundary representation. Keep it free of persistence behavior and avoid exposing fields clients should not control.
+Value Object|A Value Object is identified by its attributes rather than identity. Immutability and validated construction make values such as Money or DateRange safer to share.
+Null Object|A Null Object supplies intentional neutral behavior instead of null checks. Use it only when absence truly has a safe, meaningful default behavior.
+Specification|A Specification encapsulates a business predicate that can be composed. Keep in-memory and database interpretations consistent when one rule supports both.
+Producer-Consumer|Producers place work into a queue and consumers process it independently. A bounded queue and backpressure prevent fast producers from exhausting memory.
+Reader-Writer|Reader-writer coordination permits concurrent readers while excluding conflicting writers. Fairness and write frequency determine whether it improves throughput or causes starvation.
+Thread Pool|A thread pool reuses workers and controls concurrency. Bound queued work and define rejection behavior rather than hiding overload in an ever-growing backlog.
+Future|A Future represents an eventual result or failure. Blocking for it consumes waiting resources; cancellation support depends on the underlying computation.
+Actor|An actor owns state and processes messages through a mailbox. Avoid shared mutable state between actors and define supervision, ordering and mailbox limits.
+Reactor|A reactor waits for I/O readiness and dispatches handlers. Handlers must avoid blocking the event loop or they delay every connection sharing it.
+Proactor|A proactor dispatches completion notifications after asynchronous operations finish. Buffer lifetime and cancellation must remain valid until completion is resolved.
+Circuit Breaker|A circuit breaker temporarily rejects calls to an unhealthy dependency. Half-open probes test recovery; it complements timeouts rather than replacing them.
+Retry|Retries can recover transient failures but amplify overload. Use deadlines, backoff and jitter, and retry non-idempotent operations only with a deduplication strategy.
+Bulkhead|Bulkheads isolate resource pools so one failing dependency cannot consume all capacity. Separate concurrency or queues according to meaningful failure boundaries.
+Rate Limiter|A rate limiter controls admission over time. Select a key and algorithm that match fairness requirements and return clear retry guidance.
+Timeout|A timeout bounds waiting, not necessarily remote execution. Propagate deadlines and handle uncertain outcomes before retrying state-changing operations.
+Cache-Aside|Cache-aside loads missed values from the source and fills the cache. Coordinate write invalidation and concurrent reloads to limit stale reads.
+Ambassador|An ambassador proxy handles outbound communication on behalf of an application. It can centralize connection policy, but adds another component to diagnose and secure.
+God Object|A God Object collects unrelated responsibilities and dependencies. Split it along cohesive business capabilities instead of merely moving methods into arbitrary utility classes.
+Spaghetti Code|Spaghetti code has tangled control flow and hidden dependencies. Introduce clear boundaries and small tested changes before attempting a wholesale rewrite.
+Big Ball of Mud|A big ball of mud lacks consistent architectural boundaries. Map actual dependencies and establish one enforceable boundary at a time.
+Golden Hammer|The golden hammer applies one familiar tool to every problem. Compare constraints and simpler alternatives before choosing a technology by habit.
+Premature Optimization|Premature optimization adds complexity before a measured bottleneck exists. Establish correctness and a baseline, then optimize the part affecting real outcomes.
+@29
+SRP|The Single Responsibility Principle groups code that changes for the same reason. Separate independent policy changes rather than insisting every class contain one method.
+OCP|The Open-Closed Principle favors extending stable behavior through defined interfaces. Introduce extension points around demonstrated variation, not every imaginable future feature.
+LSP|The Liskov Substitution Principle requires subtypes to preserve the parent's behavioral expectations. Do not strengthen preconditions or weaken promised results.
+ISP|The Interface Segregation Principle keeps clients from depending on operations they do not use. Prefer focused capability interfaces over one broad service contract.
+DIP|The Dependency Inversion Principle makes policy depend on abstractions rather than low-level details. Define interfaces around domain needs, then implement them in infrastructure.
+DRY|Do not duplicate the same knowledge in independently maintained places. Similar-looking code with different reasons to change may not deserve one shared abstraction.
+KISS|Keep the design as simple as its actual requirements permit. Simplicity means understandable behavior and failure paths, not merely fewer lines.
+YAGNI|Build capabilities when supported by a present requirement. Speculative extension points create maintenance work even if the predicted feature never arrives.
+SoC|Separation of concerns gives distinct responsibilities clear boundaries. A boundary is useful when it reduces the changes needed to alter one concern.
+Composition over Inheritance|Compose collaborating objects when behaviors vary independently. This avoids deep subclass hierarchies and allows replacing behavior without redefining an entire type.
+Law of Demeter|An object should collaborate with its immediate dependencies instead of navigating deep object chains. Expose intention-revealing operations rather than leaking internal structure.
+Principle of Least Astonishment|An API should behave as its name and context lead users to expect. Unexpected mutation, network calls or broad side effects deserve explicit contracts.
+Information Expert|Assign behavior to the object holding the information needed to perform it. Keep persistence or presentation concerns from distorting that domain responsibility.
+Creator|Assign object creation to a component that owns, contains or closely uses the new object. Introduce factories when construction policy becomes independent or complex.
+Controller|A GRASP controller receives a system operation and coordinates its execution. Delegate domain work rather than accumulating every rule in the controller.
+Low Coupling|Low coupling limits how many independent details a component must know. Depend on stable contracts and avoid exposing internal data structures across boundaries.
+High Cohesion|High cohesion groups closely related responsibilities. A class whose methods use unrelated fields often contains multiple concepts that should be separated.
+Polymorphism|Assign type-specific behavior to implementations of a shared contract. This can replace repeated type switches when the variation belongs to the types themselves.
+Pure Fabrication|A pure fabrication is a useful service or helper not representing a domain entity. Introduce it to improve cohesion, such as a persistence adapter.
+Indirection|An intermediate component decouples two collaborators. Keep its responsibility clear so the extra layer provides isolation rather than meaningless forwarding.
+Protected Variations|Place stable interfaces around likely points of change. Protect observed variation without designing a universal abstraction for hypothetical requirements.
+Clean Code|Readable code makes intent, state changes and failure paths visible. Favor local clarity and reliable tests over rigid stylistic rules divorced from context.
+Naming|Names should reveal domain meaning, units and effects. A name such as timeoutMillis is safer than value when several numeric quantities coexist.
+Functions|A function should perform a coherent operation with explicit inputs and outcomes. Separate querying from surprising mutation when callers need predictable composition.
+Comments|Comments explain reasons, constraints and non-obvious trade-offs. Update or remove comments that merely repeat code and can drift out of sync.
+Formatting|Consistent formatting reduces irrelevant review noise. Automate it so code review can focus on behavior, design and correctness.
+Refactoring|Refactoring changes internal structure while preserving observable behavior. Use small steps and relevant tests to distinguish cleanup from a feature change.
+Long Method|A long method may mix several levels of abstraction or responsibilities. Extract meaningful operations, not arbitrary line-count chunks with unclear names.
+God Class|A God Class owns too many unrelated decisions and collaborators. Identify cohesive groups of state and behavior before splitting its public API.
+Feature Envy|Feature envy appears when a method mostly manipulates another object's data. Move behavior toward the information owner when that improves the domain model.
+Duplicate Code|Repeated business rules drift when edited independently. Consolidate the shared rule while keeping genuinely different workflows separate.
+Dead Code|Unreachable or unused code adds confusion and maintenance burden. Confirm references, reflection and public compatibility obligations before removing it.
+@30
+SoC|Clean Architecture separates business policy from delivery and storage mechanisms. A web framework should invoke a use case rather than define the domain model.
+Dependency Rule|Source dependencies point toward more stable inner policy. Outer adapters implement interfaces owned by the inner layer instead of the domain importing infrastructure.
+Layers|Entities express domain rules, use cases coordinate application actions and adapters translate boundaries. Layers describe dependency responsibilities, not mandatory numbers of folders.
+Boundaries|A boundary separates models and change reasons. Pass explicit data contracts across it rather than leaking framework request objects or ORM proxies inward.
+domain|The domain contains business concepts and invariants independent of transport and storage. It should be testable with ordinary objects.
+application|The application layer coordinates a use case, authorization policy and transaction intent. It delegates business rules to the domain and effects to ports.
+infrastructure|Infrastructure implements technical details such as databases, queues and external clients. Keep provider-specific configuration and failure translation at this edge.
+interface|The interface layer translates HTTP, CLI or UI input into use-case requests. It also converts use-case outcomes into delivery-specific responses.
+Input/Output Ports|Input ports describe available use cases; output ports describe required external capabilities. Implementations cross the boundary without reversing the dependency direction.
+Interactors|An interactor executes one application use case using domain objects and ports. It should not require a live web server to test its decisions.
+DTOs|Boundary DTOs carry data without tying inner policy to serialization or persistence classes. Convert explicitly when external and domain representations differ.
+Testability|Replace output ports with controlled test implementations to exercise use cases quickly. Integration tests still verify real adapters against their external systems.
+Maintainability|Independent boundaries reduce the spread of changes when a framework or database evolves. Measure this through actual change impact rather than diagram complexity.
+Framework Independence|Keep core rules executable without booting the delivery framework. Framework annotations at every domain boundary can undermine that independence.
+Low Coupling|Depend on narrow, purpose-built ports instead of broad infrastructure APIs. Avoid exposing a generic database session as the application's persistence abstraction.
+@31
+Ports & Adapters|Hexagonal architecture places application behavior behind ports and connects technologies through adapters. The same use case can be driven by HTTP, a test or a CLI.
+Domain Core|The core owns business rules and invariants without depending on a particular delivery channel. Represent important constraints in domain types.
+App Services|Application services coordinate domain behavior and external effects. They establish a use-case boundary rather than becoming a container for every calculation.
+Input (Use Cases)|Input ports expose operations meaningful to users or other systems. Define requests and outcomes in application terms rather than HTTP-specific structures.
+Output (Repos, Messaging)|Output ports describe capabilities the core requires, such as storing an order or publishing an event. Adapters implement these contracts using chosen technologies.
+REST|A REST adapter converts HTTP requests into input-port calls and maps outcomes to responses. Authorization and validation must remain consistent across other adapters too.
+Database|A database adapter maps domain data to storage and translates persistence failures. Keep SQL and ORM dependencies outside the domain core.
+Kafka|A Kafka adapter translates domain events to versioned message schemas. Include idempotency and publication reliability rather than treating send as infallible.
+External API|An external API adapter handles provider contracts, timeouts and error translation. Shield the application from provider-specific response formats and unstable status semantics.
+Mock Adapters|Mock adapters return controlled outcomes to test use-case decisions. Do not mistake those tests for proof that the real provider contract works.
+In-Memory Adapters|An in-memory adapter supports fast behavior tests behind the same port. Document differences in transactions, concurrency and query semantics from production storage.
+@32
+Ubiquitous Language|A ubiquitous language gives domain experts and developers shared terms within a context. Use those terms consistently in models, code and discussions.
+Bounded Contexts|A bounded context defines where one domain model and vocabulary apply. The same word may legitimately represent different concepts in separate contexts.
+Context Mapping|Context mapping describes relationships and translation between bounded contexts. Make ownership, upstream influence and integration contracts explicit.
+Core/Supporting/Generic Domains|Core domains differentiate the business; supporting domains enable it; generic domains are common capabilities. Allocate custom modeling effort accordingly.
+Entities|An entity retains identity while its attributes change. Compare identity separately from current values and protect valid lifecycle transitions.
+Value Objects|Value objects are defined by their attributes and usually immutable. Validate them at construction so invalid money amounts or date ranges cannot circulate freely.
+Aggregates|An aggregate groups entities and values under one consistency boundary. Keep it small enough to load and update without unnecessary contention.
+Domain Events|A domain event records a meaningful business occurrence in past tense. Distinguish internal domain events from externally published integration contracts.
+Repos|Repositories retrieve and persist aggregate roots through domain-oriented operations. Avoid exposing arbitrary table manipulation that bypasses aggregate invariants.
+Factories|Factories create valid complex domain objects or aggregates. Construction should establish invariants before the new object becomes visible to callers.
+Domain Services|A domain service holds business behavior that belongs to no single entity or value. Keep it distinct from infrastructure utilities and use-case orchestration.
+Aggregate Root|The aggregate root controls access to changes within an aggregate. External references should normally target the root rather than mutate internal children directly.
+ACL|An anti-corruption layer translates an external model into the local domain language. It prevents legacy or vendor concepts from spreading throughout the core.
+Repository|A repository presents aggregate retrieval and persistence as a domain collection. Query-oriented read models can use separate projections when aggregate loading is unnecessary.
+Specification|A specification encapsulates a composable domain condition. Keep its meaning consistent whether evaluated in memory or translated into a query.
+Event Sourcing|Event-sourced aggregates rebuild state from recorded domain events. Version events and distinguish replay from executing new commands or side effects.
+Event Storming|Event Storming maps domain events, commands, policies and questions collaboratively. Use disagreements to discover boundaries rather than treating the first diagram as final architecture.
+Domain Storytelling|Domain Storytelling describes who performs activities with which work objects. Concrete scenarios reveal vocabulary and handoffs that abstract component diagrams can miss.
+Context Mapping Diagrams|A context map visualizes bounded contexts and their integration relationships. Label ownership and translation responsibilities so arrows mean more than generic communication.
+@33
+Scalability|Scalability is the ability to sustain growing workload by adding resources or changing structure. Measure the limiting resource and workload shape before selecting a scaling strategy.
+Availability|Availability measures the ability to serve valid requests over a defined period. State the measurement boundary and distinguish planned degradation from total service loss.
+Reliability|Reliability concerns correct operation over time under expected conditions and failures. Redundancy helps only when failures are sufficiently independent and recovery is tested.
+Latency vs Throughput|Latency is time per operation; throughput is operations per unit time. Queueing can increase throughput utilization while making tail latency unacceptable.
+Vertical vs Horizontal Scaling|Vertical scaling enlarges one node; horizontal scaling adds nodes. Horizontal growth introduces coordination, partitioning and consistency costs that a larger machine may avoid.
+L4 vs L7|Layer-4 balancing routes transport connections; layer-7 balancing understands application requests. HTTP-aware routing enables path policies but requires more protocol processing.
+Algorithms (Round Robin, Least Conn, IP Hash, Consistent Hash)|Round robin rotates targets; least connections considers active load; IP hashing adds affinity; consistent hashing reduces remapping. Choose according to workload and state locality.
+HAProxy|HAProxy balances and proxies traffic with health checks and connection controls. Configure timeouts and draining so failed or retiring backends stop receiving new work.
+Nginx|Nginx can serve static content and reverse-proxy application traffic. Correct forwarding headers, body limits and timeouts are part of the application contract.
+AWS ALB/NLB|Application Load Balancers provide HTTP-aware routing; Network Load Balancers operate at transport level. Select based on protocol, routing and connection requirements.
+Client|Client-side caches avoid repeated network work using freshness and validation rules. Never cache private data in a shared context or ignore user/account changes.
+CDN|A CDN serves cacheable content near users. Cache keys, invalidation and private-response rules determine both performance and data isolation.
+Reverse Proxy|A reverse-proxy cache stores upstream responses for multiple clients. Vary and authorization handling must prevent one user's response being served to another.
+Application|An application cache stores computed or retrieved values near business logic. Define ownership, expiry and fallback behavior for every cached data category.
+Database|Database caches reduce repeated page reads and execution costs. Application query design and working-set size still determine whether useful data fits in memory.
+Cache Strategies|Choose cache-aside, through or behind policies from consistency and write requirements. Document which store is authoritative and how stale entries are repaired.
+Eviction (LRU, LFU, FIFO)|LRU favors recently used entries, LFU frequently used entries and FIFO insertion age. Workload locality and implementation overhead determine the useful policy.
+SQL vs NoSQL|Choose storage from relationships, query patterns, consistency and operational needs. Product-specific guarantees matter more than the broad SQL/NoSQL label.
+Replication|Replication copies data across nodes for resilience or read capacity. Asynchronous replicas may lag, and replicas do not replace backups against logical deletion.
+Sharding|Sharding distributes records across independent partitions. Choose keys for balanced load and locality, then plan resharding and cross-shard operations.
+Partitioning|Partitioning groups data by a key or range to improve management and access. It only improves queries when the engine can prune irrelevant partitions.
+CAP|During a network partition, a distributed system cannot guarantee both linearizable consistency and availability for every request. CAP is not a general instruction to choose any two features.
+PACELC|PACELC adds the normal-operation latency-versus-consistency trade-off to partition behavior. Use it to discuss specific replication choices rather than classify products absolutely.
+Indexing|Indexes accelerate chosen lookups and ordering while adding write and storage cost. Composite key order should follow real predicates and selectivity.
+Denormalization|Duplicate or precomputed data can speed reads at the cost of synchronization. Define the source of truth and acceptable staleness before introducing it.
+Strong|Strong consistency needs a precise model; linearizability makes operations appear atomic in real-time order. It may require coordination that increases latency or rejects work during partitions.
+Eventual|Eventual consistency allows temporary divergence but converges when updates cease and propagation succeeds. Applications still need conflict resolution and user-visible staleness expectations.
+Causal|Causal consistency preserves the order of causally related operations. Concurrent independent writes may be observed differently without violating the model.
+Read-Your-Writes|Read-your-writes ensures a client sees its own completed updates in later reads. Session routing or version-aware reads can provide it despite replica lag.
+Monotonic Reads|Monotonic reads prevent a client from observing older state after newer state. Switching between replicas needs version or session coordination to maintain this guarantee.
+Consensus (Raft, Paxos)|Consensus protocols let replicas agree on a value or ordered log despite specified failures. Quorum assumptions and leader behavior determine when progress is possible.
+Leader Election|Leader election selects a coordinator under a defined membership and failure model. Use epochs or fencing so an old leader cannot keep making accepted writes.
+Distributed Locking|Distributed locks coordinate access across processes but can expire while work continues. Fencing tokens let the protected resource reject stale lock holders.
+Idempotency|Idempotency makes repeating the same logical request safe. Persist an operation key with its outcome and reject incompatible reuse of that key.
+2PC|Two-phase commit asks participants to prepare before a coordinator commits. It provides atomic coordination under its assumptions but can block during failures.
+Queues|Queues decouple production from processing and absorb bursts. Bound backlog and measure age, because a queue can hide overload rather than solve it.
+Pub/Sub|Publish-subscribe distributes events to independent subscribers. Durable replay, ordering and delivery guarantees depend on the chosen broker and subscription model.
+Kafka|Kafka is a partitioned retained event log suited to replay and stream processing. Per-partition ordering and consumer offsets shape its application design.
+RabbitMQ|RabbitMQ routes messages through exchanges into queues for consumers. Acknowledgments, publisher confirms and dead-letter handling cover different reliability stages.
+Delivery Guarantees (At-Least-Once, Exactly-Once)|At-least-once delivery permits duplicates; exactly-once claims apply only within defined boundaries. External effects usually require idempotency or transactional coordination.
+Object (S3)|Object storage holds blobs addressed by keys and metadata. It suits media and backups, but does not behave like a local filesystem with arbitrary in-place edits.
+Block (EBS)|Block storage exposes volumes used by filesystems or databases. Provision capacity, IOPS and backup behavior according to the attached workload.
+File (EFS)|Shared file storage exposes filesystem semantics to multiple clients. Access patterns, metadata operations and network latency affect performance differently from local disks.
+Distributed FS (HDFS)|HDFS distributes large files into replicated blocks for throughput-oriented workloads. It is not optimized for large numbers of tiny files or low-latency random updates.
+Edge Computing|Edge computing moves selected processing near users or data sources. Deployment footprint and state synchronization complicate updates and debugging.
+Geo-Distribution|Geographic distribution reduces regional latency and failure concentration. Cross-region coordination, data placement and recovery objectives must be designed together.
+Anycast|Anycast advertises one address from multiple locations so routing selects a reachable path. Network proximity does not guarantee application-level health or session continuity.
+Token Bucket|A token bucket refills tokens at a rate and spends them per request. Bucket capacity permits controlled bursts above the long-term rate.
+Leaky Bucket|A leaky-bucket model drains queued work at a steady rate. Queue limits and overflow policy determine how bursts are delayed or rejected.
+Fixed Window|A fixed-window counter limits requests in discrete intervals. Requests near adjacent boundaries can create a burst larger than one window's nominal limit.
+Sliding Window|A sliding-window limiter estimates or tracks requests over the preceding interval. Exact logs cost more memory than weighted-window approximations.
+Distributed|A distributed limiter needs coordinated counters or an explicit approximation budget. Network failures require a deliberate fail-open or fail-closed policy.
+REST|REST APIs expose resources with consistent HTTP semantics. Define errors, pagination and compatibility so clients can depend on behavior beyond URL naming.
+GraphQL|GraphQL lets clients select fields from a typed schema. Bound query depth and cost and address resolver N+1 queries before exposing arbitrary queries.
+gRPC|gRPC uses service contracts and efficient RPC transport, commonly with Protocol Buffers. Set deadlines and preserve backward-compatible field numbering.
+Pagination|Pagination bounds response size and work. Stable cursor-based ordering avoids deep offsets and reduces inconsistency when records are inserted between requests.
+Versioning|Version APIs when incompatible changes cannot be introduced safely. Prefer additive evolution and publish deprecation periods with measurable client migration progress.
+Logging|Logs record discrete events with context useful for diagnosis. Redact sensitive data and use correlation fields instead of dumping entire requests.
+Metrics|Metrics summarize behavior over time with bounded dimensions. Request rate, errors and duration reveal service health more clearly than isolated CPU usage.
+Tracing|Distributed tracing follows a request across service boundaries. Propagate trace context and use sampling deliberately to control cost without hiding important failures.
+Alerting|Alerts should identify actionable user-impacting conditions. Route them to an owner and attach a runbook rather than paging on every transient metric fluctuation.
+SLI/SLO/SLA|An SLI measures behavior, an SLO sets an internal target and an SLA defines an external commitment. Use explicit windows and exclusions for meaningful comparison.
+URL Shortener|A shortener maps compact keys to destinations and serves redirects. Discuss key collisions, expiry, abuse prevention and hot-link caching as design decisions.
+Twitter|For a Twitter-like feed, compare fan-out on write with fan-out on read. Large follower counts, ranking freshness and deletion propagation drive the trade-offs.
+Instagram|A photo-sharing design separates metadata from object storage and media delivery. Generate variants asynchronously and enforce visibility rules at retrieval boundaries.
+WhatsApp|A messaging design tracks delivery state, offline queues and multi-device synchronization. Define encryption boundaries and ordering without assuming one global message sequence.
+Netflix|A streaming-video design combines media ingestion, transcoding, manifests and CDN delivery. Adaptive bitrate selection and content authorization are separate from recommendation systems.
+Uber|A ride-dispatch design combines geospatial lookup, matching and trip state transitions. Location freshness, concurrent acceptance and payment idempotency are key constraints.
+YouTube|A video platform needs resumable upload, asynchronous transcoding, metadata search and CDN playback. Bound processing queues and handle unavailable or partially processed videos.
+Dropbox|A file-sync design tracks versions, chunks and change notifications. Conflict resolution and deduplicated storage require explicit identity and integrity checks.
+Rate Limiter|Design a limiter around the protected resource, fairness key and burst policy. Compare local speed with globally coordinated accuracy and failure behavior.
+Chat|Chat combines conversation membership, ordered messages, presence and offline delivery. Authorize every conversation operation and deduplicate client retries.
+Notification|A notification service chooses channels, templates and delivery schedules. Respect user preferences and deduplicate retries without confusing provider acceptance with actual delivery.
+Autocomplete|Autocomplete retrieves likely completions from prefixes and ranks them. Balance index freshness, typo tolerance, popularity and sensitive-query handling.
+Web Crawler|A crawler manages a URL frontier, fetching, deduplication and parsing. Respect site access rules, bound per-host load and defend against infinite URL spaces.
+Payment|A payment workflow records an idempotent operation and reconciles asynchronous provider outcomes. Never infer success solely from a browser redirect or retry an uncertain charge blindly.
+Requirements|Start system design with users, operations, scale and correctness constraints. Separate essential behavior from optional features before choosing components.
+Estimation|Estimate request rate, storage and bandwidth using stated assumptions and units. Orders of magnitude are more useful than precise numbers built on unsupported guesses.
+High-Level Design|Draw the main data flow, ownership boundaries and persistent stores. Explain each component's role before adding detailed infrastructure.
+Deep Dive|Choose the hardest requirement and trace its data, failure and concurrency paths. A detailed bottleneck analysis is stronger than listing many technologies.
+Bottlenecks|Identify the first saturated resource using workload and capacity assumptions. Consider hot keys, shared locks and external quotas as well as CPU and storage.
+Trade-offs|Compare alternatives against explicit requirements and failure costs. State what the chosen design sacrifices and what evidence would justify changing it.

@@ -1,0 +1,9 @@
+import {PROBLEM_SUBJECTS,subjectIds,subjectHref} from './subjects.js';
+const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const folder='<svg viewBox="0 0 180 130" fill="none" aria-hidden="true"><path class="folder-back" d="M13 27a10 10 0 0 1 10-10h46l15 16h73a10 10 0 0 1 10 10v64H13z"/><path class="folder-paper" d="M27 38h125v63H27z"/><path class="folder-front" d="M10 56a10 10 0 0 1 10-10h140a10 10 0 0 1 10 10l-8 52a10 10 0 0 1-10 9H28a10 10 0 0 1-10-9z"/><path class="folder-line" d="M35 66h49"/></svg>';
+export function renderSubjectFolders({items,stages,getProgress,learningPaths}){
+ return '<header class="simple-home-heading folder-heading"><div><a class="workspace-back" href="#view=home">All workspaces</a><h1>Problem Solving</h1></div><span>8 subjects · follow the learning order</span></header><ol class="subject-folder-grid" aria-label="Problem Solving subjects in learning order">'+PROBLEM_SUBJECTS.map((subject,index)=>{
+  const roots=subjectIds(subject,stages),ids=[...new Set(roots.flatMap(id=>learningPaths?.leaves(id)||[id]))],done=ids.filter(id=>getProgress(id).solved).length,percent=ids.length?done/ids.length*100:0;
+  return '<li><a class="subject-entry subject-folder" href="'+subjectHref(subject)+'"><span class="folder-step">'+String(index+1).padStart(2,'0')+'</span><span class="folder-art">'+folder+'<span class="folder-symbol">'+(['∑','C++','Java','Py','DSA','{ }','&lt;/&gt;','↗'][index])+'</span></span><strong>'+escape(subject.title)+'</strong><small>'+done.toLocaleString()+' / '+ids.length.toLocaleString()+' completed</small><span class="folder-progress" role="progressbar" aria-label="'+escape(subject.title)+' completion" aria-valuenow="'+done+'" aria-valuemin="0" aria-valuemax="'+ids.length+'"><span style="width:'+percent+'%"></span></span><span class="folder-open">Open subject <span aria-hidden="true">↗</span></span></a></li>';
+ }).join('')+'</ol>';
+}

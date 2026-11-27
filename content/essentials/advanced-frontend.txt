@@ -1,0 +1,92 @@
+@48
+Module Federation|Module Federation loads separately built modules through shared runtime contracts. Coordinate dependency versions and failure fallbacks when a remote module is unavailable.
+Single-SPA|single-spa coordinates independently mounted frontend applications. Define routing and lifecycle ownership so applications release listeners and state when unmounted.
+qiankun|qiankun provides microfrontend orchestration with loading and isolation mechanisms. Test global CSS, shared dependencies and navigation boundaries rather than assuming perfect isolation.
+Runtime vs Build-Time Composition|Runtime composition permits independent delivery but adds network and compatibility failures. Build-time composition simplifies consistency while coupling release assembly.
+Nx|Nx coordinates project graphs, tasks and caching in a workspace. Accurate dependency and task-input declarations are necessary for trustworthy affected-project execution.
+Turborepo|Turborepo schedules and caches workspace tasks. Include environment and configuration inputs so cached output matches the build that should have run.
+pnpm Workspaces|pnpm workspaces link related packages with shared dependency management. Declare package boundaries explicitly instead of importing arbitrary sibling source paths.
+Lerna|Lerna supports workflows across multiple packages in a repository. Choose versioning and publishing policies that match whether packages release together or independently.
+Bazel|Bazel builds from explicit dependency graphs with caching and sandboxing. Reproducibility depends on declaring all inputs rather than reading undeclared environment state.
+Layers|Feature-Sliced Design layers organize responsibility and allowed dependency direction. Use boundaries to reduce coupling, not merely rename existing folders.
+Slices|Slices group code by a product feature or domain concept. A change should remain mostly within its owning slice rather than touching every horizontal directory.
+Segments|Segments separate concerns inside a slice, such as UI, model and API access. Keep segmentation proportional to the actual complexity.
+Public API|A slice's public API exposes supported entry points and hides internals. Consumers should not bypass it through deep imports that make refactoring unsafe.
+Cross-Imports|Cross-import rules constrain dependencies between peer slices. Resolve cycles by clarifying ownership or extracting a genuinely shared lower-level concept.
+ESLint Boundaries|Boundary lint rules reject forbidden imports during development. Encode architectural intent as reviewable rules and test exceptions rather than accumulating broad bypasses.
+Dependency Cruiser|Dependency-cruiser analyzes module graphs and checks dependency rules. Use it to detect cycles and forbidden edges before they become widespread.
+Arch Unit for JS|Architecture tests for JavaScript enforce dependency constraints in code. Select a maintained tool and express rules around actual module ownership rather than naming conventions alone.
+Tokens|Design tokens name reusable decisions such as color, spacing and typography. Semantic tokens allow themes to change without rewriting every component.
+Themes|Themes map semantic design roles to visual values. Test contrast, focus and disabled states in every theme instead of changing only background colors.
+Headless Components|Headless components provide behavior without prescribing visual styling. The consuming design system still owns layout, contrast and complete accessibility integration.
+Radix|Radix primitives implement common interactive behaviors with accessibility support. Preserve their required structure and semantics when customizing styles.
+shadcn/ui|shadcn/ui distributes component source that a project owns and customizes. Track upstream fixes because copied code does not update automatically like a remote dependency.
+react-i18next|react-i18next connects React components to translation resources. Use stable keys and language-aware formatting rather than assembling translated sentences from fragments.
+ICU MessageFormat|ICU MessageFormat expresses plural and selection rules in translated messages. Languages have different plural categories, so a simple singular/plural boolean is insufficient.
+RTL Support|Right-to-left support affects layout direction and text flow. Use logical CSS properties and preserve the intended direction of code, numbers and embedded identifiers.
+Locale Routing|Locale routing associates URLs with language or region variants. Keep canonical and alternate-language links consistent and preserve the user's intended destination when switching locale.
+Server State vs Client State vs URL State vs Form State|Server state needs fetching and invalidation; client state controls local interaction; URL state enables sharing; form state tracks edits. Give each value one authoritative owner.
+CSR|Client-side rendering builds the UI in the browser. Control initial JavaScript cost and provide crawlable or prerendered content where discovery matters.
+SSR|Server-side rendering sends initial HTML before client hydration. Avoid server/client output mismatches and keep request-specific data isolated between renders.
+SSG|Static generation produces HTML during a build. It suits stable content but requires a rebuild or update strategy when source data changes.
+ISR|Incremental static regeneration refreshes selected static pages under framework-specific rules. Define staleness and failure behavior and verify support in the chosen deployment mode.
+Streaming SSR|Streaming SSR sends ready HTML progressively around asynchronous boundaries. Order scripts and hydration carefully so partial content remains usable.
+PPR|Partial prerendering combines a static shell with dynamic regions in supported frameworks. APIs and stability vary by release, so pin and test the exact framework version.
+Edge Rendering|Edge rendering executes near users to reduce some network latency. Runtime limits and distance to authoritative data can offset the benefit.
+CSP|Content Security Policy limits permitted resource and script execution sources. Start from actual asset needs and avoid broad unsafe exceptions that defeat its purpose.
+XSS|Frontend XSS occurs when untrusted content becomes executable markup or script. Use safe text rendering and sanitize intentionally supported rich HTML.
+CSRF|Cookie-authenticated frontend actions need appropriate CSRF protection. A single-page interface does not remove the browser's automatic credential behavior.
+Sanitization|Sanitization removes unsafe constructs from intentionally accepted rich content. It differs from encoding text and must match the actual output context.
+DOMPurify|DOMPurify sanitizes HTML using a configured allowlist. Keep it updated and avoid modifying sanitized markup later in ways that reintroduce unsafe content.
+Secure Cookies|Session cookies should use suitable Secure, HttpOnly, SameSite and scope settings. HttpOnly prevents script reads but does not stop all actions from an XSS-compromised page.
+Bundle Budgets|A bundle budget sets measurable limits on shipped code or assets. Check route-level initial cost so lazy chunks do not hide a slow first screen.
+Lighthouse CI|Lighthouse CI automates repeatable lab audits and budgets. Stabilize test conditions and investigate trends instead of treating small score noise as a regression.
+Core Web Vitals|LCP, INP and CLS describe loading, interaction responsiveness and layout stability. Use field distributions alongside lab diagnostics to prioritize actual user pain.
+RUM|Real User Monitoring records experience from actual sessions. Sample responsibly and avoid collecting unnecessary personal data or sensitive URLs.
+@49
+D3.js|D3 provides data transformation, scales and visualization primitives. Separate data logic from DOM updates and supply accessible text alternatives for complex charts.
+Recharts|Recharts builds charts from React components. Bound displayed data and verify responsive sizing and keyboard-readable summaries.
+Visx|Visx combines visualization primitives with React composition. It offers flexibility while leaving chart structure, interaction and accessibility largely to the application.
+Chart.js|Chart.js renders common chart types on canvas. Provide accessible descriptions and downsample large series to keep interaction responsive.
+Victory|Victory supplies composable chart components with shared visualization conventions. Match scales and domains explicitly when combining series.
+ECharts|ECharts supports a broad range of interactive visualizations. Configure progressive rendering and data limits for large datasets rather than sending every raw point unnecessarily.
+Stories|A Storybook story captures a component in a meaningful state. Include loading, error, empty and long-content states, not only the ideal example.
+Args|Story args describe configurable component inputs. Keep them serializable where tooling expects it and align defaults with real usage.
+Controls|Controls let reviewers vary supported props interactively. Restrict controls to meaningful inputs so impossible states do not misrepresent the component contract.
+Addons|Storybook addons extend documentation, testing and inspection. Install only useful compatible addons and keep their configuration reproducible.
+MDX|MDX combines Markdown documentation with components. Treat authored code as executable build input and avoid rendering untrusted MDX without a safe boundary.
+Chromatic Integration|Chromatic integration captures and compares component stories in CI. Review intentional changes rather than automatically accepting every new baseline.
+Chromatic|Chromatic supports hosted visual review of component states. Stable fixtures, fonts and viewports reduce noisy differences.
+Percy|Percy compares rendered page or component snapshots. A visual match does not prove keyboard behavior or business correctness.
+Loki|Loki performs visual regression checks for component stories in supported environments. Pin rendering conditions so browser changes do not overwhelm meaningful diffs.
+BackstopJS|BackstopJS compares browser screenshots against reference images. Hide nondeterministic regions only when doing so cannot conceal the behavior under test.
+Wasm Basics|WebAssembly executes compiled modules in a sandboxed runtime. Crossing the JavaScript boundary and moving data still have costs.
+Rust → Wasm|Rust can compile suitable code into WebAssembly with binding tooling. Design ownership and data exchange carefully across the JavaScript boundary.
+AssemblyScript|AssemblyScript uses a TypeScript-like language targeting WebAssembly. It is not a drop-in compiler for arbitrary TypeScript or browser APIs.
+Use Cases|WebAssembly suits compute-heavy reusable kernels such as codecs or simulations. It does not automatically accelerate DOM-heavy interfaces.
+Lit|Lit builds reactive web components with templated rendering. Keep properties, attributes and update timing explicit when integrating with other frameworks.
+Stencil|Stencil compiles reusable web components from a component authoring model. Test generated components with the actual consuming frameworks and browser targets.
+Shadow DOM|Shadow DOM scopes a component's DOM and styling behavior. It is an encapsulation mechanism, not a security boundary against same-page scripts.
+Custom Elements|Custom elements define browser-native reusable tags with lifecycle callbacks. Register names once and clean up observers or listeners when disconnected.
+Interop|Web-component interoperability depends on properties, attributes and custom events. Document value types and event bubbling/composition so frameworks integrate consistently.
+Canvas API|Canvas draws pixels through imperative commands. Maintain a separate interaction and accessibility model because drawn shapes are not ordinary semantic DOM elements.
+WebGL|WebGL renders through GPU graphics pipelines and shaders. Handle context loss and resource cleanup and avoid transferring unnecessary data each frame.
+Three.js|Three.js abstracts common 3D scene, camera and rendering operations. Dispose of unused GPU resources and optimize draw calls for target devices.
+Babylon.js|Babylon.js provides a full-featured 3D engine for browser experiences. Manage scene assets, physics and rendering budgets to maintain responsive interaction.
+PixiJS|PixiJS focuses on accelerated 2D rendering. Use texture atlases and object reuse where measured rendering or allocation costs justify them.
+Framer Motion|Motion tooling animates React layout and interaction states. Honor reduced-motion preferences and avoid animations that delay essential input feedback.
+GSAP|GSAP coordinates timelines and animation properties. Clean up animations when components unmount and prefer transform/opacity where they suit the effect.
+Lottie|Lottie renders supported exported animation data. Test actual renderer compatibility because not every authoring-tool effect is supported.
+Rive|Rive combines vector animation with interactive state machines. Keep animation state synchronized with application behavior and provide reduced-motion alternatives.
+React Spring|React Spring uses spring-based animation values. Choose stable physical parameters and stop unused animations when their component lifecycle ends.
+Workbox|Workbox supplies service-worker caching and routing utilities. Define update and cache-expiry behavior so users do not remain stuck on incompatible assets.
+Offline Strategies|Cache-first favors speed, network-first freshness and stale-while-revalidate a balance. Choose per resource and never cache private responses indiscriminately.
+Background Sync|Background Sync can retry deferred work in supported browsers. Provide a fallback and make queued operations idempotent because execution timing is not guaranteed.
+Push Notifications|Web push requires permission and a service-worker delivery path. Ask permission in context and let users control categories and frequency.
+axe|axe detects many machine-checkable accessibility violations. It cannot establish complete accessibility, especially for focus order and understandable interaction.
+Pa11y|Pa11y automates accessibility checks against pages. Include representative authenticated and error states rather than scanning only the landing page.
+Lighthouse A11y|Lighthouse accessibility audits identify selected structural issues. A perfect score does not replace keyboard and screen-reader testing.
+Screen Reader Testing|Screen-reader testing verifies names, roles, state and reading order in real workflows. Test focus changes after dialogs, errors and asynchronous updates.
+webpack-bundle-analyzer|webpack-bundle-analyzer visualizes bundle composition. Investigate duplicated dependencies and large route-entry costs before choosing optimizations.
+source-map-explorer|source-map-explorer attributes bundled bytes using source maps. Accurate matching maps are required for useful size attribution.
+Vite Visualizer|Rollup/Vite visualization tools reveal chunk contents and dependency sizes. Inspect both initial and lazy chunks under the production build configuration.

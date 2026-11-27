@@ -1,0 +1,11 @@
+import {searchKnowledge} from './knowledge-search.js';
+let records,loading,incomplete=false;
+async function catalogue(){
+ if(records)return records;
+ loading||=Promise.all([fetch('/learn/library-index.json').then(response=>{if(!response.ok)throw new Error('Library index unavailable');return response.json();}).catch(()=>({records:[],incomplete:true})),fetch('/dsa/data/search-documents.json').then(response=>response.ok?response.json():{records:[]}).catch(()=>({records:[]})),fetch('/learn/books.json').then(response=>response.ok?response.json():{books:[]}).catch(()=>({books:[]}))]).then(([library,platform,books])=>{
+  const map=new Map(library.records.map(record=>[record.id,record]));incomplete=!!library.incomplete;
+  for(const record of platform.records||[]){if(map.has(record.itemId||record.id))continue;const action=record.action||{},route=action.type==='career'?'view=jobs&q='+encodeURIComponent(record.title):'view=search&q='+encodeURIComponent(record.title);map.set(record.id,{...record,status:record.kind||'resource',subject:record.subject||record.category||'Getpath workspace',path:record.libraryPath||'/dsa/#'+route,description:record.description||'',searchText:record.searchText||record.keywords||''});}
+  for(const book of books.books||[])map.set('book:'+book.id,{id:'book:'+book.id,title:book.title,status:'book',kind:'book',subject:book.section,description:book.description,path:'/learn/read/?book='+book.id+'&open=cover',order:-1});records=[...map.values()];return records;
+ }).catch(error=>{loading=null;throw error;});return loading;
+}
+self.onmessage=async event=>{const {id,query,kind,privateRecords=[]}=event.data;try{const data=await catalogue(),filtered=kind?data.filter(record=>kind==='readable'?['book','guide','article','solution','worked-example','chapter','textbook','essentials'].includes(record.status):record.status===kind):data;const matches=searchKnowledge(filtered,query,{limit:10000}),personal=searchKnowledge(privateRecords,query,{limit:500}).filter(result=>!kind||result.record.status===kind);const results=[...matches,...personal].sort((a,b)=>b.score-a.score);self.postMessage({id,results:results.slice(0,300),total:results.length,incomplete});}catch(error){self.postMessage({id,error:error.message});}};

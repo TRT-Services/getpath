@@ -1,0 +1,15 @@
+# Deploy this repository as a Render Blueprint.
+# Repository and branch inherit the Blueprint's connected repository and branch.
+services:
+  - type: web
+    name: getpath
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /release.json
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: "80"
